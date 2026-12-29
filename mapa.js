@@ -69,10 +69,13 @@ function quadro(){raf=0;if(!d||!W)return;
   if(eu){const[a,b]=px(eu.x,eu.y),r=Math.min(120,(eu.p||0)*v.s);g.fillStyle='#1f7bff2e';g.beginPath();g.arc(a,b,Math.max(16,r),0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(a,b,10,0,7);g.fill();g.fillStyle='#1f7bff';g.beginPath();g.arc(a,b,7,0,7);g.fill()}
   arruma(px);clearTimeout(ocioso);if(v0.s!==v.s||Math.hypot((v0.x-v.x)*v.s,(v0.y-v.y)*v.s)>40)ocioso=setTimeout(()=>{refaz();pede()},140);aoMover(v)}
 const pede=()=>{raf||=requestAnimationFrame(quadro)};
-function arruma(px){ // esconde marcadores que ficariam uns sobre os outros
-  const ok=[];for(const m of marcas){const[a,b]=px(m.x,m.y),fora=a<-40||b<-20||a>W+40||b>H+60,w=m.w||40,h=m.h||34;let modo='cheio';
-    if(!m.fixo&&!fora)for(const o of ok)if(Math.abs(o[0]-a)<(o[2]+w)/2-3&&Math.abs(o[1]-b)<(o[3]+h)/2-3){modo='ponto';break}
-    m.el.hidden=fora;if(fora)continue;if(modo==='cheio')ok.push([a,b,w,h]);m.el.classList.toggle('ponto',modo==='ponto');m.el.style.transform=`translate(${a.toFixed(1)}px,${b.toFixed(1)}px)`}}
+const VOLTAS=[[0,0],...[30,44,58].flatMap(r=>[1,5,0,6,2,4,11,7,3,9,10,8].map(k=>[Math.round(Math.cos(k*Math.PI/6)*r*1.3),Math.round(Math.sin(k*Math.PI/6)*r)]))];
+function arruma(px){ // quem ficaria em cima de outro vai para o lado, com um fio até o lugar certo; sem espaço, vira ponto
+  const ok=[[W-32,H-100,64,200]];for(const m of marcas){const[a,b]=px(m.x,m.y),fora=a<-40||b<-20||a>W+40||b>H+60,w=m.w||40,h=m.h||34,c=m.el.classList;m.el.hidden=fora;if(fora)continue;
+    const cabe=([x,y])=>a<0||a>W||b<50||b>H||(a+x-w/2>1&&a+x+w/2<W-1&&b+y-h>44&&b+y<H+2),livre=q=>{const[x,y]=q;return cabe(q)&&!ok.some(o=>Math.abs(o[0]-a-x)<(o[2]+w)/2-2&&Math.abs(o[1]-b-y)<(o[3]+h)/2-2)},p=m.fixo?[0,0]:(m.p&&livre([0,0])?[0,0]:m.p&&livre(m.p)?m.p:VOLTAS.find(livre))||null,solta=!!p&&!!(p[0]||p[1]);
+    m.p=p;if(p)ok.push([a+p[0],b+p[1],w,h]);c.toggle('ponto',!p);c.toggle('solta',solta);
+    if(solta){const y=p[1]-20,s=m.el.style;s.setProperty('--dx',p[0]+'px');s.setProperty('--dy',p[1]+'px');s.setProperty('--ln',Math.hypot(p[0],y).toFixed(1)+'px');s.setProperty('--an',Math.atan2(y,p[0]).toFixed(3)+'rad')}
+    m.el.style.transform=`translate(${a.toFixed(1)}px,${b.toFixed(1)}px)`}}
 function prende(){if(!d)return;const[x0,y0,x1,y1]=d.cx,m=60;v.s=Math.max(lim[0],Math.min(lim[1],v.s));v.x=Math.max(x0-m,Math.min(x1+m,v.x));v.y=Math.max(y0-m,Math.min(y1+m,v.y))}
 function zoom(f,cx=W/2,cy=H/2){const a=v.x+(cx-W/2)/v.s,b=v.y+(cy-H/2)/v.s,s=Math.max(lim[0],Math.min(lim[1],v.s*f));v={s,x:a-(cx-W/2)/s,y:b-(cy-H/2)/s};prende();pede()}
 let anim=0;function voa(x,y,s=v.s,ms=420){cancelAnimationFrame(anim);const a={...v},t0=performance.now();if(matchMedia('(prefers-reduced-motion:reduce)').matches)ms=0;const f=t=>{const k=ms?Math.min(1,(t-t0)/ms):1,e=1-(1-k)**3;v={x:a.x+(x-a.x)*e,y:a.y+(y-a.y)*e,s:a.s*(s/a.s)**e};pede();if(k<1)anim=requestAnimationFrame(f);else{prende();pede()}};anim=requestAnimationFrame(f)}

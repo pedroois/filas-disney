@@ -132,18 +132,18 @@ function hojeEm(id,x){const s=serie(id),t=(inicioDia(dia())+(x-7)*HR)/6e4;let v=
 
 /* roteiro: testa muitas ordens e fica com a que rende mais */
 function planeja(ids,o){ // ids: {id:1|2}; o: ini, fim, folga (h depois de fechar), vivo, pausa, leve (até que horas só vale calmo), de (de onde sai)
-  const N=Object.keys(ids).map(id=>D.by[id]).filter(Boolean),t0=o.vivo?o.ini:null,L0=N.length>12?90:260,mem={},custo=w=>w*.004+Math.max(0,w-40)*.02,obj=e=>e.v-e.z;
+  o.vale||=r=>.7+r.pop/100-(r.t==='gg'?.25:0);const N=Object.keys(ids).map(id=>D.by[id]).filter(Boolean),t0=o.vivo?o.ini:null,L0=o.feixe||(N.length>12?90:260),mem={},custo=w=>w*.004+Math.max(0,w-40)*(o.dor||.014),obj=e=>e.v-e.z;
   const esp=(r,x)=>{const c=r.i+'|'+Math.round(x*12);return mem[c]??=(()=>{const p=previsto(r,x,t0);return p===null?15:Math.max(3,p)})()};let melhor=null;
   for(const taxa of[.012,.02,.03]){let feixe=[{t:o.ini,u:o.de,s:[],v:0,x:0n,p:!o.pausa,l:o.leve||0,f:0,z:0,q:0}],best=feixe[0];
     for(let k=0;k<N.length+3&&feixe.length;k++){const nx=[];
       for(const e of feixe){if(e.q<3&&!e.n?.livre&&e.t+1.2<o.fim)nx.push({...e,t:e.t+.75,z:e.z+(e.n?.34:.9),q:e.q+1,a:e,n:{livre:1,t:e.t}});N.forEach((r,n)=>{const bit=1n<<BigInt(n);if(e.x&bit)return;let t=e.t,l=e.l,p=e.p,z=0;if(!p&&t>=o.pausa){z=t;t+=.75;l=t+1;p=true}
         const m=e.u==null?(dentro()?metros(eu,r)*1.35:260):D.anda(e.u,r.i),ch=t+m/65/60,w=esp(r,ch),emb=ch+w/60;if(ch>o.fim-.08||emb>o.fim+(o.folga||0))return;
-        nx.push({t:emb+DURA[r.t]/60,u:r.i,x:e.x|bit,p,l,q:e.q,f:e.f+w,z:e.z+custo(w),v:e.v+(ids[r.id]===2?5:1+r.pop/140)-(ch<l&&!calmo(r)?1.4:0),a:e,n:{r,t:ch,w:Math.round(w),m:Math.round(m),c:ch<l,z}})})}
+        nx.push({t:emb+DURA[r.t]/60,u:r.i,x:e.x|bit,p,l,q:e.q,f:e.f+w,z:e.z+custo(w),v:e.v+(ids[r.id]===2?5:o.vale(r))-(ch<l&&!calmo(r)?1.4:0),a:e,n:{r,t:ch,w:Math.round(w),m:Math.round(m),c:ch<l,z}})})}
       nx.sort((a,b)=>(obj(b)-b.t*60*taxa)-(obj(a)-a.t*60*taxa));const vis=new Set;feixe=[];for(const e of nx){const c=e.u+'|'+e.x+'|'+Math.round(e.t*2);if(vis.has(c))continue;vis.add(c);feixe.push(e);if(feixe.length>=L0)break}
       for(const e of feixe)if(obj(e)>obj(best))best=e}
     if(!melhor||obj(best)>obj(melhor))melhor=best}
   while(melhor.n?.livre)melhor=melhor.a;const s=[];for(let e=melhor;e?.n;e=e.a){s.unshift(e.n);if(e.n.z)s.unshift({pausa:1,t:e.n.z})}const tem=new Set(s.map(x=>x.r?.id));
-  return{s,t:melhor.t,f:Math.round(melhor.f),fora:N.filter(r=>!tem.has(r.id))}}
+  return{s,v:obj(melhor),t:melhor.t,f:Math.round(melhor.f),fora:N.filter(r=>!tem.has(r.id))}}
 
 /* calendário */
 const plano=d=>{const m=ls.get('plano',{});if(m[d])return{n:m[d].length?junta(m[d].map(k=>PARQUES[k].nome)):'Dia livre',ks:m[d].filter(k=>PARQUES[k]),meu:1};const v=VIAGEM[d];return v?{n:v[0],ks:v.slice(1)}:null};

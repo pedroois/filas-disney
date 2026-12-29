@@ -33,8 +33,8 @@ function pinta(){
 function cabeTitulo(){const h=$('.t h1');let z=innerWidth>760?34:25;h.style.fontSize=z+'px';while(z>15&&h.scrollWidth>h.clientWidth)h.style.fontSize=--z+'px'}
 function relogio(){
   const p=[],o=expediente();if(L){const m=Math.floor((Date.now()-L.at)/6e4);p.push(caiu&&m>1?`Sem sinal · filas das ${hm(L.at)}`:m<2?`Filas das ${hm(L.at)}`:m<60?`Filas de ${m} min atrás`:`Filas das ${hm(L.at)}, desatualizadas`)}else p.push('Buscando os tempos…');
-  if(o){const n=Date.now();p.push(n<o[0]?`abre às ${hm(o[0])}`:n<o[1]?`aberto até ${hm(o[1])}`:'fechado agora')}
-  if(clima&&Date.now()-clima.at<72e5)p.push(Math.round(clima.t)+'°');$('#quando').textContent=p.join(' · ')}
+  if(o){const n=Date.now();p.push(n<o[0]?`abre às ${hm(o[0])}`:n<o[1]?`${caiu?'':'aberto '}até ${hm(o[1])}`:'fechado agora')}
+  if(!caiu&&clima&&Date.now()-clima.at<72e5)p.push(Math.round(clima.t)+'°');$('#quando').textContent=p.join(' · ')}
 
 /* filas */
 // Encolhe só o nome que não cabe.
@@ -99,6 +99,6 @@ function ficha(id){
   $('#dlg').innerHTML=`<div class="dh"${e?` style="--c1:${e[1][0]};--c2:${e[1][1]};--c3:${e[1][2]};--f:${ff(e[0])}"`:''}>${cena(e?o.a:K)}${md(K,id,o.a)}<h2>${esc(o.n)}<small>${P.areas[o.a][0]}${p?` · ${p} min a pé`:''}</small></h2><strong>${o.on&&o.w!==null?`${o.w} <small>min</small>`:`<small>${o.on?'Aberto':q.s==='DOWN'?'Parado':'Fechado'}</small>`}</strong></div>
 <div class="tags">${T.join('')}</div><p class="dp">${esc(o.d)}${o.tip&&o.on?` <b>${KIND[o.kind]}.</b> ${o.tip}${Math.abs(o.tr)>=5?` ${o.tr>0?'Subiu':'Caiu'} ${Math.abs(o.tr)} min em 1 hora.`:''}`:o.desde?` Parado desde ${hm(o.desde)}.`:''}</p>${ll.length?`<p class="sub">${ll.join('. ')}.</p>`:''}
 ${tem?`<h3 class="gt_">Fila ao longo do dia${r.rp?` <small class="rp r${r.rp.c>=.7?1:r.rp.c>=.5?2:3}">${r.rp.t}</small>`:''}</h3>${grafico('f',{...cv,nome:`Fila de ${o.n} por hora`,alt:148})}${emTabela(cv,r.rp?.e!=null?`Prever 2 a 3 horas antes errou uns ${r.rp.e} min, em média, nesses dias.`:'')}`:''}
-<div class="av"><button data-av="-5" aria-label="Diminuir">−</button><button data-av="5" aria-label="Aumentar">+</button><span>Avisar quando ${o.on?`chegar a <b id="alvo">${alvo}</b> min`:'<b id="alvo" hidden>0</b>reabrir'}</span><button class="lg_ ${al!=null?'on':''}" data-avisa="${id}">${al!=null?'Avisando':'Avisar'}</button></div>
+<div class="av"><button data-av="-5" aria-label="Diminuir">−</button><button data-av="5" aria-label="Aumentar">+</button><span>Avisar ${o.on?'se ':'quando '}${o.on?`chegar a <b id="alvo">${alvo}</b> min`:'<b id="alvo" hidden>0</b>reabrir'}</span><button class="lg_ ${al!=null?'on':''}" data-avisa="${id}">${al!=null?'Avisando':'Avisar'}</button></div>
 <div class="bt"><button class="p" data-did="${id}">${d?'Desmarcar':'Já fui!'}</button><button data-nomapa="${id}">Ver no mapa</button><button data-close>Fechar</button></div>`;
   $('#dlg').dataset.id=id;$('#dlg').scrollTop=0}

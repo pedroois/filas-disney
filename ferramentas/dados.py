@@ -12,6 +12,12 @@ def tab(f):
         if l[0]=='=': p=l[2:]; o[p]=[]; continue
         o[p].append(l.split('|'))
     return o
+def de_trem(o,quem,estacao,extra=80): # atração aonde só se chega de trem: vale o lugar da estação, mais o tempo da viagem
+    n=len(o['r']); ix={r[0][:8]:i for i,r in enumerate(o['r'])}; a,b=ix[quem],ix[estacao]
+    p=lambda i,j:(min(i,j)*n-min(i,j)*(min(i,j)+1)//2+max(i,j)-min(i,j)-1)
+    o['r'][a][8:10]=o['r'][b][8:10]
+    for j in range(n):
+        if j!=a: o['w'][p(a,j)]=extra+(0 if j==b else o['w'][p(b,j)])
 R=tab('brinquedos.txt'); C=tab('restaurantes.txt'); IC=dict(l.split() for l in open(AQ+'ferramentas/icones.txt') if l.strip() and l[0]!='#')
 A='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
 norm=lambda s:s.lower().replace('’',"'").strip()
@@ -39,5 +45,6 @@ for k in PK:
     o['w']=json.load(open(f'w_{k}.json')); ds=sorted({d for (p,_,_),D in H.items() if p==k for d in D}); o['dias']=[f'2026-12-{d}' for d in ds]; o['h']={}
     for (p,i,n),D in H.items():
         if p==k and i[:8] in ids: o['h'][i]=[''.join('-' if (z:=hora(D[d],h) if d in D else None) is None else A[min(61,round(z/5))] for h in range(7,24)) for d in ds]
+    if k=='ak': de_trem(o,'d5dfc051','4f391f0e')
     s=json.dumps(o,separators=(',',':'),ensure_ascii=False); open(AQ+f'dados/{k}.json','w').write(s)
     import gzip; print(k,len(o['r']),'brinquedos',len(o['c']),'restaurantes',len(o['s']),'shows',len(o['i']),'ícones',ds,len(s)//1024,'KB ->',len(gzip.compress(s.encode()))//1024,'KB')
