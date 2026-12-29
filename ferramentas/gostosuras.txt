@@ -1,0 +1,11 @@
+# Onde tem pretzel doce (p) e chocolate quente (c)
+# tipo|começo do id na fonte, ou lat,lon,área quando o carrinho não está nela|nome (com @lat,lon,área quando a fonte não diz)|o que é|como pedir|preço|último dia, se for de fim de ano|onde fica|fonte
+# x|p|o que dizer quando o parque não tem
+= epic
+= usf
+= ioa
+= mk
+= ep
+= hs
+= ak
+= sw

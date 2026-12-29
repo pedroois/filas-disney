@@ -25,7 +25,7 @@ def abre(k): # hora de abrir e de fechar de cada dia, para comparar dias que abr
             if s['type']!='OPERATING' or not '2026-12-20'<=s['date']<='2027-01-09': continue
             f=lambda t:int(t[11:13])+int(t[14:16])/60+(24 if t[:10]>s['date'] else 0); o[s['date']]=[f(s['openingTime']),f(s['closingTime'])]
     return {d:[int(x) if x==int(x) else x for x in v] for d,v in sorted(o.items())}
-R=tab('brinquedos.txt'); C=tab('restaurantes.txt'); IC=dict(l.split() for l in open(AQ+'ferramentas/icones.txt') if l.strip() and l[0]!='#')
+R=tab('brinquedos.txt'); C=tab('restaurantes.txt'); GO=tab('gostosuras.txt'); IC=dict(l.split() for l in open(AQ+'ferramentas/icones.txt') if l.strip() and l[0]!='#')
 A='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
 norm=lambda s:s.lower().replace('’',"'").strip()
 H=carrega(); os.makedirs(AQ+'dados',exist_ok=True)
@@ -41,6 +41,15 @@ for k in PK:
     for c in C[k]:
         q=byn[norm(c[0])]; n=seen.get(norm(c[0]),0); seen[norm(c[0])]=n+1; e=q[min(n,len(q)-1)]; l=e.get('location') or {}
         o['c'].append([e['id'],(c[4] if len(c)>4 else c[0]).replace('™','').replace('®',''),c[1],c[2],c[3],round(l['latitude'],6),round(l['longitude'],6)])
+    o['g']=[]; ca={c[0]:c for c in o['c']}
+    for g in GO.get(k,[]): # pretzel doce e chocolate quente
+        if g[0]=='x': o.setdefault('gx',{})[g[1]]=g[2]; continue
+        t,quem,nome,oq,pede,preco,ate,onde=g[:8]; assert t in 'pc' and len(g)==9,g
+        if ',' in quem: la,lo,ar=quem.split(','); i=''
+        else:
+            e=next(c for c in kids if c['id'].startswith(quem)); i=e['id']; z=ca.get(i); l=e.get('location') or {}; ar=quem and (z[2] if z else ''); la,lo=(z[5],z[6]) if z else (l.get('latitude'),l.get('longitude'))
+            if '@' in nome: nome,p=nome.split('@'); la,lo,ar=p.split(',')
+        assert ar and la,g; o['g'].append([t,i,nome,ar,round(float(la),6),round(float(lo),6),oq,pede,preco,ate,onde])
     ids={r[0][:8] for r in o['r']}
     for e in kids:
         if e['entityType']=='SHOW' and e['id'][:8] not in ids and e.get('location'): o['s'][e['id']]=[round(e['location']['latitude'],6),round(e['location']['longitude'],6)]
@@ -55,4 +64,4 @@ for k in PK:
     o['ab']=abre(k)
     if k=='ak': de_trem(o,'d5dfc051','4f391f0e')
     s=json.dumps(o,separators=(',',':'),ensure_ascii=False); open(AQ+f'dados/{k}.json','w').write(s)
-    import gzip; print(k,len(o['r']),'brinquedos',len(o['c']),'restaurantes',len(o['s']),'shows',len(o['i']),'ícones',ds,len(s)//1024,'KB ->',len(gzip.compress(s.encode()))//1024,'KB')
+    import gzip; print(k,len(o['r']),'brinquedos',len(o['c']),'restaurantes',len(o['g']),'gostosuras',len(o['s']),'shows',len(o['i']),'ícones',ds,len(s)//1024,'KB ->',len(gzip.compress(s.encode()))//1024,'KB')
