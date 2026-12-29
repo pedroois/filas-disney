@@ -35,29 +35,31 @@ function pinta(){
 function cabeTitulo(){const h=$('.t h1');let z=innerWidth>760?34:25;h.style.fontSize=z+'px';while(z>15&&h.scrollWidth>h.clientWidth)h.style.fontSize=--z+'px'}
 function relogio(){
   const p=[],o=expediente();if(L){const m=Math.floor((Date.now()-L.at)/6e4);p.push(caiu&&m>1?`Sem sinal · filas das ${hm(L.at)}`:m<2?`Filas das ${hm(L.at)}`:m<60?`Filas de ${m} min atrás`:`Filas das ${hm(L.at)}, desatualizadas`)}else p.push('Buscando os tempos…');
+  if(o&&L&&Date.now()<o[0]&&!O.some(x=>x.on&&x.w!==null)){const c=chegada(K,dia());if(c)p[0]=`chegue às ${hh(c.h)}`}
   if(o){const n=Date.now();p.push(n<o[0]?`abre às ${hm(o[0])}`:n<o[1]?`${caiu?'':'aberto '}até ${hm(o[1])}`:'fechado agora')}
   if(!caiu&&clima&&Date.now()-clima.at<72e5)p.push(Math.round(clima.t)+'°');$('#quando').textContent=p.join(' · ')}
 
 /* filas */
-// Ajusta só o que não cabe: o nome encolhe até 10 px; na faixa, some o desenho, a letra encolhe e, por fim, fica só o desenho.
-// Em tela estreita e alta (ou bem pequena), o nome pode usar duas linhas.
-const duasLinhas=()=>innerWidth<=340||innerWidth<=366&&innerHeight>=720;
+// Ajusta só o que não cabe: o nome encolhe até 12,6 px e, se ainda faltar espaço, quebra em duas linhas; na faixa, some o desenho, a letra encolhe e, por fim, fica só o desenho.
+// Em tela bem pequena, o nome pode usar duas linhas.
+const duasLinhas=()=>innerWidth<=340;
 const encolhe=()=>{for(const b of $$('#pick b'))for(let z=parseFloat(getComputedStyle(b).fontSize);z>8.7&&(b.scrollWidth>b.clientWidth||b.scrollHeight>b.clientHeight+1);z-=.3)b.style.fontSize=z-.3+'px';
   const r=document.createRange(),larg=e=>(r.selectNodeContents(e),r.getBoundingClientRect().width),cx=e=>e.getBoundingClientRect().width;
-  if(!duasLinhas())for(const b of $$('#lista:not(.g) .row b')){const c=b.clientWidth-.5,z=parseFloat(getComputedStyle(b).fontSize),w=larg(b);if(w<=c)continue;let n=Math.max(10,Math.floor(z*c/w*10)/10);b.style.fontSize=n+'px';while(n>10&&larg(b)>c)b.style.fontSize=(n=Math.max(10,n-.2))+'px'}
+  if(!duasLinhas())for(const b of $$('#lista:not(.g) .row b')){const c=b.clientWidth-.5,z=parseFloat(getComputedStyle(b).fontSize),w=larg(b);if(w<=c)continue;const n=Math.floor(z*c/w*10)/10;if(n<12.6){b.classList.add('q2');continue}b.style.fontSize=n+'px';if(larg(b)>c)b.style.fontSize=n-.2+'px'}
   for(const k of $$('#lista:not(.g) .k')){const n=k.querySelector('.tt_'),x=()=>larg(n)>cx(n)+.04;if(!x())continue;k.classList.add('ap');for(let z=11;z>9.8&&x();z-=.3)k.style.fontSize=z-.3+'px';if(x()){k.style.fontSize='';k.classList.replace('ap','so')}}};
 const nivelFila=w=>w<=25?1:w<=50?2:w<=80?3:4;
 const costuma=r=>{const v=costume(r).slice(3,14).filter(x=>x!==null);return v.length?r5(media(v)):null};
 function fila(o){
   if(o.on&&o.w!==null)return`<strong class="w w${nivelFila(o.w)}">${Math.abs(o.tr)>=5?`<em class="${o.tr>0?'s':'d'}" aria-label="${o.tr>0?'subindo':'caindo'}">${o.tr>0?'▲':'▼'}</em>`:''}${o.w}${o.w>99&&Math.abs(o.tr)>=5?'<small class="mm"> min</small>':' <small>min</small>'}</strong>`;
   if(o.on){const p=o.q.t?.find(t=>t>Date.now());return`<strong class="w w1${p?'':' tx'}">${p?hm(p):'Aberto'}</strong>`}
-  if(fechado()){const c=costuma(o);return`<span class="w0">${c?`costuma ${c}`:'Fechado'}</span>`}
+  if(!L||fechado()){const c=costuma(o);return`<span class="w0">${c?`costuma ${c}`:L?'Fechado':'…'}</span>`}
   return`<span class="w0">${o.q.s==='DOWN'?'Parado':o.q.s==='REFURBISHMENT'?'Em reforma':'Fechado'}</span>`}
 const visivel=o=>(area==='_'||o.a===area)&&(!fil.gui||comGui(o))&&(!fil.alm||calmo(o))&&(!fil.e||o.e===fil.e)&&(!fil.t||o.t===fil.t);
 const ordena={best:(a,b)=>a.nota-b.nota,min:(a,b)=>(a.w??999)-(b.w??999),land:(a,b)=>Object.keys(PARQUES[K].areas).indexOf(a.a)-Object.keys(PARQUES[K].areas).indexOf(b.a)||a.nota-b.nota,perto:(a,b)=>(aPe(a)??99)-(aPe(b)??99)};
-function li(o,g,x){const d=fui.has(o.id),p=aPe(o),ar=`<i class="ar">${esc(PARQUES[K].areas[o.a][1])}</i>`,ck=`<button class="ck" data-did="${o.id}" aria-pressed="${d}" aria-label="Já fui: ${esc(o.n)}">${md(K,o.id,o.a)}${g&&area==='_'?ar:''}</button>`,c=`class="${o.on?'':'off'} ${d?'did':''}" style="${faixa(K,o.a)}"`;
-  if(g)return`<li ${c}>${ck}<button class="row" data-more="${o.id}"><span class="n1_"><b>${esc(o.n)}</b>${fila(o)}</span><span class="k">${sv(o.t)}<span>${TIPOS[o.t][0]}</span>${barras(o.e)}<span>${NIVEL[o.e]}</span>${calmo(o)&&!fil.alm?`<span class="alm" title="Tranquilo depois do almoço">${sv('garfo')}</span>`:''}${comGui(o)?GUI:''}</span><span class="d_">${x?esc(o.d)+' ':''}${o.tip?`<b>${KIND[o.kind]}.</b> ${o.tip}`:x?'':esc(o.d)}${Math.abs(o.tr)>=5&&o.on?` ${o.tr>0?'Subiu':'Caiu'} ${Math.abs(o.tr)} min em 1 hora.`:''}${p?` Fica a ${p} min a pé.`:''}</span></button></li>`;
-  return`<li ${c}>${ck}<button class="row" data-more="${o.id}"><b>${esc(o.n)}</b><span class="v">${fila(o)}${comGui(o)?GUI:''}</span><span class="k">${ar}${sv(o.t)}<span class="tt_">${TIPOS[o.t][0]}</span>${calmo(o)?`<span class="alm" title="Tranquilo depois do almoço">${sv('garfo')}</span>`:''}${barras(o.e)}</span></button></li>`}
+const junto=s=>esc(s).replace(/\S+-\S+/g,'<span class="nb">$&</span>'); // palavra com hífen não quebra no meio
+function li(o,g,x){const d=feito(o.id),p=aPe(o),ar=`<i class="ar">${esc(PARQUES[K].areas[o.a][1])}</i>`,ck=`<button class="ck" data-did="${o.id}" aria-pressed="${d}" aria-label="Já fui: ${esc(o.n)}">${md(K,o.id,o.a)}${g&&area==='_'?ar:''}</button>`,c=`class="${o.on?'':'off'} ${d?'did':''}" style="${faixa(K,o.a)}"`;
+  if(g)return`<li ${c}>${ck}<button class="row" data-more="${o.id}"><span class="n1_"><b>${esc(o.n)}</b>${fila(o)}</span><span class="oq">${junto(o.oq)}</span><span class="k">${sv(o.t)}<span>${TIPOS[o.t][0]}</span>${barras(o.e)}<span>${NIVEL[o.e]}</span>${calmo(o)&&!fil.alm?`<span class="alm" title="Tranquilo depois do almoço">${sv('garfo')}</span>`:''}${comGui(o)?GUI:''}</span><span class="cr">${esc(o.cr)}</span><span class="d_">${x?esc(o.d)+' ':''}${o.tip?`<b>${KIND[o.kind]}.</b> ${o.tip}`:x?'':esc(o.d)}${Math.abs(o.tr)>=5&&o.on?` ${o.tr>0?'Subiu':'Caiu'} ${Math.abs(o.tr)} min em 1 hora.`:''}${p?` Fica a ${p} min a pé.`:''}</span></button></li>`;
+  return`<li ${c}>${ck}<button class="row" data-more="${o.id}"><span class="hd"><b>${esc(o.n)}</b><span class="oq">${junto(o.oq)}</span></span><span class="v">${fila(o)}${comGui(o)?GUI:''}</span><span class="pe"><span class="cr">${esc(o.cr)}</span><span class="k">${ar}${sv(o.t)}<span class="tt_">${TIPOS[o.t][0]}</span>${calmo(o)?`<span class="alm" title="Tranquilo depois do almoço">${sv('garfo')}</span>`:''}${barras(o.e)}</span></span></button></li>`}
 function proximos(n=3){const a=Date.now();return(L?.sh||[]).map(s=>({...s,t:s.t.filter(t=>t>a+6e4)})).filter(s=>s.t.length).sort((x,y)=>x.t[0]-y.t[0]).slice(0,n)}
 function filas(){
   const P=PARQUES[K],op=(v,a,t)=>`<option value="${v}" ${String(a)===String(v)?'selected':''}>${t}</option>`,tipos=[...new Set(D.R.map(r=>r.t))].sort((a,b)=>TIPOS[a][1].localeCompare(TIPOS[b][1]));
@@ -66,20 +68,20 @@ function filas(){
   const A=Object.keys(P.areas).map(a=>{const q=O.filter(o=>o.a===a&&o.on&&o.ref&&o.w!==null);return{a,g:q.length>1||(q.length&&O.filter(o=>o.a===a).length===1)?media(q.map(o=>o.w))/media(q.map(o=>o.ref)):9}}).sort((x,y)=>x.g-y.g),boa=A[0]?.g<.97?A[0].a:null;
   $('#areas').innerHTML=['_',...Object.keys(P.areas)].map(a=>`<button data-area="${a}" aria-pressed="${a===area}">${md(K,a,a,a===boa?'boa':'')}${a==='_'?'Tudo':P.areas[a][1]}</button>`).join('');$('#areas').dataset.boa=boa||'';
   // as três que mais valem a pena; com o parque fechado, por onde começar
-  const fe=fechado(),V=O.filter(visivel),pk=$('#pick'),c=V.filter(o=>o.on&&o.w!==null&&!fui.has(o.id)).sort((a,b)=>LEVES.has(a.t)-LEVES.has(b.t)||a.nota-b.nota).slice(0,3),cel=(o,z)=>`<button data-more="${o.id}">${md(K,o.id,o.a)}<span><strong>${z}</strong><b>${esc(o.n)}</b></span></button>`;pk.hidden=!L;
+  const fe=fechado(),V=O.filter(visivel),pk=$('#pick'),pos=o=>LEVES.has(o.t)?o.w<=25&&o.t!=='ij'?1:5:o.w>90?4:o.kind==='later'?3:o.w>=45&&o.g>=1.4?2:0,c=V.filter(o=>o.on&&o.w!==null&&!feito(o.id)).sort((a,b)=>pos(a)-pos(b)||a.nota-b.nota).slice(0,3),cel=(o,z)=>`<button data-more="${o.id}">${md(K,o.id,o.a)}<span><strong>${z}</strong><b>${esc(o.n)}</b></span></button>`;pk.hidden=!L;
   if(c.length)pk.innerHTML=`<em>${fil.alm?'Tranquilos que valem a pena':c[0].kind==='later'?'As melhores opções de agora':c.length>1?'Valem mais a pena agora':'Vale a pena agora'}</em>`+c.map(o=>cel(o,`${o.w} <small>min</small>`)).join('');
-  else{const m=fe?abertura().filter(x=>visivel(x.r)).slice(0,3):[];pk.innerHTML=m.length?`<em>${Date.now()<(expediente()?.[0]||0)?'Na abertura, comece por':'Fechado. Na abertura, comece por'}</em>`+m.map(x=>cel(x.r,hh(x.t))).join(''):`<p>${md(K,area)}${fe?'Parque fechado agora':V.some(o=>o.on)?'Você já foi em tudo que dá!':'Nada aberto com esse filtro'}</p>`}
+  else{const m=fe?abertura().filter(x=>visivel(x.r)).slice(0,3):[];pk.innerHTML=m.length?`<em>${Date.now()<(expediente()?.[0]||0)?'Na abertura, comece por':'Fechado. Na abertura, comece por'}</em>`+m.map(x=>cel(x.r,hh(h5(x.t)))).join(''):`<p>${md(K,area)}${fe?'Parque fechado agora':V.some(o=>o.on)?'Você já foi em tudo que dá!':'Nada aberto com esse filtro'}</p>`}
   // lista
-  const el=$('#lista'),g=V.length<=4||(area!=='_'&&K==='epic'),col=innerWidth>=760?4:2,H=$('main').clientHeight-($('#chips').offsetHeight||34)-22,alt=col>2?49:duasLinhas()?innerHeight>=720?67:62:innerHeight>=720?62:49,cab=Math.max(3,Math.floor((H+5)/(alt+5)));
-  const AA=Object.keys(P.areas),por=ordem==='land'&&area==='_'&&!g;V.sort((a,b)=>(por?AA.indexOf(a.a)-AA.indexOf(b.a):0)||fui.has(a.id)-fui.has(b.id)||b.on-a.on||(fe?b.pop-a.pop:ordena[ordem](a,b))||a.n.localeCompare(b.n));
-  const cort=!g&&!por&&!tudo&&col===2&&V.length>cab*2+2,X=cort?V.slice(0,(cab-1)*2):V,sh=fil.alm&&area==='_'?proximos(3):[];
+  const el=$('#lista'),g=V.length<=4||(area!=='_'&&K==='epic');
+  const AA=Object.keys(P.areas),por=ordem==='land'&&area==='_'&&!g;V.sort((a,b)=>(por?AA.indexOf(a.a)-AA.indexOf(b.a):0)||feito(a.id)-feito(b.id)||b.on-a.on||(fe?b.pop-a.pop:ordena[ordem](a,b))||a.n.localeCompare(b.n));
+  const lim=Math.max(16,innerWidth>=760?Math.floor($('#main').clientHeight/125)*4:0),cort=!g&&!por&&!tudo&&V.length>lim+4,X=cort?V.slice(0,lim):V,sh=fil.alm&&area==='_'?proximos(3):[];
   const titA=a=>{const q=O.filter(o=>o.a===a&&o.on&&o.w!==null);return`<li class="ca" style="${faixa(K,a)}"><b>${P.areas[a][0]}</b>${q.length?`<span>fila média de ${r5(media(q.map(o=>o.w)))} min</span>`:''}</li>`};
   el.className=(g?'g':'')+(fe?' fec':'')+(por?' por':'');el.innerHTML=X.map((o,i)=>(por&&o.a!==X[i-1]?.a?titA(o.a):'')+li(o,g,V.length<4)).join('')+(sh.length?`<li class="vz sh"><b>Sentado também vale</b>${sh.map(s=>`<span>${hm(s.t[0])} · ${esc(s.n)}</span>`).join('')}</li>`:'')+(cort?`<li class="mais0"><button class="mais" data-tudo="1">Ver todos os ${V.length}</button></li>`:'')+(V.length?'':'<li class="vz">Nenhum brinquedo com esse filtro.</li>');encolhe()}
 
 /* gráfico: dias anteriores em cinza, hoje na cor do parque */
 const teto=m=>[20,30,40,60,80,100,120,160,200,240,300].find(x=>x>=m)||Math.ceil(m/100)*100;
 function grafico(id,o){
-  const W=360,A=o.alt||168,l=27,r=12,t=16,b=20,x0=Math.max(7,Math.floor(o.ini)),x1=Math.min(24,Math.max(x0+4,Math.ceil(o.fim))),ok=(v,h)=>v!=null&&h+.5>=x0&&h+.5<=x1,vals=[...o.ps.flatMap(p=>p.filter(ok)),...o.md.filter(ok),...o.hoje.map(p=>p[1]),...o.prev.map(p=>p[1])].filter(x=>x!=null),mx=teto(Math.max(10,...vals));
+  const W=360,A=o.alt||168,l=27,r=12,t=16,b=20,x0=Math.max(7,Math.floor(Math.min(o.ini,o.hoje[0]?.[0]??24))),x1=Math.min(28,Math.max(x0+4,Math.ceil(o.fim))),ok=(v,h)=>v!=null&&h+.5>=x0&&h+.5<=x1,vals=[...o.ps.flatMap(p=>p.filter(ok)),...o.md.filter(ok),...o.hoje.map(p=>p[1]),...o.prev.map(p=>p[1])].filter(x=>x!=null),mx=teto(Math.max(10,...vals));
   const X=h=>l+(h-x0)/(x1-x0)*(W-l-r),Y=v=>t+(1-v/mx)*(A-t-b),cam=P=>{let s='',u=0;for(const[h,v]of P){if(v==null){u=0;continue}s+=(u?'L':'M')+X(h).toFixed(1)+' '+Y(v).toFixed(1);u=1}return s},ph=v=>v.map((x,i)=>[i+7.5,ok(x,i+7)?x:null]);
   const u=o.hoje.filter(p=>p[1]!=null).at(-1),pr=u?[u,...o.prev.filter(p=>p[0]>u[0])]:o.prev,pas=x1-x0>11?3:2;
   G[id]={...o,x0,x1,X,Y,l,W,r,mx};
@@ -90,22 +92,21 @@ function mira(ev){const b=ev.target.closest?.('.gr');$$('.tt').forEach(t=>t.pare
   t.style.left=lim(o.X(h)/o.W*q.width,70,q.width-70)+'px';b.querySelector('.mira').setAttribute('d',`M${o.X(h)} 14V${o.Y(0)}`);b.querySelector('.mira').setAttribute('opacity','.35')}
 const nomeDias=()=>{const d=D.ds;if(!d.length)return'';const f=x=>+x.slice(8);return d[0].slice(5,7)===d.at(-1).slice(5,7)?`dias ${f(d[0])} a ${f(d.at(-1))}/${d[0].slice(5,7)}`:`dias ${f(d[0])}/${d[0].slice(5,7)} a ${f(d.at(-1))}/${d.at(-1).slice(5,7)}`};
 function curvas(r,o){const F=fecha(),I=abreH(),h=o?.on||L?hora(Date.now()):I,hoje=[];if(!fechado()||Date.now()>(expediente()?.[1]||0))for(let x=I;x<=Math.min(h,F);x+=.5){const v=hojeEm(r.id,x);hoje.push([x,v])}
-  if(o?.on&&o.w!==null)hoje.push([Math.min(h,F),o.w]);const prev=[];for(let x=Math.ceil(Math.max(h,I)*2)/2+(o?.on?0:.5);x<=F;x+=.5){const v=previsto(r,x,o?.on&&o.w!==null?h:null);if(v!==null)prev.push([x,v])}
+  const hl=L?hora(L.at):h;if(o?.on&&o.w!==null)hoje.push([Math.min(hl,F),o.w]);const prev=[];for(let x=Math.ceil(Math.max(h,I)*2)/2+(o?.on?0:.5);x<=F;x+=.5){const v=previsto(r,x,o?.on&&o.w!==null?hl:null);if(v!==null)prev.push([x,v])}
   return{ps:r.ps,md:r.md,hoje:hoje.filter((p,i)=>p[1]!==null||hoje[i+1]?.[1]!=null),prev:h<F?prev:[],ini:I,fim:F,dias:nomeDias()}}
 function emTabela(o,nota=''){const hs=[];for(let h=Math.floor(o.ini);h<o.fim;h++)hs.push(h);const pt=(P,h)=>P.filter(p=>Math.abs(p[0]-h-.5)<.3).at(-1)?.[1];return`<details class="ab"><summary>Ver em números</summary><table><tr><th>Hora</th><th>Hoje</th><th>Costume</th><th>Previsão</th></tr>${hs.map(h=>`<tr><td>${h%24}h</td><td>${pt(o.hoje,h)!=null?Math.round(pt(o.hoje,h)):'–'}</td><td>${o.md[h-7]!=null?Math.round(o.md[h-7]):'–'}</td><td>${pt(o.prev,h)!=null?r5(pt(o.prev,h)):'–'}</td></tr>`).join('')}</table>${nota?`<p class="sub">${nota}</p>`:''}</details>`}
 
 /* ficha do brinquedo */
+const sobreR=r=>`${r.oq?`<p class="oq_">${esc(r.oq)}</p>`:''}<div class="tags">${[sv(r.t)+TIPOS[r.t][1],barras(r.e)+NIVEL[r.e],...(r.cr?r.cr.split(' · ').map(esc):[]),r.h>0?`a partir de ${NF(r.h/100)} m`:r.h===0?'sem altura mínima':'altura: confira na entrada'].map(x=>`<span class="tg">${x}</span>`).join('')}${comGui(r)?`<span class="tg gg">${MENINO}Com o Gui</span>`:''}${calmo(r)?`<span class="tg">${sv('garfo')}Bom depois do almoço</span>`:['si','ql'].includes(r.t)||r.m.includes('g')||r.e>2?'<span class="tg">Evite de barriga cheia</span>':''}</div>`;
 function ficha(id){
-  const o=O.find(x=>x.id===id);if(!o)return;const d=fui.has(id),P=PARQUES[K],r=D.by[id],q=o.q,tg=(x,c='')=>`<span class="tg ${c}">${x}</span>`,al=avisos[id],alvo=al??(o.w!==null?Math.max(5,r5(o.w*.7)):30),e=K==='epic'&&EPICA[o.a];
-  r.rp??=repete(r.ps,r.md);const T=[tg(sv(o.t)+TIPOS[o.t][1]),tg(barras(o.e)+NIVEL[o.e])];
-  T.push(o.h>0?tg(`a partir de ${NF(o.h/100)} m`):o.h===0?tg('sem altura mínima'):tg('altura: confira na entrada'));
-  if(comGui(o))T.push(tg(MENINO+'Com o Gui','gg'));if(calmo(o))T.push(tg(sv('garfo')+'Bom depois do almoço'));else if(['si','ql'].includes(o.t)||o.m.includes('g')||o.e>2)T.push(tg('Evite de barriga cheia'));
+  const o=O.find(x=>x.id===id);if(!o)return;const d=feito(id),P=PARQUES[K],r=D.by[id],q=o.q,al=avisos[id],alvo=al??(o.w!==null?Math.max(5,r5(o.w*.7)):30),e=K==='epic'&&EPICA[o.a];
+  r.rp??=repete(r.ps,r.md);
   const dis=['mk','ep','hs','ak'].includes(K),jt=[o.m.includes('c')?'Coberto':'Ao ar livre',o.m.includes('m')&&'molha',o.m.includes('s')&&'tem escuro ou sustos',q.g&&'tem single rider'].filter(Boolean),ll=[junta(jt)];
   if(q.v?.[0]==='AVAILABLE'&&q.v[1])ll.push(`${dis?'Lightning Lane':'Fila virtual'}: próxima entrada às ${hm(q.v[1])}`);else if(dis&&q.v&&o.on)ll.push('Lightning Lane esgotado por enquanto');if(q.p?.[0]==='AVAILABLE')ll.push(`Lightning Lane avulso${q.p[2]?` por ${esc(q.p[2])}`:''}${q.p[1]?`, às ${hm(q.p[1])}`:''}`);if(q.o)ll.push(`Funciona das ${hm(q.o[0])} às ${hm(q.o[1])}`);const nx=q.t?.filter(t=>t>Date.now()).slice(0,4);if(nx?.length)ll.push('Próximos horários: '+nx.map(hm).join(', '));
   const cv=curvas(r,o),p=aPe(o),tem=r.md.some(x=>x!==null);
-  $('#dlg').innerHTML=`<div class="dh"${e?` style="--c1:${e[1][0]};--c2:${e[1][1]};--c3:${e[1][2]};--f:${ff(e[0])}"`:''}>${cena(e?o.a:K)}${md(K,id,o.a)}<h2>${esc(o.n)}<small>${P.areas[o.a][0]}${p?` · ${p} min a pé`:''}</small></h2><strong>${o.on&&o.w!==null?`${o.w} <small>min</small>`:`<small>${o.on?'Aberto':q.s==='DOWN'?'Parado':'Fechado'}</small>`}</strong></div>
-<div class="tags">${T.join('')}</div><p class="dp">${esc(o.d)}${o.tip&&o.on?` <b>${KIND[o.kind]}.</b> ${o.tip}${Math.abs(o.tr)>=5?` ${o.tr>0?'Subiu':'Caiu'} ${Math.abs(o.tr)} min em 1 hora.`:''}`:o.desde?` Parado desde ${hm(o.desde)}.`:''}</p>${ll.length?`<p class="sub">${ll.join('. ')}.</p>`:''}
+  $('#dlg').innerHTML=`<div class="dh"${e?` style="--c1:${e[1][0]};--c2:${e[1][1]};--c3:${e[1][2]};--f:${ff(e[0])}"`:''}>${cena(e?o.a:K)}${md(K,id,o.a)}<h2 tabindex="-1" autofocus>${esc(o.n)}<small>${P.areas[o.a][0]}${p?` · ${p} min a pé`:''}</small></h2><strong>${o.on&&o.w!==null?`${o.w} <small>min</small>`:`<small>${o.on?'Aberto':q.s==='DOWN'?'Parado':'Fechado'}</small>`}</strong></div>
+${sobreR(o)}<p class="dp">${esc(o.d)}${o.tip&&o.on?` <b>${KIND[o.kind]}.</b> ${o.tip}${Math.abs(o.tr)>=5?` ${o.tr>0?'Subiu':'Caiu'} ${Math.abs(o.tr)} min em 1 hora.`:''}`:o.desde?` Parado desde ${hm(o.desde)}.`:''}</p>${ll.length?`<p class="sub">${ll.join('. ')}.</p>`:''}
 ${tem?`<h3 class="gt_">Fila ao longo do dia${r.rp?` <small class="rp r${r.rp.c>=.7?1:r.rp.c>=.5?2:3}">${r.rp.t}</small>`:''}</h3>${grafico('f',{...cv,nome:`Fila de ${o.n} por hora`,alt:148})}${emTabela(cv,r.rp?.e!=null?`Prever 2 a 3 horas antes errou uns ${r.rp.e} min, em média, nesses dias.`:'')}`:''}
-<div class="av"><button data-av="-5" aria-label="Diminuir">−</button><button data-av="5" aria-label="Aumentar">+</button><span>Avisar ${o.on?'se ':'quando '}${o.on?`chegar a <b id="alvo">${alvo}</b> min`:'<b id="alvo" hidden>0</b>reabrir'}</span><button class="lg_ ${al!=null?'on':''}" data-avisa="${id}">${al!=null?'Avisando':'Avisar'}</button></div>
-<div class="bt"><button class="p" data-did="${id}">${d?'Desmarcar':'Já fui!'}</button><button data-nomapa="${id}">Ver no mapa</button><button data-close>Fechar</button></div>`;
+<div class="av"><button data-av="-5" aria-label="Diminuir">−</button><button data-av="5" aria-label="Aumentar">+</button><span>Avisar ${o.on?'se ':'quando '}${o.on?`chegar a <b id="alvo">${alvo}</b> min`:'<b id="alvo" hidden>0</b>reabrir'}</span><button class="lg_ ${al!=null&&(o.on||al===0)?'on':''}" data-avisa="${id}">${al!=null&&(o.on||al===0)?'Avisando':'Avisar'}</button></div>
+${aba==='roteiro'&&plan?.ja&&!d&&o.on?`<div class="bt"><button data-agora="${id}">${agoraR?.id===id?'Desistimos deste agora':'Vamos neste agora'}</button></div>`:''}<div class="bt"><button class="p" data-did="${id}">${d?'Desmarcar':'Já fui!'}</button><button data-nomapa="${id}">Ver no mapa</button><button data-close>Fechar</button></div>`;
   $('#dlg').dataset.id=id;$('#dlg').scrollTop=0}
