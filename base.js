@@ -119,7 +119,7 @@ function estuda(r){
   else if(ec>=20&&b[0]<=o.w*.65){o.kind='later';o.tip=`Perto das ${o.low[1]}h deve cair para uns ${o.low[0]} min.`}
   else{o.kind='ok';o.tip=o.g>=1.25?`Acima do ${com}.`:q.f?`Dentro do ${com}.`:`Normal para este horário (${o.ref} min).`}
   // vale a pena: o quanto é imperdível, menos o tempo de fila e o que se ganha esperando; shows e personagens vêm depois
-  const p=aPe(r);o.nota=o.w*.02+Math.max(0,o.w-60)*.005+(o.low?Math.max(0,o.w-o.low[0])*.014:0)+lim(o.tr/200,-.1,.1)-VALE(r)+(LEVES.has(r.t)?.8:0)+(p===null?0:Math.min(.5,p/30));return o}
+  const p=aPe(r);o.nota=o.w*.02+Math.max(0,o.w-60)*.005+(o.low?Math.max(0,o.w-o.low[0])*.014:0)+lim(o.tr/200,-.1,.1)-MERITO(r)+(LEVES.has(r.t)?.8:0)+(p===null?0:Math.min(.5,p/30));return o}
 const KIND={now:'Vá agora',ok:'Pode ir',later:'Melhor depois'};
 
 /* distância */
@@ -147,12 +147,13 @@ const lota=h=>{const n=LOTA.findIndex(x=>x[0]>h);if(n<1)return n?LOTA.at(-1)[1]:
 /* cronograma: testa muitas ordens e fica com a que rende mais */
 // ids: {id: 1 normal, 2 não abro mão, 3 só entra na digestão}
 // o: ini, fim, folga (h depois de fechar), vivo, come ([[hora, nome]]), leve (até que horas só vale calmo), de (de onde sai)
-const VALOR=[0,.35,.65,1.05,1.7,2.4],VALE=r=>(VALOR[r.es]+r.pop/250)*(fui.has(r.id)?.45:1), // imperdível vale quase sete vezes um de criança pequena
-  RESPIRO=5/60; // 5 min por brinquedo para sair, juntar todo mundo e pegar a mochila
+let jaVai=new Set; // o que já está no plano de um dia anterior da viagem
+const VALOR=[0,.3,.6,1.05,1.8,2.9],REP=[0,.2,.25,.35,.5,.6],rep=r=>fui.has(r.id)?REP[r.es]:1,VALE0=r=>(VALOR[r.es]+r.pop/250)*rep(r),MERITO=r=>([0,.35,.65,1.05,1.7,2.4][r.es]+r.pop/250)*rep(r),VALE=r=>VALE0(r)*(jaVai.has(r.id)&&!fui.has(r.id)?REP[r.es]+.1:1), // imperdível vale quase dez vezes um de criança pequena; repetir vale menos
+  CANSA=.15,RESPIRO=5/60; // 5 min por brinquedo para sair, juntar todo mundo e pegar a mochila
 const abreR=r=>{const q=L?.q[r.id]?.hr;return q?hora(q[0]):r.de||0},fechaR=r=>{const q=L?.q[r.id]?.hr;return q?hora(q[1]-6e4)+1/60:r.ate??99}; // hora do próprio brinquedo: oficial hoje; nos outros dias, a que se viu
 const abertoAs=(r,x)=>x>=abreR(r)-.02&&x<=fechaR(r)-.05;
 function planeja(ids,o){
-  const vale=o.vale||VALE,come=o.come||[],N=Object.keys(ids).map(id=>D.by[id]).filter(Boolean),t0=o.vivo?(L?hora(L.at):o.ini):null,L0=o.feixe||(N.length>12?120:200),mem={},custo=w=>w*.009+Math.max(0,w-40)*.012,obj=e=>e.v-e.z;
+  const vale=o.vale||VALE,come=o.come||[],N=Object.keys(ids).map(id=>D.by[id]).filter(Boolean),t0=o.vivo?(L?hora(L.at):o.ini):null,L0=o.feixe||(N.length>12?120:200),mem={},custo=w=>w*.009+Math.max(0,w-40)*.012,obj=e=>e.v-e.z-(e.t-o.ini)*CANSA; // ficar mais tarde só para esperar também cansa
   const esp=(r,x)=>{const c=r.i+'|'+Math.round(x*12);return mem[c]??=(()=>{const p=previsto(r,x,t0);return p===null?15:Math.max(3,p)})()};
   const e0={t:o.ini,u:o.de,v:0,x:0n,p:0,l:o.leve||0,f:0,z:0,q:0};
   // meia hora de folga, quando tudo está cheio
@@ -162,7 +163,7 @@ function planeja(ids,o){
     let t=e.t,l=e.l,p=e.p,at=0,z=null;if(!pr&&p<come.length&&t>=come[p][0]-.1){z={t,nome:come[p][1]};at=Math.max(0,t-come[p][0])*.8;t+=.75+lota(t)/60;l=t+DIG;p++}
     const m=e.u==null?(dentro()?metros(eu,r)*1.35:330):D.anda(e.u,r.i),c0=t+m/65/60,cal=calmo(r);let ch=c0,w=esp(r,ch);if(!cal&&!pr)for(let y=0;y<2&&ch+w/60<l;y++){ch=l-w/60;w=esp(r,ch)} // a fila também conta como digestão
     const emb=ch+w/60;if(ch>o.fim-.08||emb>o.fim+(o.folga||0)||!abertoAs(r,ch))return null;
-    return{t:emb+DURA[r.t]/60+RESPIRO,u:r.i,x:e.x|bit,p,l,q:e.q,f:e.f+w,z:e.z+custo(w)+at+(ch-c0)*.5,v:e.v+(o.antes===r.id&&!e.x?.15:0)+(pr?9:ids[r.id]===2?5:ids[r.id]===3?ch<l?.24+VALOR[r.es]*.25:-9:vale(r)),a:e,n:{r,i:n,t:ch,w:Math.round(w),m:Math.round(m),c:ch<l,z,emb,l}}};
+    return{t:emb+DURA[r.t]/60+RESPIRO,u:r.i,x:e.x|bit,p,l,q:e.q,f:e.f+w,z:e.z+custo(w)+at+(ch-c0)*.5,v:e.v+(o.antes===r.id&&!e.x?.15:0)+(pr?9:ids[r.id]===2?5:ids[r.id]===3?ch<l?(.24+VALOR[r.es]*.25)*(fui.has(r.id)||jaVai.has(r.id)?.6:1):-9:vale(r)),a:e,n:{r,i:n,t:ch,w:Math.round(w),m:Math.round(m),c:ch<l,z,emb,l}}};
   // ajuste fino: põe, tira, troca e muda de lugar (um ou dois seguidos) enquanto o dia melhora
   const ordem=e=>{const s=[];for(;e?.n;e=e.a)s.unshift(e.n.i);return s},testa=s=>{let e=e0,b=e0;for(const n of s){e=n<0?pausa(e):segue(e,n);if(!e)return null;if(obj(e)>obj(b))b=e}return b};
   const afina=m=>{const tenta=q=>{const e=testa(q);if(e&&obj(e)>obj(m)+.01){m=e;return true}return false};
