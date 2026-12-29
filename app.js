@@ -11,7 +11,7 @@ function desenha(){
   if($('#dlg').open&&$('#dlg').dataset.id&&!$('#dlg details')?.open){const y=$('#dlg').scrollTop,al=$('#alvo')?.textContent;ficha($('#dlg').dataset.id);if(al&&$('#alvo')&&(al==='0')===$('#alvo').hidden)$('#alvo').textContent=al;$('#dlg').scrollTop=y}}
 async function abre(k,meu){
   if(meu)ls.set('parque',{k,dia:dia()});else if(!plano(dia()))ls.set('parque',{k,dia:dia()});
-  K=k;area='_';tudo=comT=lotT=false;comido=0;fil.t='';fil.e=0;O=[];D=DD[k]||null;L=LL[k]||null;const g=ls.get('vivo:'+k,null);if(!L&&g&&dia(g.at)===dia())L=g;$('#escolha').hidden=true;if($('#dlg').open)$('#dlg').close();$('#cartao').hidden=true;$('.md').style.bottom='';$('#msg').textContent='';
+  K=k;plan=null;area='_';tudo=comT=lotT=false;comido=0;fil.t='';fil.e=0;O=[];D=DD[k]||null;L=LL[k]||null;const g=ls.get('vivo:'+k,null);if(!L&&g&&dia(g.at)===dia())L=g;$('#escolha').hidden=true;if($('#dlg').open)$('#dlg').close();$('#cartao').hidden=true;$('.md').style.bottom='';$('#msg').textContent='';
   $('#lista').innerHTML='';$('#areas').innerHTML='';$('#pick').hidden=true;desenha();
   if(!D){try{const j=prepara(DD[k]||await busca(`dados/${k}.json`),k);DD[k]=j}catch{return $('#msg').textContent='Não consegui abrir este parque. Veja o sinal e toque em atualizar.'}if(K!==k)return;D=DD[k]}
   desenha();atualiza()}
@@ -42,12 +42,12 @@ document.addEventListener('click',async e=>{
   if(tem('more')){if(!s.more)return;ficha(s.more);if(!dlg.open)dlg.showModal();return}
   if(tem('dia')){fichaDia(s.dia);dlg.showModal();const k=plano(s.dia).ks[0];if(k&&(!SS[k]||!DD[k]))Promise.all([agenda(k),carrega(k)]).then(()=>dlg.open&&!dlg.dataset.id&&$('#p-d')?.dataset.d===s.dia&&fichaDia(s.dia));return}
   if(tem('diar')){if(dlg.open)dlg.close();diaR=s.diar;modoR='melhor';parteR=parqR='';montando=false;if(aba!=='roteiro'){aba='roteiro';desenha()}else roteiro();topoM();return $(`.dias [data-diar="${diaR}"]`)?.scrollIntoView({inline:'center',block:'nearest'})}
-  if(tem('av')){const a=$('#alvo');if(!a.hidden)a.textContent=lim(+a.textContent+ +s.av,5,240);return}
+  if(tem('av')){const a=$('#alvo'),id=dlg.dataset.id;if(!a.hidden){a.textContent=lim(+a.textContent+ +s.av,5,240);if(avisos[id]>0){avisos[id]=+a.textContent;ls.set('avisos',avisos)}}return}
   if(tem('avisa')){if(b.classList.contains('on'))delete avisos[s.avisa];else{avisos[s.avisa]=+$('#alvo').textContent;toast('Combinado! O aviso funciona com o app aberto na tela.')}ls.set('avisos',avisos);ls.set('avdia',dia());return desenha()}
   if(tem('cam')){cam.has(s.cam)?cam.delete(s.cam):cam.add(s.cam);ls.set('camadas',[...cam]);b.setAttribute('aria-pressed',cam.has(s.cam));return pinos()}
   if(tem('z')){if(s.z==='mais')Mapa.zoom(1.6);else if(s.z==='menos')Mapa.zoom(.625);else if(s.z==='tudo')Mapa.tudo(500,FOLGA);else{b.classList.add('on');if(await localiza()){if(dentro()){const[x,y]=Mapa.xy(eu.la,eu.lo);Mapa.voa(x,y,Math.max(1.8,Mapa.v.s),600)}else toast('Você está fora deste parque agora.')}else b.classList.remove('on')}return}
   if(tem('pino'))return cartao(s.pino);if(tem('cartao'))return cartao(null);if(tem('rota'))return caminho(s.rota);
-  const rb=diaR?plano(diaR).ks[0]:K,rk=()=>parqR||rb,rd=diaR||dia(),ja_=!!plan?.ja&&!diaR,grava=(r,k=rk())=>ls.set(rotK(k,rd,ja_),r);
+  const rb=diaR?plano(diaR).ks[0]:plan?.A||K,rk=()=>parqR||rb,rd=diaR||dia(),ja_=!!plan?.ja&&!diaR,grava=(r,k=rk())=>ls.set(rotK(k,rd,ja_),r);
   if(tem('sel')){const r=rotDados(rk(),rd,ja_),v=r.sel[s.sel]||0;if(v===2)delete r.sel[s.sel];else r.sel[s.sel]=v+1;delete r.auto;grava(r);montando=true;return roteiro()}
   if(tem('limpa')){const r=rotDados(rk(),rd,ja_);r.sel={};delete r.auto;grava(r);montando=true;return roteiro()}if(tem('monta')){montando=false;parqR='';roteiro();return topoM()}if(tem('escolhe')){montando=true;parqR='';roteiro();return topoM()}
   if(tem('qual')){parqR=s.qual;return roteiro()}if(tem('op')){const r=rotDados(rb,rd,ja_);r[s.op]=r[s.op]?0:1;grava(r,rb);return roteiro()}if(tem('comendo')){comendo=!comendo;return roteiro()}if(tem('comi')){comeu=s.comi==='x'?0:Date.now()-s.comi*6e4;ls.set('comeu',comeu);comendo=false;return desenha()}
@@ -60,7 +60,7 @@ document.addEventListener('click',async e=>{
   if(tem('gui')){gui=lim(gui+ +s.gui,80,200);ls.set('gui',gui);$('#g-h').textContent=NF(gui/100)+' m';return desenha()}
   if(tem('sobre')){sobre();return dlg.showModal()}if(tem('app'))return manda(`Filas ao vivo dos parques de Orlando, com mapa e roteiro: ${location.origin+location.pathname}`);
   if(tem('par'))return});
-document.addEventListener('change',e=>{const t=e.target,rk=diaR?plano(diaR).ks[0]:K,rd=diaR||dia(),ja=!!plan?.ja&&!diaR;
+document.addEventListener('change',e=>{const t=e.target,rk=diaR?plano(diaR).ks[0]:plan?.A||K,rd=diaR||dia(),ja=!!plan?.ja&&!diaR;
   if(t.id==='s-o'){ordem=t.value;ls.set('aba',ordem)}else if(t.id==='s-t')fil.t=t.value;else if(t.id==='s-e')fil.e=+t.value;else if(t.id==='r-i'||t.id==='r-f'){const x=rotDados(rk,rd,ja);x[t.id==='r-i'?'ini':'fim']=t.id==='r-i'?t.value:+t.value;ls.set(rotK(rk,rd,ja),x)}
   else if(t.id==='p-d'){const p=ls.get('plano',{}),d=t.dataset.d;if(!t.value)delete p[d];else p[d]=t.value==='livre'?[]:t.value.split(',');ls.set('plano',p);if(d===dia())ls.set('parque',null);fichaDia(d);desenha();horarios();return}else return;
   tudo=false;t.blur();desenha()});

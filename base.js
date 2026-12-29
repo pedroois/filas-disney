@@ -23,7 +23,7 @@ let K=null,D=null,L=null;           // parque aberto, ficha dele e leitura ao vi
 const DD={},LL={},HH={},SS={},hAt={};
 let fui=new Set(ls.get('jafui',[])),fuiDia=ls.get('fuidia',{}),avisos=ls.get('avdia','')===dia()?ls.get('avisos',{}):{},gui=ls.get('gui',129),eu=null,clima=ls.get('clima',null);
 const feito=id=>fui.has(id)&&(!fuiDia[id]||fuiDia[id]===dia()); // já foi hoje? A marca de outro dia não conta na segunda visita
-const comGui=r=>r.h<=gui,calmo=r=>r.m.includes('b');
+const comGui=r=>r.h>=0&&r.h<=gui,calmo=r=>r.m.includes('b');
 
 /* ficha do parque */
 function prepara(j,k){
@@ -112,12 +112,14 @@ function estuda(r){
   const F=Math.min(fecha(),fechaR(r));let b=null;for(let x=Math.floor(h)+1.5;x<=F-.75;x++){const p=previsto(r,x,h);if(p!==null&&(b===null||p<b[0]-3))b=[p,x]}
   if(b){o.low=[r5(b[0]),Math.floor(b[1])]}
   const ec=b?o.w-b[0]:0;
+  const com=q.f?`previsto para este horário (${o.ref} min)`:`normal deste horário (${o.ref} min)`;
   if(o.ref===null){o.kind='ok';o.tip='Ainda sem histórico para comparar.'}
-  else if(!b||ec<=lim(o.w*.2,8,12)){o.kind='now';o.tip='Até fechar, não deve ficar bem menor que isso.'}
-  else if(o.g<=.85){o.kind='now';o.tip=`Abaixo do normal deste horário (${o.ref} min).`+(ec>=20?` Perto das ${o.low[1]}h pode cair para uns ${o.low[0]}.`:'')}
+  else if((!b||ec<=lim(o.w*.2,8,12))&&(o.g<1.25||o.w<=15)){o.kind='now';o.tip='Até fechar, não deve ficar bem menor que isso.'}
+  else if(o.g<=.85){o.kind='now';o.tip=`Abaixo do ${com}.`+(ec>=20?` Perto das ${o.low[1]}h pode cair para uns ${o.low[0]}.`:'')}
   else if(ec>=20&&b[0]<=o.w*.65){o.kind='later';o.tip=`Perto das ${o.low[1]}h deve cair para uns ${o.low[0]} min.`}
-  else{o.kind='ok';o.tip=o.g>=1.25?`Acima do normal deste horário (${o.ref} min).`:`Normal para este horário (${o.ref} min).`}
-  const p=aPe(r);o.nota=({now:0,ok:1,later:2})[o.kind]+(o.g??1)+lim(o.tr/100,-.2,.2)-Math.min(.6,r.pop/220)+(LEVES.has(r.t)?1.1:r.t==='gg'?.25:0)+Math.max(0,o.w-60)/90+(p===null?0:Math.min(.5,p/30));return o}
+  else{o.kind='ok';o.tip=o.g>=1.25?`Acima do ${com}.`:q.f?`Dentro do ${com}.`:`Normal para este horário (${o.ref} min).`}
+  // vale a pena: o quanto é imperdível, menos o tempo de fila e o que se ganha esperando; shows e personagens vêm depois
+  const p=aPe(r);o.nota=o.w*.02+Math.max(0,o.w-60)*.005+(o.low?Math.max(0,o.w-o.low[0])*.014:0)+lim(o.tr/200,-.1,.1)-VALE(r)+(LEVES.has(r.t)?.8:0)+(p===null?0:Math.min(.5,p/30));return o}
 const KIND={now:'Vá agora',ok:'Pode ir',later:'Melhor depois'};
 
 /* distância */
