@@ -1,5 +1,5 @@
 // Guarda o app no celular: abre na hora, mesmo com sinal ruim, e troca de versão sozinho e por inteiro.
-const V='23',C='filas-orlando-'+V,LETRAS='filas-letras-1',
+const V='24',C='filas-orlando-'+V,LETRAS='filas-letras-1',
   CASCA=['./','app.css','parques.js','arte.js','icones.js','mapa.js','base.js','telas.js','dirce.js','hora.js','roteiro.js','abas.js','app.js'],
   RESTO=['epic','usf','ioa','mk','ep','hs','ak','sw'].flatMap(k=>[`dados/${k}.json`,`mapas/${k}.json`]),
   FONTES=['figtree','berkshire','caesar','comfortaa','federo','grenze','lilita','limelight','macondo','metamorphous','righteous','sansita'].map(f=>`letras/${f}.woff2`);

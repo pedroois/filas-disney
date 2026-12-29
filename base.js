@@ -161,7 +161,7 @@ function planeja(ids,o){
   // do ponto em que se está até sair do próximo brinquedo; a refeição entra sozinha quando chega a hora
   const segue=(e,n)=>{const r=N[n],bit=1n<<BigInt(n),pr=o.prim&&!e.x;if(e.x&bit||pr&&r.id!==o.prim)return null;
     let t=e.t,l=e.l,p=e.p,at=0,z=null;if(!pr&&p<come.length&&t>=come[p][0]-.1){z={t,nome:come[p][1]};at=Math.max(0,t-come[p][0])*.8;t+=.75+lota(t)/60;l=t+DIG;p++}
-    const m=e.u==null?(dentro()?metros(eu,r)*1.35:330):D.anda(e.u,r.i),c0=t+m/65/60,cal=calmo(r);let ch=c0,w=esp(r,ch);if(!cal&&!pr)for(let y=0;y<2&&ch+w/60<l;y++){ch=l-w/60;w=esp(r,ch)} // a fila também conta como digestão
+    const m=e.u==null?(dentro()?metros(eu,r)*1.35:330):D.anda(e.u,r.i),c0=t+m/65/60,cal=calmo(r);let ch=c0,w=esp(r,ch);if(!cal&&!pr){for(let y=0;y<2&&ch+w/60<l;y++){ch=l-w/60;w=esp(r,ch)}ch=Math.max(ch,l-w/60)} // a fila também conta como digestão
     const emb=ch+w/60;if(ch>o.fim-.08||emb>o.fim+(o.folga||0)||!abertoAs(r,ch))return null;
     return{t:emb+DURA[r.t]/60+RESPIRO,u:r.i,x:e.x|bit,p,l,q:e.q,f:e.f+w,z:e.z+custo(w)+at+(ch-c0)*.5,v:e.v+(o.antes===r.id&&!e.x?.15:0)+(pr?9:ids[r.id]===2?5:ids[r.id]===3?ch<l?(.24+VALOR[r.es]*.25)*(fui.has(r.id)||jaVai.has(r.id)?.6:1):-9:vale(r)),a:e,n:{r,i:n,t:ch,w:Math.round(w),m:Math.round(m),c:ch<l,z,emb,l}}};
   // ajuste fino: põe, tira, troca e muda de lugar (um ou dois seguidos) enquanto o dia melhora
