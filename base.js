@@ -132,11 +132,11 @@ function repete(ps,md){
     if(X.length<6)return;const a=media(X),b=media(Y);let sxy=0,sx=0,sy=0;X.forEach((x,j)=>{sxy+=(x-a)*(Y[j]-b);sx+=(x-a)**2;sy+=(Y[j]-b)**2});if(sx>0&&sy>0)cs.push(sxy/Math.sqrt(sx*sy));
     for(let h=2;h<12;h++)for(const d of[2,3])if(p[h]!==null&&m[h]!==null&&p[h+d]!=null&&m[h+d]!=null){const l=d===2?.4:.2,f=lim(p[h]/Math.max(5,m[h]),.5,2);er.push(Math.abs(l*p[h]+(1-l)*m[h+d]*(1+(f-1)*.75)-p[h+d]))}});
   if(!cs.length)return null;const c=med(cs);return{c,e:er.length?Math.round(media(er)):null,t:c>=.7?'Repete bem':c>=.5?'Repete mais ou menos':'Muda muito'}}
-function parqueDias(){ // curva média do parque em cada dia, descontando brinquedo parado
-  const R=D.R.filter(r=>r.pop>=10),b=Array.from({length:17},(_,h)=>{const v=R.filter(r=>r.md[h]!==null);return v.length>=R.length*.5?media(v.map(r=>r.md[h])):null});
+function parqueDias(Q=D.R){ // curva média do parque (ou de um grupo) em cada dia, descontando brinquedo parado
+  const G0=Q.filter(r=>r.pop>=10),R=G0.length?G0:Q.filter(r=>r.pop>0),b=Array.from({length:17},(_,h)=>{const v=R.filter(r=>r.md[h]!==null);return v.length>=R.length*.5?media(v.map(r=>r.md[h])):null});
   const cur=f=>b.map((x,h)=>{if(x===null)return null;let a=0,c=0,n=0;for(const r of R){const w=f(r,h);if(w!=null&&r.md[h]!==null){a+=w;c+=r.md[h];n++}}return c&&n>=R.length*.5?x*a/c:null});
   return{b,ps:D.ds.map((_,i)=>cur((r,h)=>r.ps[i][h])),cur,R}}
-function hojeEm(id,x){const s=serie(id),t=(inicioDia(dia())+(x-7)*HR)/6e4;let v=null;for(const p of s){if(p[0]>t)break;v=p[1]}return v===-1?null:v}
+function hojeEm(id,x,s=serie(id)){const t=(inicioDia(dia())+(x-7)*HR)/6e4;let v=null;for(const p of s){if(p[0]>t)break;v=p[1]}return v===-1?null:v}
 
 /* comer: quanto tempo a mais se perde no restaurante em cada hora de um dia cheio (minutos) */
 const DIG=1.5,LOTA=[[10.5,5],[11,8],[11.5,15],[12,25],[12.5,30],[13,30],[13.5,22],[14,14],[14.5,8],[15,5],[17,8],[17.5,15],[18,24],[18.5,28],[19,26],[19.5,18],[20,10],[21,5]];
@@ -183,3 +183,9 @@ function planeja(ids,o){
 /* calendário */
 const plano=d=>{const m=ls.get('plano',{});if(m[d])return{n:m[d].length?junta(m[d].map(k=>PARQUES[k].nome)):'Dia livre',ks:m[d].filter(k=>PARQUES[k]),meu:1};const v=VIAGEM[d];return v?{n:v[0],ks:v.slice(1)}:null};
 const parqueDeHoje=()=>{const p=ls.get('parque',null),h=dia();if(p?.dia===h&&PARQUES[p.k])return p.k;const v=plano(h);if(v)return v.ks[0]||null;return PARQUES[p?.k]?p.k:null};
+function movimento(Q){ // a média de hoje, a previsão até fechar e os dias anteriores, prontos para o gráfico
+  const {R,b,ps}=parqueDias(Q),F=fecha(),I=abreH(),h=hora(Date.now()),fe=fechado(),S=Object.fromEntries(R.map(r=>[r.id,serie(r.id)])),hoje=[],prev=[];
+  const j=(f,x)=>{const m0=ponto(b,x);if(m0===null)return null;let a=0,c=0,n=0;for(const r of R){const w=f(r),m=ponto(r.md,x);if(w!=null&&m!==null){a+=w;c+=m;n++}}return c&&n>=R.length*.5?m0*a/c:null};
+  if(R.length&&(!fe||Date.now()>(expediente()?.[1]||0))){for(let x=I;x<Math.min(h,F);x+=.5)hoje.push([x,j(r=>hojeEm(r.id,x,S[r.id]),x)]);
+    if(h<F&&!fe){const w=Object.fromEntries(O.map(o=>[o.id,o.w])),v=j(r=>w[r.id],h);if(v!==null)hoje.push([h,v]);for(let x=Math.ceil(h*2)/2;x<=F;x+=.5)prev.push([x,j(r=>previsto(r,x,h),x)])}}
+  return{R,ps,md:b,hoje:hoje.filter(p=>p[1]!==null),prev:prev.filter(p=>p[1]!==null),ini:I,fim:F,dias:nomeDias()}}
