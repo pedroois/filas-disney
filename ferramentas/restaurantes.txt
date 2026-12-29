@@ -1,0 +1,251 @@
+# nome exato na fonte|area|tipo|o que tem
+# tipos: m mesa com garcom, r balcao, l lanche, d doces e sorvete, c cafe, b bar
+= epic
+Atlantic|cel|m|Frutos do mar e carnes
+The Blue Dragon Pan-Asian Restaurant|cel|m|Comida asiática
+Pizza Moon|cel|r|Pizza e massas
+Meteor Astropub|cel|r|Hambúrgueres e sanduíches
+The Oak & Star Tavern|cel|r|Churrasco defumado
+Star Sui Bao|cel|l|Pãezinhos bao e drinks
+Comet Dogs|cel|l|Cachorro-quente
+Celestial Popcorn|cel|l|Pipoca
+Frosty Moon|cel|d|Sorvetes
+Satellite Shakes|cel|d|Milk-shakes
+Starbucks|cel|c|Café e lanches
+Starbucks® Coffee|cel|c|Café e lanches
+Bar Zenith|cel|b|Drinks
+CelesTiki|cel|b|Drinks tropicais
+Goddess of Refreshment|cel|b|Bebidas
+Das Stakehaus|dark|r|Carnes na brasa em clima de vampiro
+The Burning Blade Tavern|dark|r|Comida de taverna, com moinho em chamas
+De Lacey's Cottage|dark|l|Lanches rápidos
+Mead Hall|berk|r|Salão viking com carnes e peixe
+Spit Fyre Grill|berk|r|Grelhados e tigelas
+Hooligan's Grog & Gruel|berk|l|Mac and cheese e lanches
+Toadstool Cafe™|nin|r|Hambúrgueres e massas do Mario
+Yoshi's Snack Island™|nin|l|Lanches e bebidas
+The Bubbly Barrel|nin|d|Sorvete e bebidas do Donkey Kong
+Turbo-Boost Treats|nin|l|Lanches para levar
+Café L’air De La Sirène™|hp|r|Crepes, sanduíches e doces franceses
+Le Gobelet Noir™|hp|r|Pratos franceses e drinks
+Bieraubeurre Cart|hp|l|Cerveja amanteigada
+Bar Moonshine™|hp|b|Drinks
+The Plastered Owl|hp|b|Drinks
+= usf
+Finnegan's Bar and Grill™|ny|m|Pub irlandês
+Lombard's Seafood Grille™|sf|m|Frutos do mar à beira da lagoa
+Leaky Cauldron™|dia|r|Comida inglesa: fish and chips, tortas
+Florean Fortescue’s Ice-Cream Parlour|dia|d|Sorvete, inclusive de cerveja amanteigada
+The Hopping Pot|dia|l|Cerveja amanteigada e petiscos
+The Fountain of Fair Fortune|dia|b|Cerveja amanteigada e bebidas
+Illumination’s Minion Cafe|min|r|Pratos divertidos dos Minions
+Pop-A-Nana Popcorn and Drink Cart|min|l|Pipoca de banana
+Freeze Ray Pops|min|d|Picolés dos Minions
+TODAY Cafe|pro|c|Café, sanduíches e doces
+Louie's Italian Restaurant™|ny|r|Pizza e massas
+Central Park Crêpes|ny|l|Crepes
+Starbucks® Coffee|ny|c|Café e lanches
+Häagen-Dazs®|ny|d|Sorvete
+Richter's Burger Co.™|sf|r|Hambúrgueres
+San Francisco Pastry Company™|sf|c|Doces e sanduíches
+Chez Alcatraz™|sf|b|Drinks à beira da lagoa
+Fast Food Boulevard|wex|r|Praça de alimentação dos Simpsons
+Krusty Burger|wex|r|Hambúrgueres dos Simpsons
+Cletus' Chicken Shack|wex|r|Frango frito
+The Frying Dutchman|wex|r|Peixe e camarão
+Luigi's Pizza|wex|r|Pizza
+Lard Lad Donuts|wex|d|A rosquinha gigante dos Simpsons
+Bumblebee Man's Taco Truck|wex|l|Tacos
+Lisa's Teahouse of Horror|wex|l|Saladas e wraps
+Moe's Tavern|wex|b|Flaming Moe e cerveja
+Duff Brewery|wex|b|Cerveja Duff e petiscos
+Mel's Drive-In™|hol|r|Lanchonete dos anos 50
+Cafe La Bamba™|hol|r|Comida mexicana
+Schwab's Pharmacy|hol|d|Sorvetes
+DreamWorks Imagination Café|dw|r|Lanches para crianças
+Swamp Snacks|dw|l|Lanches do Shrek
+Trolls Treats|dw|d|Doces dos Trolls
+Auntie Anne's|ny|l|Pretzels
+Avenue Eats|ny|l|Lanches para levar
+= ioa
+Mythos Restaurant™|los|m|Mediterrâneo, dentro de uma gruta
+Confisco Grille™|por|m|Grelhados e sanduíches
+Three Broomsticks™|hog|r|Comida inglesa no salão do Harry Potter
+Hog's Head™|hog|b|Cerveja amanteigada e cervejas
+Croissant Moon Bakery™|por|c|Sanduíches, doces e café
+Starbucks® Coffee|por|c|Café e lanches
+Cinnabon®|por|d|Rolinhos de canela
+Auntie Anne's|por|l|Pretzels
+Captain America Diner®|mar|r|Hambúrgueres e frango
+Cafe 4™|mar|r|Pizza e massas
+Super Hero Cotton Candy|mar|d|Algodão-doce
+Comic Strip Cafe|too|r|Praça com pizza, frango e hambúrguer
+Blondie's: Home of the Dagwood|too|r|Sanduíches enormes
+Wimpy's|too|r|Hambúrgueres do Popeye
+Cathy's Ice Cream|too|d|Sorvete
+Thunder Falls Terrace™|jur|r|Frango e costela, com vista da queda
+The Burger Digs™|jur|r|Hambúrgueres
+Pizza Predattoria™|jur|r|Pizza
+The Watering Hole™|jur|b|Drinks
+Fire Eater's Grill™|los|r|Frango e gyros
+Green Eggs and Ham™ Cafe|seu|l|Batatas com ovos verdes e presunto
+Circus McGurkus Cafe Stoo-pendous™|seu|r|Pizza, massa e frango debaixo da lona
+Hop on Pop™ Ice Cream Shop|seu|d|Sorvete
+Moose Juice, Goose Juice|seu|d|Raspadinhas
+Backwater Bar|por|b|Drinks
+= mk
+Be Our Guest Restaurant|fan|m|Francês, no castelo da Fera
+Cinderella's Royal Table|fan|m|Refeição com princesas no castelo
+The Crystal Palace|mai|m|Bufê com o Ursinho Pooh
+Tony's Town Square Restaurant|mai|m|Italiano da Dama e o Vagabundo
+The Plaza Restaurant|mai|m|Sanduíches e sundaes
+Liberty Tree Tavern|lib|m|Comida americana de família
+The Diamond Horseshoe|lib|m|Churrasco no salão do Velho Oeste
+Jungle Navigation Co. LTD Skipper Canteen|adv|m|Pratos asiáticos e africanos
+Columbia Harbour House|lib|r|Peixe, frango e sopas
+Pecos Bill Tall Tale Inn and Cafe|fro|r|Tex-mex: tacos e fajitas
+Cosmic Ray's Starlight Café|tom|r|Hambúrgueres e frango
+Pinocchio Village Haus|fan|r|Pizza e massas
+Casey's Corner|mai|r|Cachorro-quente
+The Friar's Nook|fan|r|Batatas e lanches
+Tortuga Tavern|adv|r|Lanches, abre em dias cheios
+The Lunching Pad|tom|r|Pretzels e cachorro-quente
+Tomorrowland Terrace Restaurant|tom|r|Lanches, com vista do castelo
+Gaston's Tavern|fan|l|Rolinho de canela gigante e bebida do Gaston
+Golden Oak Outpost|fro|l|Lanches rápidos
+Sleepy Hollow|lib|l|Waffles e funnel cake
+Liberty Square Market|lib|l|Frutas e coxa de peru
+Prince Eric's Village Market|fan|l|Frutas e bebidas
+Cheshire Café|fan|l|Bolinhos e bebidas geladas
+Energy Bytes|tom|l|Lanches rápidos
+Aloha Isle|adv|d|Dole Whip, o sorvete de abacaxi
+Sunshine Tree Terrace|adv|d|Sorvete de laranja e baunilha
+Storybook Treats|fan|d|Sorvetes das histórias
+Plaza Ice Cream Parlor|mai|d|Sorvete de massa
+Auntie Gravity's Galactic Goodies|tom|d|Sorvetes
+Main Street Confectionery|mai|d|Doces e pipoca caramelada
+Main Street Bakery|mai|c|Starbucks e doces
+Astrofizz|tom|b|Bebidas
+The Beak and Barrel|adv|b|Taverna dos piratas
+= ep
+Space 220 Restaurant|dis|m|Jantar com vista do espaço
+Coral Reef Restaurant|nat|m|Frutos do mar em frente ao aquário
+Garden Grill Restaurant|nat|m|Refeição com personagens em salão giratório
+San Angel Inn Restaurante|sho|m|México: mesa dentro da pirâmide
+La Hacienda de San Angel|sho|m|México: grelhados, com vista do lago
+Akershus Royal Banquet Hall|sho|m|Noruega: refeição com princesas
+Nine Dragons Restaurant|sho|m|China: pratos clássicos
+Biergarten Restaurant|sho|m|Alemanha: bufê com banda ao vivo
+Tutto Italia Ristorante|sho|m|Itália: massas e carnes
+Via Napoli Ristorante e Pizzeria|sho|m|Itália: pizza de forno a lenha
+Teppan Edo|sho|m|Japão: comida feita na chapa na sua frente
+Takumi-Tei|sho|m|Japão: alta gastronomia
+Shiki-Sai: Sushi Izakaya|sho|m|Japão: sushi e petiscos
+Spice Road Table|sho|m|Marrocos: petiscos à beira do lago
+Chefs de France|sho|m|França: brasserie
+Monsieur Paul|sho|m|França: alta gastronomia
+La Crêperie de Paris|sho|m|França: crepes doces e salgados
+Rose & Crown Dining Room|sho|m|Reino Unido: pub com fish and chips
+Le Cellier Steakhouse|sho|m|Canadá: carnes
+GEO-82|cen|b|Drinks dentro da esfera, só para adultos
+Connections Eatery|cen|r|Hambúrgueres, pizza e saladas
+Sunshine Seasons|nat|r|Praça com várias cozinhas
+La Cantina de San Angel|sho|r|México: tacos e empanadas
+Lotus Blossom Café|sho|r|China: pratos rápidos
+Sommerfest|sho|r|Alemanha: salsichas e pretzel
+Regal Eagle Smokehouse: Craft Drafts & Barbecue|sho|r|EUA: churrasco defumado
+Katsura Grill|sho|r|Japão: teriyaki, udon e sushi
+Tangierine Café: Flavors of the Medina|sho|r|Marrocos: espetinhos e homus
+Yorkshire County Fish Shop|sho|r|Reino Unido: fish and chips
+Pizza al Taglio|sho|r|Itália: pizza em pedaço
+La Poutinerie|sho|l|Canadá: batata com molho e queijo
+Les Halles Boulangerie-Patisserie|sho|c|França: sanduíches e doces de padaria
+Kringla Bakeri Og Kafé|sho|c|Noruega: doces e sanduíches
+Crêpes À Emporter by La Crêperie de Paris|sho|l|França: crepe para levar
+Karamell-Küche|sho|d|Alemanha: doces de caramelo
+Swirled Showcase|cen|d|Sorvetes e bebidas geladas
+Funnel Cake|sho|d|EUA: funnel cake
+Refreshment Outpost|sho|l|Lanches rápidos
+La Cava del Tequila|sho|b|México: margaritas
+Choza de Margarita|sho|b|México: margaritas e petiscos
+Tutto Gusto Wine Cellar|sho|b|Itália: vinhos e petiscos
+Rose & Crown Pub|sho|b|Reino Unido: cervejas
+Space 220 Lounge|dis|b|Drinks com vista do espaço
+Les Vins des Chefs de France|sho|b|França: vinhos
+Block & Hans|sho|b|EUA: cerveja e pretzel
+Fife & Drum Tavern|sho|b|EUA: coxa de peru e cerveja
+Spice Road Table Bar|sho|b|Marrocos: drinks
+UK Beer Cart|sho|b|Reino Unido: cervejas
+= hs
+The Hollywood Brown Derby|hlb|m|Clássico elegante: saladas e carnes
+50's Prime Time Café|ech|m|Comida caseira em cozinha dos anos 50
+Sci-Fi Dine-In Theater Restaurant|ech|m|Hambúrguer dentro de carros antigos
+Hollywood & Vine|ech|m|Bufê com o Mickey e a turma
+Roundup Rodeo BBQ|toy|m|Churrasco do Toy Story
+Docking Bay 7 Food and Cargo|gal|r|Comida do espaço: frango e costela
+Ronto Roasters|gal|r|Wrap de carne assada
+Woody's Lunch Box|toy|r|Sanduíches e tortinhas
+Backlot Express|ech|r|Hambúrgueres e sanduíches
+ABC Commissary|hlb|r|Hambúrgueres e tacos
+Rosie's All-American Café|sun|r|Hambúrgueres
+Catalina Eddie's|sun|r|Pizza
+Fairfax Fare|sun|r|Tigelas e cachorro-quente
+Dockside Diner|ech|r|Lanches em um barco
+FØØD by Swedish Chef|sun|l|Lanches do Chef Sueco dos Muppets
+Epic Eats|ech|d|Funnel cake
+Hollywood Scoops|sun|d|Sorvete de massa
+Milk Stand|gal|d|O leite azul de Star Wars
+Kat Saka's Kettle|gal|l|Pipoca doce e apimentada
+Neighborhood Bakery|pix|c|Biscoito quentinho e lanches
+The Trolley Car Café|hlb|c|Starbucks
+Oga's Cantina|gal|b|O bar de Star Wars. Bom reservar
+BaseLine Tap House|gra|b|Cervejas e petiscos
+Tune-In Lounge|ech|b|Drinks e petiscos
+The Hollywood Brown Derby Lounge|hlb|b|Drinks e petiscos ao ar livre
+= ak
+Tusker House Restaurant|afr|m|Bufê africano com personagens
+Tiffins Restaurant|isl|m|Cozinha do mundo, mais elegante
+Yak & Yeti™ Restaurant|asi|m|Pratos asiáticos
+Rainforest Cafe® at Disney's Animal Kingdom|oas|m|Comida americana na selva
+Satu'li Canteen|pan|r|Tigelas de grãos, carne e peixe
+Flame Tree Barbecue|isl|r|Costela e frango defumados
+Harambe Market|afr|r|Espetos e tigelas africanas
+Pizzafari|isl|r|Pizza e massas
+Yak & Yeti™ Local Food Cafes|asi|r|Frango com mel e egg rolls
+The Smiling Crocodile|isl|l|Lanches rápidos
+Kusafiri Coffee Shop & Bakery|afr|c|Café e doces
+Zuri's Sweet Shop|afr|d|Doces
+Caravan Road|asi|l|Lanches asiáticos
+Warung Outpost|asi|b|Margaritas e pretzel
+Yak & Yeti™ Quality Beverages|asi|b|Bebidas
+Nomad Lounge|isl|b|Drinks e petiscos, ótimo para descansar
+Nomad Lounge To Go|isl|b|Drinks para levar
+Dawa Bar|afr|b|Drinks na vila africana
+Thirsty River Bar|asi|b|Drinks perto do Everest
+= sw
+Sharks Underwater Grill® and Bar|lag|m|Refeição em frente ao tanque dos tubarões
+Dine with Orcas|lag|m|Refeição ao lado das orcas
+Air Conditioned Voyager's Smokehouse|ent|r|Churrasco defumado, com ar gelado
+Seafire Grill|ent|r|Hambúrgueres e tex-mex
+Lakeside Grill|lag|r|Grelhados e saladas
+Expedition Café|leg|r|Pizza, comida asiática e americana
+Altitude Burgers|lag|r|Hambúrgueres
+Chick-fil-A|lag|r|Sanduíche de frango
+Dockside Pizza Co.|ent|r|Pizza
+Panini Shore Café|lag|r|Sanduíches prensados
+Waterway Grill|ent|r|Grelhados
+Captain Pete's Island Hot Dogs|ent|l|Cachorro-quente
+Mama's Pretzel Kitchen|lag|l|Pretzels
+Seaport Market|ent|l|Lanches para levar
+ABC Eats|ses|l|Lanches da Vila Sésamo
+Yummy Yummy Nom Noms|ses|d|Doces do Come-Come
+Sesame Sips|ses|l|Bebidas e lanches
+Edy's Ice Cream Parlor|lag|d|Sorvete
+Rita's Italian Ice|ent|d|Raspadinha italiana
+Sweet Sailin' Candy Shop|ent|d|Doces
+Coaster Coffee Company|ent|c|Café e doces
+Coaster Coffee Express|lag|c|Café
+Waterway Bar|ent|b|Drinks
+Flamecraft Bar|ent|b|Cervejas
+Glacier Bar|leg|b|Drinks
+South Pole Sips|leg|b|Bebidas

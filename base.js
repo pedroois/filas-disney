@@ -1,0 +1,150 @@
+// Dados, previsão e roteiro. Tudo roda no celular de quem abre: sem servidor e sem cadastro.
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],TZ='America/New_York',API='https://api.themeparks.wiki/v1/entity/';
+const esc=s=>String(s??'').replace(/[&<>"']/g,x=>`&#${x.charCodeAt(0)};`);
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const fmt=(o,l='pt-BR')=>{const f=new Intl.DateTimeFormat(l,{timeZone:TZ,...o});return d=>f.format(d)};
+const hm=fmt({hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),iso=fmt({year:'numeric',month:'2-digit',day:'2-digit'},'sv-SE');
+const HR=36e5,dia=(t=Date.now())=>iso(t-4*HR); // o dia do parque só vira às 4h da manhã
+const hora=t=>{const[a,b]=hm(t).split(':'),h=+a+b/60;return h<4?h+24:h};
+const hh=x=>{const m=Math.round(x*60);return`${Math.floor(m/60)%24}:${String(m%60).padStart(2,'0')}`};
+const lim=(x,a,b)=>Math.max(a,Math.min(b,x)),r5=x=>Math.round(x/5)*5,media=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);const n=a.length;return n?n%2?a[n>>1]:(a[n/2-1]+a[n/2])/2:null};
+const junta=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a.at(-1);
+const tom=(a,b,t)=>{const f=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));a=f(a);b=f(b);return'#'+a.map((x,i)=>Math.round(x+(b[i]-x)*t).toString(16).padStart(2,'0')).join('')};
+const B62='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+
+const TIPOS={mr:['Montanha-russa','Montanha-russa'],si:['Simulador','Simulador'],dk:['Passeio','Passeio temático'],bc:['Barco','Passeio de barco'],ag:['Água','Aventura na água'],ql:['Queda livre','Queda livre'],gg:['Gira-gira','Gira-gira'],al:['Tiro ao alvo','Tiro ao alvo'],tr:['Trem','Trem'],cr:['Carros','Carros'],sh:['Show','Show'],ci:['Cinema','Cinema'],pe:['Personagens','Encontro com personagens'],an:['Safári','Safári'],tl:['Trilha','Trilha a pé'],ij:['Jogo','Jogo interativo']};
+const NIVEL=['','Conto de Fadas','Passeio Mágico','Aventura','Coração na Boca'],NIVELD=['','bem suave','leve','médio','radical'];
+const LEVES=new Set(['sh','ci','tl','tr','pe','ij']); // passeiam bem, mas não são o que se corre para fazer
+const DURA={mr:6,si:9,dk:9,bc:13,ag:10,ql:6,gg:5,al:9,tr:15,cr:7,sh:22,ci:16,pe:7,an:22,tl:22,ij:10};
+
+let K=null,D=null,L=null;           // parque aberto, ficha dele e leitura ao vivo
+const DD={},LL={},HH={},SS={},hAt={};
+let fui=new Set(ls.get('jafui',[])),fuiDia=ls.get('fuidia',{}),avisos=ls.get('avisos',{}),gui=ls.get('gui',129),eu=null,clima=ls.get('clima',null);
+const comGui=r=>r.h<=gui,calmo=r=>r.m.includes('b');
+
+/* ficha do parque */
+function prepara(j,k){
+  j.k=k;j.R=j.r.map((x,i)=>({i,k,id:x[0],n:x[1],a:x[2],t:x[3],e:x[4],h:x[5],m:x[6],d:x[7],la:x[8],lo:x[9],o:x[10]}));
+  j.by=Object.fromEntries(j.R.map(r=>[r.id,r]));j.C=j.c.map(x=>({id:x[0],n:x[1],a:x[2],t:x[3],d:x[4],la:x[5],lo:x[6]}));
+  const n=j.R.length;j.anda=(a,b)=>{if(a===b)return 0;if(a>b)[a,b]=[b,a];return j.w[a*n-a*(a+1)/2+b-a-1]*10};
+  passado(j);return j}
+function passado(j){ // junta os dias que vêm no app com os que este celular já buscou
+  const T={},x=ls.get('dias:'+j.k,{}),h=dia();j.dias.forEach((d,i)=>T[d]=id=>j.h[id]?.[i]);for(const d in x)T[d]=id=>x[d][id];
+  j.ds=Object.keys(T).filter(d=>d<h).sort().slice(-7);
+  for(const r of j.R){r.ps=j.ds.map(d=>{const s=T[d](r.id);return s?[...s].map(c=>c==='-'?null:B62.indexOf(c)*5):Array(17).fill(null)});
+    r.md=Array.from({length:17},(_,i)=>{const v=r.ps.map(p=>p[i]).filter(x=>x!==null);return v.length>=Math.min(3,j.ds.length)?med(v):null});r.pop=Math.max(0,...r.md);r.rp=undefined}}
+const inicioDia=d=>{const z=Date.parse(d+'T12:00:00Z');return Date.parse(d+'T07:00:00Z')+(12-hora(z))*HR}; // 7h em Orlando
+function compacta(ent,d){ // histórico de um dia vira 17 letras por brinquedo (7h às 23h)
+  const t0=inicioDia(d),o={};
+  for(const e of ent){const H=(e.history||[]).map(r=>[Date.parse(r.time),r.status==='OPERATING'&&Number.isFinite(r.queue?.STANDBY?.waitTime)?r.queue.STANDBY.waitTime:null]);if(!H.some(x=>x[1]!==null))continue;
+    let j=-1,s='',v=[];for(let i=0;i<102;i++){const t=t0+6e5*i+3e5;while(j+1<H.length&&H[j+1][0]<=t)j++;if(j>=0&&H[j][1]!==null)v.push(H[j][1]);if(i%6===5){s+=v.length>2?B62[Math.min(61,Math.round(media(v)/5))]:'-';v=[]}}o[e.id]=s}
+  return o}
+
+/* internet */
+async function busca(u,ms=2e4){const r=await fetch(u,{signal:AbortSignal.timeout(ms)});if(!r.ok)throw Error(r.status);return r.json()}
+function leLive(j,d){
+  const q={},sh=[],co={},n=v=>Number.isFinite(v)?v:null;
+  for(const e of j.liveData||[]){const f=e.queue||{},st=(e.showtimes||[]).filter(s=>s.startTime).map(s=>[Date.parse(s.startTime),s.endTime?Date.parse(s.endTime):null,s.type]),op=st.filter(s=>s[2]==='Operating');
+    if(d.by[e.id]){const x=q[e.id]={s:e.status||'',w:e.status==='OPERATING'?n(f.STANDBY?.waitTime):null};
+      if(e.forecast?.length>3){x.f=Array(17).fill(null);for(const p of e.forecast){const h=Math.floor(hora(Date.parse(p.time)))-7;if(h>=0&&h<17)x.f[h]=n(p.waitTime)}}
+      if(f.RETURN_TIME)x.v=[f.RETURN_TIME.state,f.RETURN_TIME.returnStart?Date.parse(f.RETURN_TIME.returnStart):null];
+      if(f.PAID_RETURN_TIME)x.p=[f.PAID_RETURN_TIME.state,f.PAID_RETURN_TIME.returnStart?Date.parse(f.PAID_RETURN_TIME.returnStart):null,f.PAID_RETURN_TIME.price?.formatted||''];
+      if(f.SINGLE_RIDER)x.g=1;if(op.length)x.o=[op[0][0],op.at(-1)[1]];else if(st.length)x.t=st.map(s=>s[0]).sort((a,b)=>a-b)}
+    else if(e.entityType==='SHOW'&&st.length)sh.push({id:e.id,n:e.name.replace(/[™®]/g,''),t:st.filter(s=>s[2]!=='Operating').map(s=>s[0]).sort((a,b)=>a-b),o:op[0]?[op[0][0],op.at(-1)[1]]:null});
+    else if(e.entityType==='RESTAURANT'){const m=(e.diningAvailability||[]).map(x=>n(x.waitTime)).filter(x=>x!==null);co[e.id]=[e.status||'',m.length?Math.min(...m):null]}}
+  return{at:Date.now(),q,sh,co}}
+function guarda(id){ // anota as leituras de hoje neste celular
+  const t=Math.round(L.at/6e4),h=dia();let s=ls.get('leituras',{});if(s.day!==h)s={day:h,r:{}};
+  for(const i in L.q){const q=L.q[i],w=q.s==='OPERATING'?q.w:-1;if(w===null)continue;const a=s.r[i]||=[],u=a.at(-1);if(!u||u[1]!==w||t-u[0]>=10)a.push([t,w])}
+  ls.set('leituras',s)}
+async function vivo(k){
+  const d=DD[k],x=leLive(await busca(API+PARQUES[k].id+'/live'),d);if(!Object.keys(x.q).length)throw Error('vazio');
+  LL[k]=x;ls.set('vivo:'+k,x);if(k===K){L=x;guarda()}return x}
+async function historico(k){ // o que aconteceu hoje, desde cedo
+  if(Date.now()-(hAt[k]||0)<18e5)return;hAt[k]=Date.now();
+  try{const j=await busca(API+PARQUES[k].id+'/history'),o={};for(const e of j.entities||[])if(DD[k].by[e.id])o[e.id]=(e.history||[]).map(r=>[Math.round(Date.parse(r.time)/6e4),r.status==='OPERATING'?r.queue?.STANDBY?.waitTime??null:-1]).filter(r=>r[1]!==null);HH[k]=o;return true}
+  catch{hAt[k]=Date.now()-15e5}}
+async function agenda(k){ // horários de abrir e fechar
+  if(SS[k])return SS[k];const g=ls.get('hor:'+k,null);if(g?.dia===dia())return SS[k]=g.d;
+  try{const j=await busca(API+PARQUES[k].id+'/schedule'),o={};for(const x of j.schedule||[]){const d=o[x.date]||={};const a=[Date.parse(x.openingTime),Date.parse(x.closingTime)];
+    if(x.type==='OPERATING')d.o=d.o?[Math.min(d.o[0],a[0]),Math.max(d.o[1],a[1])]:a;else if(x.type==='EXTRA_HOURS'||/early/i.test(x.description||''))d.e=a}
+    ls.set('hor:'+k,{dia:dia(),d:o});return SS[k]=o}catch{return SS[k]=g?.d||{}}}
+async function diasQueFaltam(k){ // dias novos, um por vez, até uma semana atrás
+  const j=DD[k],x=ls.get('dias:'+k,{}),tem=new Set([...j.dias,...Object.keys(x)]);let novo=0;
+  for(let i=1;i<=6;i++){const d=dia(Date.now()-i*24*HR);if(tem.has(d))continue;
+    try{const r=await busca(`${API}${PARQUES[k].id}/history?date=${d}`,4e4);x[d]=compacta(r.entities||[],d);novo++}catch{break}}
+  if(novo){for(const d of Object.keys(x).sort().slice(0,-7))delete x[d];ls.set('dias:'+k,x);passado(j)}return novo}
+async function tempo(){
+  if(clima&&Date.now()-clima.at<18e5)return;
+  try{const j=await busca('https://api.open-meteo.com/v1/forecast?latitude=28.44&longitude=-81.49&current=temperature_2m,apparent_temperature,weather_code&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FNew_York&forecast_days=14',12e3);
+    clima={at:Date.now(),t:j.current.temperature_2m,s:j.current.apparent_temperature,c:j.current.weather_code,h:{},d:{}};
+    const h=j.hourly,d=j.daily;h.time.slice(0,48).forEach((t,i)=>clima.h[t.slice(0,13)]=[Math.round(h.temperature_2m[i]),h.precipitation_probability[i],h.weather_code[i]]);d.time.forEach((t,i)=>clima.d[t]=[d.weather_code[i],Math.round(d.temperature_2m_max[i]),Math.round(d.temperature_2m_min[i]),d.precipitation_probability_max[i]]);ls.set('clima',clima);return true}catch{}}
+
+/* horário e previsão */
+const expediente=(k=K,d=dia())=>SS[k]?.[d]?.o||null;
+const fecha=()=>{const o=expediente();return o?hora(o[1]-6e4)+1/60:22},abreH=()=>{const o=expediente();return o?hora(o[0]):9};
+function ponto(v,x){const i=x-7.5,a=Math.floor(i),t=i-a,p=v[a]??null,q=v[a+1]??null;if(p!==null&&q!==null)return p+(q-p)*t;if(p!==null)return p;if(q!==null)return q;for(let d=1;d<18;d++){const m=v[a-d]??v[a+1+d];if(m!=null)return m}return null}
+const costume=r=>L?.q[r.id]?.f||r.md; // previsão do próprio parque quando existe; senão, os dias anteriores
+function previsto(r,x,t){ // mistura a fila de agora com o costume do horário (testado com os dias 23 a 28/12)
+  const q=L?.q[r.id],v=costume(r),b=ponto(v,x);if(!q||q.w===null||t==null)return b;if(b===null)return q.w;
+  const d=Math.max(0,x-t);let l=d<=1?1-.4*d:d<=2?.6-.2*(d-1):d<=3?.4-.2*(d-2):.2;if(r.k==='ak')l=Math.max(l,.5);
+  const b0=ponto(v,t),f=b0===null?1:1+(lim(q.w/Math.max(5,b0),.5,2)-1)*.75;return Math.max(0,l*q.w+(1-l)*b*f)}
+function serie(id){const s=ls.get('leituras',{}),m=s.day===dia()?s.r?.[id]||[]:[],z=(inicioDia(dia())-2*HR)/6e4;return[...(HH[K]?.[id]||[]),...m.map(x=>[...x,1])].filter(x=>x[0]>=z).sort((a,b)=>a[0]-b[0])}
+// O histórico pode vir até 1h atrasado: mudança vista só neste celular só vale com leitura anterior recente.
+const certo=(s,i)=>!s[i][2]||(i>0&&s[i-1][2]===1&&s[i][0]-s[i-1][0]<=20);
+function estuda(r){
+  const q=L?.q[r.id]||{s:'',w:null},T=L?.at||Date.now(),t=T/6e4,h=hora(T),s=serie(r.id).filter(x=>x[0]<=t+1),o={...r,q,w:q.w,on:q.s==='OPERATING',tr:0,g:null,tip:''};
+  if(!o.on){let i=s.length-1;while(i>0&&s[i][1]===-1&&s[i-1][1]===-1)i--;if(i>=0&&s[i]?.[1]===-1&&certo(s,i))o.desde=s[i][0]*6e4;o.kind='off';o.nota=99;return o}
+  const u=s.findLastIndex(x=>x[1]===-1),v=u>=0?s[u+1]:null;if(v&&u>0&&t-v[0]<=40&&certo(s,u+1))o.volta=v[0]*6e4;
+  if(o.w===0&&!r.pop)o.w=null;if(o.w===null){o.kind='ok';o.nota=5;return o}
+  const a=s.filter(x=>x[0]<=t-60).at(-1);if(a&&a[1]>=0)o.tr=o.w-a[1];
+  const ref=ponto(costume(r),h);o.ref=ref===null?null:r5(ref);if(ref)o.g=o.w/Math.max(5,ref);
+  const F=fecha();let b=null;for(let x=Math.floor(h)+1.5;x<=F-.75;x++){const p=previsto(r,x,h);if(p!==null&&(b===null||p<b[0]-3))b=[p,x]}
+  if(b){o.low=[r5(b[0]),Math.floor(b[1])]}
+  const ec=b?o.w-b[0]:0;
+  if(o.ref===null){o.kind='ok';o.tip='Ainda sem histórico para comparar.'}
+  else if(!b||ec<=5){o.kind='now';o.tip='Até fechar, não deve ficar bem menor que isso.'}
+  else if(o.g<=.85){o.kind='now';o.tip=`Abaixo do normal deste horário (${o.ref} min).`+(ec>=20?` Perto das ${o.low[1]}h pode cair para uns ${o.low[0]}.`:'')}
+  else if(ec>=20&&b[0]<=o.w*.65){o.kind='later';o.tip=`Perto das ${o.low[1]}h deve cair para uns ${o.low[0]} min.`}
+  else{o.kind='ok';o.tip=o.g>=1.25?`Acima do normal deste horário (${o.ref} min).`:`Normal para este horário (${o.ref} min).`}
+  const p=aPe(r);o.nota=({now:0,ok:1,later:2})[o.kind]+(o.g??1)+lim(o.tr/100,-.2,.2)-Math.min(.6,r.pop/220)+(LEVES.has(r.t)?1.1:0)+(p===null?0:Math.min(.5,p/30));return o}
+const KIND={now:'Vá agora',ok:'Pode ir',later:'Melhor depois'};
+
+/* distância */
+const metros=(a,b)=>{const y=(a.la-b.la)*111320,x=(a.lo-b.lo)*111320*Math.cos(a.la*Math.PI/180);return Math.hypot(x,y)};
+const dentro=()=>eu&&D&&Math.min(...D.R.map(r=>metros(eu,r)))<350;
+const aPe=x=>dentro()?Math.max(1,Math.round(metros(eu,x)*1.35/65)):null; // minutos
+
+/* o padrão se repete? compara cada dia com a mediana dos outros */
+function repete(ps,md){
+  if(ps.length<3)return null;const cs=[],er=[];
+  ps.forEach((p,i)=>{const o=ps.filter((_,j)=>j!==i),m=md.map((_,h)=>med(o.map(x=>x[h]))),X=[],Y=[];for(let h=0;h<17;h++)if(p[h]!==null&&m[h]!==null){X.push(p[h]);Y.push(m[h])}
+    if(X.length<6)return;const a=media(X),b=media(Y);let sxy=0,sx=0,sy=0;X.forEach((x,j)=>{sxy+=(x-a)*(Y[j]-b);sx+=(x-a)**2;sy+=(Y[j]-b)**2});if(sx>0&&sy>0)cs.push(sxy/Math.sqrt(sx*sy));
+    for(let h=2;h<12;h++)for(const d of[2,3])if(p[h]!==null&&m[h]!==null&&p[h+d]!=null&&m[h+d]!=null){const l=d===2?.4:.2,f=lim(p[h]/Math.max(5,m[h]),.5,2);er.push(Math.abs(l*p[h]+(1-l)*m[h+d]*(1+(f-1)*.75)-p[h+d]))}});
+  if(!cs.length)return null;const c=med(cs);return{c,e:er.length?Math.round(media(er)):null,t:c>=.7?'Repete bem':c>=.5?'Repete mais ou menos':'Muda muito'}}
+function parqueDias(){ // curva média do parque em cada dia, descontando brinquedo parado
+  const R=D.R.filter(r=>r.pop>=10),b=Array.from({length:17},(_,h)=>{const v=R.filter(r=>r.md[h]!==null);return v.length>=R.length*.5?media(v.map(r=>r.md[h])):null});
+  const cur=f=>b.map((x,h)=>{if(x===null)return null;let a=0,c=0,n=0;for(const r of R){const w=f(r,h);if(w!=null&&r.md[h]!==null){a+=w;c+=r.md[h];n++}}return c&&n>=R.length*.5?x*a/c:null});
+  return{b,ps:D.ds.map((_,i)=>cur((r,h)=>r.ps[i][h])),cur,R}}
+function hojeEm(id,x){const s=serie(id),t=(inicioDia(dia())+(x-7)*HR)/6e4;let v=null;for(const p of s){if(p[0]>t)break;v=p[1]}return v===-1?null:v}
+
+/* roteiro: testa muitas ordens e fica com a que rende mais */
+function planeja(ids,o){ // ids: {id:1|2}; o: ini, fim, folga (h depois de fechar), vivo, pausa, leve (até que horas só vale calmo), de (de onde sai)
+  const N=Object.keys(ids).map(id=>D.by[id]).filter(Boolean),t0=o.vivo?o.ini:null,L0=N.length>12?90:260,mem={},custo=w=>w*.004+Math.max(0,w-40)*.02,obj=e=>e.v-e.z;
+  const esp=(r,x)=>{const c=r.i+'|'+Math.round(x*12);return mem[c]??=(()=>{const p=previsto(r,x,t0);return p===null?15:Math.max(3,p)})()};let melhor=null;
+  for(const taxa of[.012,.02,.03]){let feixe=[{t:o.ini,u:o.de,s:[],v:0,x:0n,p:!o.pausa,l:o.leve||0,f:0,z:0,q:0}],best=feixe[0];
+    for(let k=0;k<N.length+3&&feixe.length;k++){const nx=[];
+      for(const e of feixe){if(e.q<3&&!e.n?.livre&&e.t+1.2<o.fim)nx.push({...e,t:e.t+.75,z:e.z+(e.n?.34:.9),q:e.q+1,a:e,n:{livre:1,t:e.t}});N.forEach((r,n)=>{const bit=1n<<BigInt(n);if(e.x&bit)return;let t=e.t,l=e.l,p=e.p,z=0;if(!p&&t>=o.pausa){z=t;t+=.75;l=t+1;p=true}
+        const m=e.u==null?(dentro()?metros(eu,r)*1.35:260):D.anda(e.u,r.i),ch=t+m/65/60,w=esp(r,ch),emb=ch+w/60;if(ch>o.fim-.08||emb>o.fim+(o.folga||0))return;
+        nx.push({t:emb+DURA[r.t]/60,u:r.i,x:e.x|bit,p,l,q:e.q,f:e.f+w,z:e.z+custo(w),v:e.v+(ids[r.id]===2?5:1+r.pop/140)-(ch<l&&!calmo(r)?1.4:0),a:e,n:{r,t:ch,w:Math.round(w),m:Math.round(m),c:ch<l,z}})})}
+      nx.sort((a,b)=>(obj(b)-b.t*60*taxa)-(obj(a)-a.t*60*taxa));const vis=new Set;feixe=[];for(const e of nx){const c=e.u+'|'+e.x+'|'+Math.round(e.t*2);if(vis.has(c))continue;vis.add(c);feixe.push(e);if(feixe.length>=L0)break}
+      for(const e of feixe)if(obj(e)>obj(best))best=e}
+    if(!melhor||obj(best)>obj(melhor))melhor=best}
+  while(melhor.n?.livre)melhor=melhor.a;const s=[];for(let e=melhor;e?.n;e=e.a){s.unshift(e.n);if(e.n.z)s.unshift({pausa:1,t:e.n.z})}const tem=new Set(s.map(x=>x.r?.id));
+  return{s,t:melhor.t,f:Math.round(melhor.f),fora:N.filter(r=>!tem.has(r.id))}}
+
+/* calendário */
+const plano=d=>{const m=ls.get('plano',{});if(m[d])return{n:m[d].length?junta(m[d].map(k=>PARQUES[k].nome)):'Dia livre',ks:m[d].filter(k=>PARQUES[k]),meu:1};const v=VIAGEM[d];return v?{n:v[0],ks:v.slice(1)}:null};
+const parqueDeHoje=()=>{const p=ls.get('parque',null),h=dia();if(p?.dia===h&&PARQUES[p.k])return p.k;const v=plano(h);if(v)return v.ks[0]||null;return PARQUES[p?.k]?p.k:null};

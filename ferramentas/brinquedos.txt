@@ -1,0 +1,153 @@
+# id|nome|area|tipo|emocao|altura cm (0 livre, -1 sem informacao)|marcas|icone|como e
+# marcas: c coberto, e a ceu aberto, m molha, s sustos/escuro, g gira, b tranquilo depois de comer (barriga cheia)
+= epic
+447033ce|Stardust Racers|cel|mr|4|122|e||Duas montanhas-russas largam juntas e se cruzam no ar, a 100 km/h.
+07143999|Constellation Carousel|cel|gg|1|0|e||Carrossel em que os bichos das constelações sobem, descem e rodopiam.
+eaca831d|Curse of the Werewolf|dark|mr|3|102|eg||Os carrinhos giram enquanto correm pela floresta do lobisomem.
+1fda5e1f|Monsters Unchained|dark|dk|3|122|cs||Um braço robótico te carrega por um laboratório cheio de monstros.
+76caa8d0|Dragon Racer's Rally|berk|gg|3|122|eg||Você pilota as asas: só balançar ou dar cambalhota no ar.
+281bc9e6|Fyre Drill|berk|ag|1|0|emb||Batalha de canhões de água entre barcos vikings.
+c6b1b8cf|Hiccup's Wing Gliders|berk|mr|3|102|e||Voo com o Banguela: arrancadas rente à água e em volta da vila.
+9d47d7fe|Meet Toothless|berk|pe|1|0|cb||Abraço e foto com o Banguela em tamanho real.
+0c6a9af8|Bowser Jr. Challenge|nin|ij|1|0|c||Jogo final da área, com o corpo todo. Pede a pulseira Power-Up Band.
+43df71bf|Mario Kart|nin|dk|2|102|c||Corrida com visor de realidade aumentada. Anda devagar, mas o visor pode enjoar.
+dd8c015d|Mine-Cart Madness|nin|mr|3|102|e||O carrinho da mina parece saltar os buracos do trilho.
+00feb57b|Yoshi's Adventure|nin|dk|1|87|eb||Volta calma nas costas do Yoshi, caçando ovos coloridos.
+dbc4f0d8|Harry Potter: Ministry|hp|si|3|102|cs||Um elevador mágico foge em todas as direções no meio de um duelo.
+= usf
+1e16afdd|E.T. Adventure|hol|dk|1|87|csb||De bicicleta voadora, leve o E.T. de volta para casa.
+25d47d04|Villain-Con|min|al|1|0|cb||Esteira que anda sozinha: mire e faça pontos com os Minions.
+37989fb7|Trolls Trollercoaster|dw|mr|2|92|e||Curtinha e leve, ótima para a primeira montanha-russa.
+625a3cc3|Race Through New York|ny|si|2|102|c||Corrida em 3D pela cidade com o Jimmy Fallon.
+70ac72a3|Escape from Gringotts|dia|mr|3|107|cs||Metade montanha-russa, metade filme 3D, dentro dos cofres do banco.
+7288f24a|Despicable Me|min|si|2|102|c||Vire um Minion em um treinamento maluco.
+750939c5|Transformers|pro|si|3|102|cg||Um carro gira e sacode entre telas 3D no meio da batalha.
+7e70bc9e|The Simpsons Ride|wex|si|2|102|cg||Passeio desastrado pelo parque do Krusty, em tela gigante.
+91cae293|Men in Black|wex|al|2|107|cg||Atire nos alienígenas e dispute pontos com o outro carro.
+96e71193|Kang & Kodos|wex|gg|1|0|e||Discos voadores que sobem, descem e giram devagar.
+e99b72a6|Ollivanders|dia|sh|1|0|cb||A varinha escolhe o bruxo: cerimônia curtinha para a família.
+ec25d9a7|Revenge of the Mummy|ny|mr|4|122|cs||No escuro, com ré, arrancada e fogo no teto.
+f0750e5e|Hogwarts Express|dia|tr|1|0|cb||Trem até Hogsmeade. Só entra com ingresso Park-to-Park.
+= ioa
+144450b9|Hogwarts Express|hog|tr|1|0|cb||Trem até o Beco Diagonal. Só entra com ingresso Park-to-Park.
+2365495a|The Cat in the Hat|seu|dk|1|92|cg||Sofás giratórios atravessam a bagunça do Gato de Cartola.
+23b613e0|Flight of the Hippogriff|hog|mr|2|92|e||Montanha-russa curta, com vista do castelo.
+2f95b213|Doctor Doom's Fearfall|mar|ql|4|133|e||Sobe disparado a 45 metros e volta com frio na barriga.
+370ba4d1|Skull Island: Kong|kon|dk|3|92|cs||Caminhão entre insetos gigantes, dinossauros e o King Kong.
+3cb52134|Caro-Seuss-el|seu|gg|1|0|e||Carrossel com os bichos do Dr. Seuss que você faz mexer.
+3daca54f|Pteranodon Flyers|jur|mr|2|92|e||Voo leve para crianças. Quem passa de 1,42 m só entra com uma.
+578bbd12|Hagrid's Motorbike|hog|mr|3|122|e||Moto com sete arrancadas, trecho de ré e uma queda surpresa.
+61079a31|VelociCoaster|jur|mr|4|130|e||Quatro giros de ponta-cabeça e 113 km/h perto dos raptores.
+6af80308|Forbidden Journey|hog|si|3|122|csg||Um banco voador segue o Harry por dentro do castelo.
+6be23178|Spider-Man|mar|si|3|102|cg||Carro em 3D no meio da briga do Homem-Aranha.
+905d7888|Ripsaw Falls|too|ag|3|112|em||Tronco com queda forte no final. Molha bastante.
+b1e94e05|One Fish, Two Fish|seu|gg|1|0|em||Peixinhos voadores que desviam de jatos de água.
+b4445a1c|Bilge-Rat Barges|too|ag|2|107|em||Bote redondo na corredeira do Popeye. Você sai encharcado.
+b694d5a5|Storm Force Accelatron|mar|gg|2|0|cg||Cápsulas que rodopiam como xícaras malucas.
+b73e3256|Seuss Trolley Train|seu|tr|1|92|eb||Trenzinho no alto, com vista da área do Dr. Seuss.
+d7310719|Ollivanders|hog|sh|1|0|cb||A varinha escolhe o bruxo: cerimônia curtinha para a família.
+db5b2165|Jurassic River Adventure|jur|ag|3|107|ems||Barco entre dinossauros, com queda de 26 metros no final.
+fa743143|The Incredible Hulk|mar|mr|4|138|e||Arrancada para cima e direto de ponta-cabeça.
+= mk
+012a211b|Meet Ariel|fan|pe|1|0|cb||Foto com a Ariel na gruta dela.
+0aae716c|Mad Tea Party|fan|gg|2|0|eg||As xícaras malucas: você controla o giro.
+0d94ad60|Winnie the Pooh|fan|dk|1|0|cb||Dentro de um pote de mel, pelas histórias do Ursinho Pooh.
+0f57cecf|Country Bear Jamboree|fro|sh|1|0|cb||Ursos músicos cantam clássicos da Disney. Descanso no ar gelado.
+166f2985|Meet Pateta e Donald|fan|pe|1|0|cb||Os dois em versão circo.
+2551a77d|Haunted Mansion|lib|dk|2|0|csb||Mansão mal-assombrada divertida, com 999 fantasmas.
+273ddb8d|Regal Carrousel|fan|gg|1|0|e||Carrossel clássico atrás do castelo.
+2ebfb38c|Hall of Presidents|lib|sh|1|0|cb||Presidentes dos EUA em robôs. Em inglês e com ar gelado.
+30fe3c64|Swiss Family Treehouse|adv|tl|1|0|e||Subida a pé por uma casa na árvore. Muitos degraus.
+352feb94|Pirates of the Caribbean|adv|bc|2|0|csb||Barco entre piratas, com uma quedinha no escuro.
+3cba0cb4|Little Mermaid|fan|dk|1|0|cb||Dentro de uma concha pelo fundo do mar da Ariel.
+40737d3d|Meet Princesas|fan|pe|1|0|cb||Duas princesas visitantes no salão real.
+5a43d1a7|TRON Lightcycle|tom|mr|4|122|e||Deitado em uma moto de luz, a mais rápida do parque.
+6fd1e225|Enchanted Tiki Room|adv|sh|1|0|cb||Pássaros robôs cantam em um salão tropical.
+72c7343a|Buzz Lightyear|tom|al|1|0|cb||Tiro ao alvo a laser contra o Zurg. Você gira o carrinho.
+73cb9445|Tiana's Bayou|fro|ag|3|102|em||Tronco pelo pântano da Tiana, com queda de 15 metros.
+796b0a25|Jingle Cruise|adv|bc|1|0|eb||O Jungle Cruise em versão de Natal, com piadas do capitão em inglês.
+7c5e1e02|PhilharMagic|fan|ci|1|0|cb||Filme 3D em que o Donald invade os musicais da Disney.
+86a41273|Peter Pan's Flight|fan|dk|1|0|cb||Navio voador sobre Londres e a Terra do Nunca.
+890fa430|Dumbo|fan|gg|1|0|e||Elefantinhos que sobem e descem. Tem parquinho na fila.
+924a3b2c|The Barnstormer|fan|mr|2|89|e||Voo do Pateta: a montanha-russa mais curta e leve do parque.
+96455de6|Aladdin Carpets|adv|gg|1|0|em||Tapetes voadores que sobem, descem e desviam do camelo que cospe água.
+9d4d5229|Seven Dwarfs Mine Train|fan|mr|3|97|e||Carrinhos que balançam pela mina dos Sete Anões.
+a2d92647|Meet Mickey|mai|pe|1|0|cb||O Mickey de mágico, logo na entrada.
+b2260923|Space Mountain|tom|mr|3|112|cs||Montanha-russa quase toda no escuro, com curvas secas.
+b5d6d1d1|Meet Minnie e Margarida|fan|pe|1|0|cb||As duas em versão circo.
+cf4b2ba4|Meet Cinderella e Tiana|fan|pe|1|0|cb||Foto com as duas princesas no salão real.
+d9d12438|Astro Orbiter|tom|gg|2|0|e||Foguetinhos que giram lá no alto, com vista do castelo.
+de3309ca|Big Thunder Mountain|fro|mr|3|97|e||Trem desgovernado pelas montanhas do Velho Oeste.
+e76c93df|Tales with Belle|fan|sh|1|0|cb||As crianças ajudam a Bela a contar a história.
+e8f0b426|Laugh Floor|tom|sh|1|0|cb||Comédia ao vivo com os Monstros S.A. Em inglês.
+f163ddcd|Tomorrowland Speedway|tom|cr|1|81|e||Carrinhos de verdade em um trilho. Com 1,37 m já dirige sozinho.
+f5aad2d4|it's a small world|fan|bc|1|0|cb||Barquinho entre bonecos do mundo todo cantando.
+ffcfeaa2|PeopleMover|tom|tr|1|0|eb||Passeio calmo no alto, perfeito para descansar as pernas.
+e39b831b|Trem · Main Street|mai|tr|1|0|eb||Trem a vapor que dá a volta no parque.
+e40ac396|Trem · Fantasyland|fan|tr|1|0|eb||Trem a vapor que dá a volta no parque.
+06c599f9|Trem · Frontierland|fro|tr|1|0|eb||Trem a vapor que dá a volta no parque.
+8183f3f2|Carousel of Progress|tom|sh|1|0|cb||Teatro giratório que conta cem anos de invenções.
+= ep
+1e735ffb|Remy's Ratatouille|sho|dk|2|0|c||Você encolhe ao tamanho de um rato e foge pela cozinha.
+22f48b73|Gran Fiesta Tour|sho|bc|1|0|cb||Barquinho pelo México com o Pato Donald. Fila quase sempre curta.
+33bd3bad|Meet Anna e Elsa|sho|pe|1|0|cb||Foto com as irmãs de Frozen, na Noruega.
+37ae57c5|Test Track|dis|cr|3|102|e||Carro de testes que chega a 105 km/h na pista externa.
+480fde8f|Spaceship Earth|cen|dk|1|0|cb||A viagem pela história da comunicação dentro da esfera.
+57acb522|Turtle Talk With Crush|nat|sh|1|0|cb||A tartaruga do Nemo conversa ao vivo com as crianças. Em inglês.
+5b6475ad|Mission: SPACE|dis|si|3|102|csg||Duas versões: a verde é leve, a laranja usa centrífuga e é forte.
+61fb49f8|Canada Far and Wide|sho|ci|1|0|c||Filme em 360 graus, assistido em pé.
+67612787|Meet Mickey e amigos|cen|pe|1|0|cb||Encontro com o Mickey e a turma perto da entrada.
+75449e85|Figment|cen|dk|1|0|cb||Passeio com o dragãozinho roxo da imaginação.
+81b15dfd|Soarin' Across America|nat|si|2|102|c||Asa-delta em frente a uma tela gigante, voando sobre os EUA.
+8c8cd77d|Beauty and the Beast|sho|ci|1|0|cb||Filme para cantar junto, na França.
+8d7ccdb1|Frozen Ever After|sho|bc|2|0|cb||Barco por Arendelle, com trecho de ré e uma quedinha.
+8f353879|Living with the Land|nat|bc|1|0|cb||Barco por estufas de verdade, iluminadas para o Natal.
+e3549451|Cosmic Rewind|dis|mr|4|107|csg||Guardiões da Galáxia: larga de ré e o carro gira ao som de música.
+ee070d46|Reflections of China|sho|ci|1|0|c||Filme em 360 graus sobre a China, assistido em pé.
+fb076275|Nemo & Friends|nat|dk|1|0|cb||Dentro de uma concha até o aquário gigante.
+00666fe9|Impressions de France|sho|ci|1|0|cb||Filme com paisagens da França, sentado e no ar gelado.
+= hs
+02861a9b|Meet Mickey e Minnie|ech|pe|1|0|cb||As estrelas no tapete vermelho.
+1a2e70d9|Rise of the Resistance|gal|dk|3|102|cs||Você é capturado pela Primeira Ordem e foge em uma aventura longa.
+20b5daa8|Toy Story Mania!|toy|al|1|0|c||Jogos de parque em 3D: puxe a cordinha e faça pontos.
+27f9fc86|Meet Olaf|ech|pe|1|0|cb||Abraço quentinho no boneco de neve.
+34c4916b|Smugglers Run|gal|si|2|97|c||Pilote a Millennium Falcon: cada um tem uma função na cabine.
+399aa0a1|Slinky Dog Dash|toy|mr|3|97|e||O cachorro-mola do Toy Story dá duas arrancadas pelo quintal.
+3b290419|Star Tours|ech|si|2|102|c||Viagem espacial em 3D com um destino diferente a cada vez.
+6e118e37|Runaway Railway|hlb|dk|2|0|cb||Você entra no desenho do Mickey em um trem maluco.
+6f6998e8|Tower of Terror|sun|ql|4|102|cs||Elevador de hotel assombrado que despenca várias vezes.
+79860074|Meet Edna Mode|pix|pe|1|0|cb||Foto com a estilista dos Incríveis.
+9211adc9|Vacation Fun|ech|ci|1|0|cb||Desenho do Mickey no cinema. Bom para fugir do calor.
+d56506e2|Alien Swirling Saucers|toy|gg|2|81|eg||Os alienígenas do Toy Story puxam seu foguetinho em curvas.
+e516f303|Rock 'n' Roller Coaster|sun|mr|4|122|cs||Arrancada forte e três voltas de ponta-cabeça com os Muppets.
+= ak
+13d7c9d1|Meet Mickey aventureiro|isl|pe|1|0|cb||Mickey e a turma em roupa de explorador.
+1a8ea967|Maharajah Jungle Trek|asi|tl|1|0|eb||Trilha a pé para ver tigres e aves.
+1b15c77b|Zootopia|isl|ci|1|0|csb||Show 4D dentro da Árvore da Vida.
+24cf863c|Flight of Passage|pan|si|3|112|cs||Voo nas costas de uma criatura de Avatar. O queridinho do parque.
+32e01181|Kilimanjaro Safaris|afr|an|1|0|e||Caminhão aberto entre leões, elefantes e girafas. Sacoleja um pouco.
+1ab682a3|Safári ao entardecer|afr|an|1|0|e||O safári no fim do dia, quando os animais ficam mais ativos.
+4f391f0e|Wildlife Express|afr|tr|1|0|eb||Trem até a área de cuidados dos animais e do Bluey.
+64a6915f|Expedition Everest|asi|mr|4|112|es||Trem pela montanha, com ré no escuro e o Yeti no caminho.
+7a5af3b7|Na'vi River Journey|pan|bc|1|0|cb||Barco calmo por uma floresta que brilha no escuro.
+d58d9262|Kali River Rapids|asi|ag|2|97|em||Bote redondo na corredeira. Molha de verdade.
+d5dfc051|Bluey's Wild World|con|pe|1|0|cb||Brincadeiras com o Bluey e a Bingo. Chega de trem.
+e7976e25|Gorilla Falls|afr|tl|1|0|eb||Trilha a pé para ver gorilas de perto.
+= sw
+0c03077c|Journey to Atlantis|leg|ag|3|107|em||Barco que vira montanha-russa e molha na queda.
+2590c5e5|Manta|ent|mr|4|137|e||Você voa deitado, de barriga para baixo, como uma raia.
+471452db|Kraken|leg|mr|4|137|e||Sem chão sob os pés e sete vezes de ponta-cabeça.
+5937e6c0|Super Grover's Derby|ses|mr|2|97|e||Montanha-russa curtinha para crianças.
+82608ab8|Elmo's Choo Choo|ses|tr|1|91|eb||Trenzinho do Elmo com sino e buzina.
+95cbadb6|Penguin Trek|leg|mr|3|107|e||Moto de neve com arrancadas. Termina entre pinguins de verdade.
+ac87a612|Mako|lag|mr|4|137|e||A mais alta e rápida de Orlando: 61 metros e 117 km/h.
+aeebb24f|Ice Breaker|art|mr|4|122|e||Quatro arrancadas, de frente e de ré, e uma descida mais que vertical.
+b22de3c6|Pipeline|ent|mr|4|137|e||Em pé na prancha: o assento sobe e desce nas ondas.
+b305abf2|Sunny Day Carousel|ses|gg|1|-1|e||Carrossel colorido da Vila Sésamo.
+d68f5257|Slimey's Slider|ses|gg|1|-1|eg||Gira e balança em volta da compostagem do Oscar.
+e3b5dbf4|Expedition Odyssey|art|si|2|99|c||Voo sobre o Ártico em tela gigante, com animais de verdade na saída.
+edf2f6f8|Abby's Flower Tower|ses|gg|1|-1|e||Vasos de flor que sobem e giram devagar.
+ee569e12|Infinity Falls|lag|ag|3|107|em||Bote na corredeira com queda de 12 metros. Molha muito.
+2d362520|Cookie Drop|ses|ql|2|-1|e||Mini torre que sobe e desce aos pulinhos.
+0f9aa0e7|Flamingo Paddle Boats|lag|bc|1|-1|e||Pedalinhos no lago. Cobrados à parte.
+90dafba8|Sky Tower|lag|tr|1|122|eb||Mirante giratório de 120 metros. Cobrado à parte.
