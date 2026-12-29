@@ -75,7 +75,7 @@ function outrosDias(t,n){ // onde tem nos outros parques da viagem, dia por dia
   const h=dia(),ds=Object.keys({...VIAGEM,...ls.get('plano',{})}).sort().filter(d=>d>h&&plano(d)?.ks.length),v=[...new Set(ds.flatMap(d=>plano(d).ks))].filter(k=>!DD[k]),ln=[];
   if(v.length&&!outrosDias.v){outrosDias.v=1;Promise.all(v.map(k=>carrega(k).catch(()=>{}))).then(()=>aba==='comer'&&fcom==='*'+t&&comer())}
   const qd={};for(const d of ds)for(const k of plano(d).ks)(qd[k]||=[]).push(d);
-  for(const k in qd){if(!DD[k]||k===K||!DD[k].G.length&&!DD[k].gx)continue;const G=[...new Set(qd[k].flatMap(d=>DD[k].G.filter(g=>g.g===t&&noG(g,d)).map(g=>g.n)))];ln.push(`<li><b>${junta(qd[k].map(d=>`${semD(d)} ${+d.slice(8)}`))}</b><span><b>${PARQUES[k].nome}</b><br>${G.length>6?`${esc(G.slice(0,5).join(', '))} e mais ${G.length-5}`:esc(junta(G))||'Não tem'}</span></li>`)}
+  for(const k in qd){if(!DD[k]||k===K||!DD[k].G.length&&!DD[k].gx)continue;const N=q=>[...new Set(qd[k].flatMap(d=>DD[k].G.filter(g=>g.g===t&&!g.talvez!==q&&noG(g,d)).map(g=>g.n)))],G=N(false),T=N(true);ln.push(`<li><b>${junta(qd[k].map(d=>`${semD(d)} ${+d.slice(8)}`))}</b><span><b>${PARQUES[k].nome}</b><br>${G.length>6?`${esc(G.slice(0,5).join(', '))} e mais ${G.length-5}`:esc(junta(G))||(T.length?'':'Não tem')}${T.length&&G.length<4?`${G.length?'. ':''}Talvez ${esc(junta(T))}`:''}</span></li>`)}
   return`${n?`<button class="mais" data-gmapa="${t}">Ver no mapa</button>`:`<div class="cd vg">${D.gx?.[t]?esc(D.gx[t]):`Não achamos ${GOSTO[t][0].toLowerCase()} neste parque.`}</div>`}${ln.length?`<div class="cd od"><h3>Nos próximos dias</h3><ul>${ln.join('')}</ul></div>`:''}`}
 
 /* hoje */
