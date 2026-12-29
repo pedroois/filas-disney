@@ -47,7 +47,7 @@ for k in PK:
         t,quem,nome,oq,pede,preco,ate,onde=g[:8]; assert t in 'pc' and len(g)==9,g
         if ',' in quem: la,lo,ar=quem.split(','); i=''
         else:
-            e=next(c for c in kids if c['id'].startswith(quem)); i=e['id']; z=ca.get(i); l=e.get('location') or {}; ar=quem and (z[2] if z else ''); la,lo=(z[5],z[6]) if z else (l.get('latitude'),l.get('longitude'))
+            js=[next(c for c in kids if c['id'].startswith(q)) for q in quem.split('+')]; e=js[0]; i='+'.join(c['id'] for c in js); z=ca.get(e['id']); l=e.get('location') or {}; ar=quem and (z[2] if z else ''); la,lo=(z[5],z[6]) if z else (l.get('latitude'),l.get('longitude'))
             if '@' in nome: nome,p=nome.split('@'); la,lo,ar=p.split(',')
         assert ar and la is not None,g; la,lo=round(float(la),6),round(float(lo),6); o['g'].append([t,i,nome,ar,la or 0,lo or 0,oq,pede,preco,ate,onde.lstrip('?~')]+[f for f in [('?' in onde[:2])+2*('~' in onde[:2])] if f])
     ids={r[0][:8] for r in o['r']}
