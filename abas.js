@@ -70,7 +70,7 @@ const PRATO='<svg viewBox="0 0 208 132" aria-hidden="true"><path d="M52 108c-24 
 function matheus(){ // brincadeira da família: nenhum restaurante passa no filtro
   if(comido){comido=0;return comer()}
   const X=$$('#t-comer>.li,#t-comer>.mais').slice(0,12),calma=matchMedia('(prefers-reduced-motion:reduce)').matches;comido=1;$$('#t-comer .chips .ch').forEach(b=>b.setAttribute('aria-pressed','matheus'in b.dataset));topoM();
-  if(!calma)X.forEach((b,i)=>{b.style.setProperty('--i',i);b.dataset.falta=['SEM FEIJÃO','SEM ARROZ','NEM FAROFA'][i%3];b.classList.add('semf')});
+  if(!calma)X.forEach((b,i)=>{b.style.setProperty('--i',i);b.dataset.falta='SEM ARROZ E FEIJÃO';b.classList.add('semf')});
   setTimeout(()=>{if(comido===1){comido=2;comer()}},calma?0:X.length*130+950)}
 function semFeijao(n){const v=Object.keys(VIAGEM).find(d=>VIAGEM[d][0]==='Retorno'),f=v?Math.round((Date.parse(v)-Date.parse(dia()))/864e5):0;
   return`<div class="cd vazio">${PRATO}<h3>Nenhum restaurante vende arroz e feijão</h3><p>Procuramos nos ${n} lugares do ${PARQUES[K].nome}.${f>0?`<br>Aguenta firme, Matheus: ${f>1?`faltam ${f} dias`:'falta 1 dia'} para voltar ao Brasil.`:''}</p><div class="bt"><button class="p" data-matheus="1">Mostrar os restaurantes</button></div></div>`}
