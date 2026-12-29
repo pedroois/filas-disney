@@ -38,15 +38,16 @@ document.addEventListener('click',async e=>{
   if(tem('tab'))return vai(s.tab);if(tem('seg')){seg=s.seg;ls.set('seg',seg);desenha();topoM();if(seg==='viagem')horarios();return}
   if(tem('fil')){fil[s.fil]=!fil[s.fil];if(s.fil==='gui')ls.set('fgui',fil.gui);tudo=false;return desenha()}if(tem('tudo')){tudo=true;return filas()}if(tem('comt')){comT=true;return comer()}if(tem('lot')){lotT=true;return hojeT()}
   if(tem('did')){const dentroDlg=dlg.contains(b);carimba(s.did,b);if(dentroDlg)dlg.close();desenha();if(s.rot&&feito(s.did))toast('Boa! O resto do dia se ajustou.',2500);else if(!dentroDlg&&aba==='filas')$(`.ck[data-did="${s.did}"]`)?.focus({preventScroll:true});return}
-  if(tem('nomapa')){dlg.close();const c=D.C.find(c=>c.id===s.nomapa);cam=new Set(s.nomapa[0]==='*'?[s.nomapa.slice(0,2)]:[...cam,c?'c':D.by[s.nomapa]?'b':'s']);if(aba!=='mapa'){aba='mapa';desenha();await mapa()}else mapa();return cartao(s.nomapa)}
+  if(tem('nomapa')){dlg.close();const c=D.C.find(c=>c.id===s.nomapa);cam=new Set(s.nomapa[0]==='*'?['c',s.nomapa.slice(0,2)]:[...cam,c?'c':D.by[s.nomapa]?'b':'s']);if(aba!=='mapa'){aba='mapa';desenha();await mapa()}else mapa();return cartao(s.nomapa)}
   if(tem('semlugar'))return toast('Não achamos o ponto exato deste quiosque. Procure o nome no mapa oficial do parque.');
-  if(tem('gmapa')){cam=new Set(['*'+s.gmapa]);aba='mapa';desenha();await mapa();return Mapa.cabe(gostos(s.gmapa).filter(g=>g.la).map(g=>Mapa.xy(g.la,g.lo)),500,[70,74,50,40])}
+  if(tem('gmapa')){cam=new Set(['c','*'+s.gmapa]);aba='mapa';desenha();await mapa();return Mapa.cabe(gostos(s.gmapa).filter(g=>g.la).map(g=>Mapa.xy(g.la,g.lo)),500,[112,74,50,40])}
   if(tem('more')){if(!s.more)return;ficha(s.more);if(!dlg.open)dlg.showModal();return}
   if(tem('dia')){fichaDia(s.dia);dlg.showModal();const ks=plano(s.dia).ks;if(ks.some(k=>!SS[k]||!DD[k]))Promise.all(ks.flatMap(k=>[agenda(k),carrega(k)])).then(()=>dlg.open&&!dlg.dataset.id&&$('#p-d')?.dataset.d===s.dia&&fichaDia(s.dia));return}
   if(tem('diar')){if(dlg.open)dlg.close();diaR=s.diar;modoR='melhor';parteR=parqR='';montando=false;if(aba!=='roteiro'){aba='roteiro';desenha()}else roteiro();topoM();return $(`.dias [data-diar="${diaR}"]`)?.scrollIntoView({inline:'center',block:'nearest'})}
   if(tem('av')){const a=$('#alvo'),id=dlg.dataset.id;if(!a.hidden){a.textContent=lim(+a.textContent+ +s.av,5,240);if(avisos[id]>0){avisos[id]=+a.textContent;ls.set('avisos',avisos)}}return}
   if(tem('avisa')){if(b.classList.contains('on'))delete avisos[s.avisa];else{avisos[s.avisa]=+$('#alvo').textContent;toast('Combinado! O aviso funciona com o app aberto na tela.')}ls.set('avisos',avisos);ls.set('avdia',dia());return desenha()}
-  if(tem('cam')){cam.has(s.cam)?cam.delete(s.cam):cam.add(s.cam);ls.set('camadas',[...cam]);b.setAttribute('aria-pressed',cam.has(s.cam));return pinos()}
+  if(tem('cam')){cam.has(s.cam)?cam.delete(s.cam):cam.add(s.cam);if(s.cam==='c'){cam.delete('*p');cam.delete('*c')}ls.set('camadas',[...cam].filter(x=>x[0]!=='*'));b.setAttribute('aria-pressed',cam.has(s.cam));sub();return pinos()}
+  if(tem('so')){const x='*'+s.so,on=cam.has(x);cam.delete('*p');cam.delete('*c');if(!on)cam.add(x);if($('#cartao').hidden===false)cartao(null);sub();pinos();return on||Mapa.cabe(gostos(s.so).filter(g=>g.la).map(g=>Mapa.xy(g.la,g.lo)),500,[112,74,50,40])}
   if(tem('z')){if(s.z==='mais')Mapa.zoom(1.6);else if(s.z==='menos')Mapa.zoom(.625);else if(s.z==='tudo')Mapa.tudo(500,FOLGA);else{b.classList.add('on');if(await localiza()){if(dentro()){const[x,y]=Mapa.xy(eu.la,eu.lo);Mapa.voa(x,y,Math.max(1.8,Mapa.v.s),600)}else toast('Você está fora deste parque agora.')}else b.classList.remove('on')}return}
   if(tem('pino'))return cartao(s.pino);if(tem('cartao'))return cartao(null);if(tem('rota'))return caminho(s.rota);
   const rb=diaR?plano(diaR).ks[0]:plan?.A||K,rk=()=>parqR||rb,rd=diaR||dia(),ja_=!!plan?.ja&&!diaR,grava=(r,k=rk())=>ls.set(rotK(k,rd,ja_),r);

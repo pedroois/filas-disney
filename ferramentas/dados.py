@@ -49,7 +49,7 @@ for k in PK:
         else:
             e=next(c for c in kids if c['id'].startswith(quem)); i=e['id']; z=ca.get(i); l=e.get('location') or {}; ar=quem and (z[2] if z else ''); la,lo=(z[5],z[6]) if z else (l.get('latitude'),l.get('longitude'))
             if '@' in nome: nome,p=nome.split('@'); la,lo,ar=p.split(',')
-        assert ar and la is not None,g; la,lo=round(float(la),6),round(float(lo),6); o['g'].append([t,i,nome,ar,la or 0,lo or 0,oq,pede,preco,ate,onde.lstrip('?')]+([1] if onde[:1]=='?' else []))
+        assert ar and la is not None,g; la,lo=round(float(la),6),round(float(lo),6); o['g'].append([t,i,nome,ar,la or 0,lo or 0,oq,pede,preco,ate,onde.lstrip('?~')]+[f for f in [('?' in onde[:2])+2*('~' in onde[:2])] if f])
     ids={r[0][:8] for r in o['r']}
     for e in kids:
         if e['entityType']=='SHOW' and e['id'][:8] not in ids and e.get('location'): o['s'][e['id']]=[round(e['location']['latitude'],6),round(e['location']['longitude'],6)]
