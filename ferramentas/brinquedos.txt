@@ -61,7 +61,7 @@ fa743143|The Incredible Hulk|mar|mr|4|138|e||Arrancada para cima e direto de pon
 352feb94|Pirates of the Caribbean|adv|bc|2|0|csb||Barco entre piratas, com uma quedinha no escuro.|Barco dos Piratas do Caribe|escuro · quedinha
 3cba0cb4|Little Mermaid|fan|dk|1|0|cb||Dentro de uma concha pelo fundo do mar da Ariel.|A Pequena Sereia no fundo do mar|calmo · coberto
 40737d3d|Meet Princesas|fan|pe|1|0|cb||Duas princesas visitantes no salão real.|Foto com princesas da Disney|personagem ao vivo
-5a43d1a7|TRON Lightcycle|tom|mr|4|122|e||Deitado em uma moto de luz, a mais rápida do parque.|Moto de luz do filme Tron|95 km/h · arrancada · deitado
+5a43d1a7|TRON Lightcycle|tom|mr|4|122|e||Montado em uma moto de luz, debruçado para a frente. É a mais rápida do parque.|Moto de luz do filme Tron|95 km/h · arrancada · debruçado
 6fd1e225|Enchanted Tiki Room|adv|sh|1|0|cb||Pássaros robôs cantam em um salão tropical.|Show dos pássaros cantores|sentado · ar gelado
 72c7343a|Buzz Lightyear|tom|al|1|0|cb||Tiro ao alvo a laser contra o Zurg. Você gira o carrinho.|Tiro ao alvo do Buzz, de Toy Story|vale pontos · você gira
 73cb9445|Tiana's Bayou|fro|ag|3|102|em||Tronco pelo pântano da Tiana, com queda de 15 metros.|Tronco de A Princesa e o Sapo|queda de 15 m · molha
@@ -73,11 +73,11 @@ fa743143|The Incredible Hulk|mar|mr|4|138|e||Arrancada para cima e direto de pon
 96455de6|Aladdin Carpets|adv|gg|1|0|em||Tapetes voadores que sobem, descem e desviam do camelo que cospe água.|Tapetes voadores do Aladdin|gira · espirra água
 9d4d5229|Seven Dwarfs Mine Train|fan|mr|3|97|e||Carrinhos que balançam pela mina dos Sete Anões.|Mina da Branca de Neve e os Sete Anões|carrinho balança · família
 a2d92647|Meet Mickey|mai|pe|1|0|cb||O Mickey de mágico, logo na entrada.|Foto com o Mickey de mágico|personagem ao vivo
-b2260923|Space Mountain|tom|mr|3|112|cs||Montanha-russa quase toda no escuro, com curvas secas.|Montanha-russa espacial no escuro|sacode · curvas secas
+b2260923|Space Mountain|tom|mr|3|112|cs||Montanha-russa quase toda no escuro, com curvas fechadas.|Montanha-russa espacial no escuro|sacode · curvas fechadas
 b5d6d1d1|Meet Minnie e Margarida|fan|pe|1|0|cb||As duas em versão circo.|Foto com a Minnie e a Margarida de circo|personagem ao vivo
 cf4b2ba4|Meet Cinderella e Tiana|fan|pe|1|0|cb||Foto com as duas princesas no salão real.|Foto com a Cinderela e a Tiana|personagem ao vivo
 d9d12438|Astro Orbiter|tom|gg|2|0|e||Foguetinhos que giram lá no alto, com vista do castelo.|Foguetinhos que giram lá no alto|vista do castelo
-de3309ca|Big Thunder Mountain|fro|mr|3|97|e||Trem desgovernado pelas montanhas do Velho Oeste.|Trem desgovernado do Velho Oeste|rápida · sacode
+de3309ca|Big Thunder Mountain|fro|mr|3|97|e||Trem desgovernado pelas montanhas do Velho Oeste.|Trem desgovernado do Velho Oeste|rápida · curvas · sacode pouco
 e76c93df|Tales with Belle|fan|sh|1|0|cb||As crianças ajudam a Bela a contar a história.|Teatrinho de A Bela e a Fera|crianças participam · em inglês
 e8f0b426|Laugh Floor|tom|sh|1|0|cb||Comédia ao vivo com os Monstros S.A. Em inglês.|Comédia ao vivo dos Monstros S.A.|sentado · em inglês
 f163ddcd|Tomorrowland Speedway|tom|cr|1|81|e||Carrinhos de verdade em um trilho. Com 1,37 m já dirige sozinho.|Carrinhos que a criança dirige|motor de verdade · no trilho
@@ -85,7 +85,7 @@ f5aad2d4|it's a small world|fan|bc|1|0|cb||Barquinho entre bonecos do mundo todo
 ffcfeaa2|PeopleMover|tom|tr|1|0|eb||Passeio calmo no alto, perfeito para descansar as pernas.|Trenzinho que passeia pelo alto|calmo · bom para descansar
 e39b831b|Trem · Main Street|mai|tr|1|0|eb||Trem a vapor até a Fantasyland. Com a obra, não dá a volta no parque.|Trem a vapor até a Fantasyland|calmo · sentado
 e40ac396|Trem · Fantasyland|fan|tr|1|0|eb||Trem a vapor até a Main Street. Com a obra, não dá a volta no parque.|Trem a vapor até a Main Street|calmo · sentado
-8183f3f2|Carousel of Progress|tom|sh|1|0|cb||Teatro giratório que conta cem anos de invenções.|Teatro que gira e conta cem anos|sentado · em inglês
+8183f3f2|Carousel of Progress|tom|sh|1|0|cb||Em reforma até meados de 2027. Teatro que gira com a plateia.|Teatro que gira, fechado para reforma|só reabre em meados de 2027
 = ep
 1e735ffb|Remy's Ratatouille|sho|dk|2|0|c||Você encolhe ao tamanho de um rato e foge pela cozinha.|Ratinho Remy, do filme Ratatouille|cozinha gigante · telões
 22f48b73|Gran Fiesta Tour|sho|bc|1|0|cb||Barquinho pelo México com o Pato Donald. Fila quase sempre curta.|Barco do Pato Donald pelo México|calmo · fila curta
@@ -93,7 +93,7 @@ e40ac396|Trem · Fantasyland|fan|tr|1|0|eb||Trem a vapor até a Main Street. Com
 37ae57c5|Test Track|dis|cr|3|102|e||Carro de testes que chega a 105 km/h na pista externa.|Carro de testes em alta velocidade|105 km/h · pista externa
 480fde8f|Spaceship Earth|cen|dk|1|0|cb||A viagem pela história da comunicação dentro da esfera.|Dentro da bola gigante do Epcot|calmo · história
 57acb522|Turtle Talk With Crush|nat|sh|1|0|cb||A tartaruga do Nemo conversa ao vivo com as crianças. Em inglês.|Papo com a tartaruga do Nemo|ao vivo · em inglês
-5b6475ad|Mission: SPACE|dis|si|3|102|csg||Duas versões: a verde é leve, a laranja usa centrífuga e é forte.|Foguete para Marte|verde é leve · laranja é forte
+5b6475ad|Mission: SPACE|dis|si|3|102|csg||Duas versões: a verde é leve, a laranja usa centrífuga e é forte.|Foguete para Marte ou em volta da Terra|verde é leve · laranja é forte
 61fb49f8|Canada Far and Wide|sho|ci|1|0|c||Filme em 360 graus, assistido em pé.|Filme do Canadá em tela de 360 graus|em pé
 67612787|Meet Mickey e amigos|cen|pe|1|0|cb||Encontro com o Mickey e a turma perto da entrada.|Foto com o Mickey e a turma|personagem ao vivo
 75449e85|Figment|cen|dk|1|0|cb||Passeio com o dragãozinho roxo da imaginação.|Passeio do dragãozinho roxo Figment|calmo · coberto

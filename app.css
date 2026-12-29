@@ -212,3 +212,5 @@ b.q{font-weight:700}.mais0{display:contents!important}.vz.sh{display:grid!import
 /* a parte do parque no alto do cartão */
 .fa{position:absolute;left:0;right:0;top:0;height:21px;display:flex;align-items:center;gap:5px;padding:0 8px;border-radius:12.500px 12.500px 0 0;background:var(--k);color:#fff;font-size:12px;font-weight:750;line-height:21px;pointer-events:none;z-index:2;overflow:hidden}.fa svg{flex:none;width:16px;height:16px;filter:drop-shadow(0 1px 1px #0006)}.fa>span{min-width:0;flex:1;white-space:nowrap;overflow:hidden}
 #lista:not(.g)>.fx .ck{top:21px}#lista:not(.g)>.fx .row{padding-top:21px}#lista.g>.fx{padding-top:21px}.off .fa{opacity:.8}
+#msg:not(:empty){background:#000000a6;border-radius:9px;padding:3px 9px;margin-top:4px}
+@media(max-width:340px){.seg button{font-size:12.500px;padding-inline:2px;letter-spacing:-.01em}.aj button{font-size:12.500px;padding-inline:5px;gap:4px}.prt button{font-size:10px}.prt button b{font-size:12.500px}.bt.fixo button{font-size:13.500px;padding-inline:6px}}
