@@ -1,11 +1,22 @@
-// Guarda o app para abrir mesmo com sinal ruim. Sempre tenta a internet primeiro.
-const C='filas-orlando-10',BASE=['./','app.css','parques.js','arte.js','icones.js','mapa.js','base.js','telas.js','dirce.js','hora.js','roteiro.js','abas.js','app.js','letras/figtree.woff2'],
-  RESTO=[...['epic','usf','ioa','mk','ep','hs','ak','sw'].flatMap(k=>[`dados/${k}.json`,`mapas/${k}.json`]),'letras/berkshire.woff2','letras/caesar.woff2','letras/comfortaa.woff2','letras/federo.woff2','letras/grenze.woff2','letras/lilita.woff2','letras/limelight.woff2','letras/macondo.woff2','letras/metamorphous.woff2','letras/righteous.woff2','letras/sansita.woff2'];
-addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(BASE).then(()=>Promise.all(RESTO.map(u=>c.add(u).catch(()=>{}))))))});
+// Guarda o app no celular: abre na hora, mesmo com sinal ruim, e troca de versão sozinho e por inteiro.
+const V='18',C='filas-orlando-'+V,LETRAS='filas-letras-1',
+  CASCA=['./','app.css','parques.js','arte.js','icones.js','mapa.js','base.js','telas.js','dirce.js','hora.js','roteiro.js','abas.js','app.js'],
+  RESTO=['epic','usf','ioa','mk','ep','hs','ak','sw'].flatMap(k=>[`dados/${k}.json`,`mapas/${k}.json`]),
+  FONTES=['figtree','berkshire','caesar','comfortaa','federo','grenze','lilita','limelight','macondo','metamorphous','righteous','sansita'].map(f=>`letras/${f}.woff2`);
+const pega=u=>fetch(`${u}?v=${V}`,{cache:'reload'}).then(r=>{if(!r.ok)throw Error(u);return r}); // a versão no endereço fura qualquer cópia velha no caminho
+addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>Promise.all(CASCA.map(async u=>c.put(u,await pega(u))))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('filas-orlando-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+let enchendo;const enche=()=>enchendo??=(async()=>{const c=await caches.open(C),l=await caches.open(LETRAS);
+  for(const u of RESTO)if(!await c.match(u))await pega(u).then(r=>c.put(u,r)).catch(()=>{});
+  for(const u of FONTES)if(!await l.match(u))await l.add(u).catch(()=>{})})(); // o resto vem depois, sem atrapalhar a abertura
 addEventListener('fetch',e=>{
-  const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
-  const fixo=/\/(letras|mapas)\//.test(u.pathname),guarda=r=>{if(r.ok){const k=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(e.request,k)))}return r},velho=()=>caches.match(e.request,{ignoreSearch:true});
-  if(fixo)return e.respondWith(velho().then(r=>r||fetch(e.request).then(guarda)));
-  const rede=fetch(e.request,{cache:'no-cache'}).then(guarda);
-  e.respondWith(Promise.race([rede,new Promise((_,n)=>setTimeout(n,3000))]).catch(()=>velho().then(r=>r||rede)))});
+  const q=e.request,u=new URL(q.url),p=u.pathname;if(q.method!=='GET')return;
+  if(u.origin!==location.origin){if(!enchendo)e.waitUntil(enche());return}
+  if(p.endsWith('/sw.js'))return;
+  const acha=(n,x=q)=>caches.open(n).then(c=>c.match(x,{ignoreSearch:true})),guarda=n=>r=>{if(r.ok){const k=r.clone();e.waitUntil(caches.open(n).then(c=>c.put(u.origin+p,k)))}return r};
+  if(q.mode==='navigate'&&/(\/|\.html)$/.test(p))return e.respondWith(acha(C,'./').then(r=>r||fetch(q)));
+  if(/\.(js|css)$/.test(p))return e.respondWith(acha(C).then(r=>r||fetch(q)));
+  if(/\/letras\//.test(p))return e.respondWith(acha(LETRAS).then(r=>r||fetch(q).then(guarda(LETRAS))));
+  if(/\/mapas\//.test(p))return e.respondWith(acha(C).then(r=>r||fetch(q).then(guarda(C))));
+  const rede=fetch(q,{cache:'no-cache'}).then(guarda(C));
+  e.respondWith(Promise.race([rede,new Promise((_,n)=>setTimeout(n,3000))]).catch(()=>acha(C).then(r=>r||rede)))});

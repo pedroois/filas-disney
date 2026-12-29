@@ -15,6 +15,7 @@ async function abre(k,meu){
   if(!D){try{const j=prepara(DD[k]||await busca(`dados/${k}.json`),k);DD[k]=j}catch{return $('#msg').textContent='Não consegui abrir este parque. Veja o sinal e toque em atualizar.'}if(K!==k)return;D=DD[k]}
   desenha();atualiza()}
 async function atualiza(tap){
+  if(tap&&novaVersao)return renova();
   if(ocupado&&!tap)return;const k=K;if(!DD[k])return abre(k);ocupado=true;$('#go').classList.add('gira');agenda(k).then(()=>K===k&&desenha());
   try{await vivo(k);if(K!==k)return;caiu=false;$('#msg').textContent='';desenha();alertas();const ou=Object.keys(DD).find(x=>x!==k&&Object.keys(avisos).some(i=>DD[x].by[i]));if(ou)vivo(ou).then(alertas,()=>{});if(tap)toast('Tempos atualizados.',1800);historico(k).then(x=>x&&K===k&&desenha());tempo().then(x=>x&&desenha());setTimeout(()=>diasQueFaltam(k).then(n=>n&&K===k&&desenha()),2500)}
   catch{caiu=true;if(K===k)relogio();if(K===k)$('#msg').textContent=tap||!L?'Não consegui buscar os tempos. Veja o sinal e tente de novo.':''}
@@ -64,10 +65,18 @@ document.addEventListener('change',e=>{const t=e.target,rk=diaR?plano(diaR).ks[0
   tudo=false;t.blur();desenha()});
 document.addEventListener('pointerdown',mira);document.addEventListener('pointermove',e=>e.target.closest?.('.gr')&&mira(e));
 $('#dlg').addEventListener('close',()=>{$('#dlg').dataset.id=''});
-function comeca(){hojeAberto=dia();const h=location.hash.slice(1);if(PARQUES[h]){history.replaceState(null,'',location.pathname+location.search);return abre(h,true)}const k=parqueDeHoje();if(k)return abre(k);escolha(true);tempo();Promise.all(Object.keys(PARQUES).map(agenda)).then(()=>!K&&escolha(true))}
+function comeca(){hojeAberto=dia();try{const v=sessionStorage.getItem('volta');sessionStorage.removeItem('volta');if(['mapa','roteiro','comer','hoje'].includes(v))aba=v}catch{}const h=location.hash.slice(1);if(PARQUES[h]){history.replaceState(null,'',location.pathname+location.search);return abre(h,true)}const k=parqueDeHoje();if(k)return abre(k);escolha(true);tempo();Promise.all(Object.keys(PARQUES).map(agenda)).then(()=>!K&&escolha(true))}
 const passou=()=>{if(dia()!==hojeAberto){aba='filas';if($('#dlg').open)$('#dlg').close();avisos={};ls.set('avisos',avisos);for(const k in LL)delete LL[k];for(const k in HH)delete HH[k];for(const k in SS)delete SS[k];for(const k in DD)passado(DD[k]);K=null;comeca();return true}};
 setInterval(()=>{if(document.hidden||passou()||!K)return;relogio();if(!L||Date.now()-L.at>9e4)atualiza()},15e3);
 document.addEventListener('visibilitychange',()=>{if(document.hidden||passou())return;if(!K)reescolhe(true);else if(!L||Date.now()-L.at>45e3)atualiza()});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{Mapa.d&&Mapa.noite(escuro());desenha()});
 let tR=0;addEventListener('resize',()=>{clearTimeout(tR);tR=setTimeout(desenha,150)});document.fonts?.ready.then(()=>desenha());
-comeca();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+comeca();
+// versão nova do app: entra logo ao abrir; se a pessoa já estiver usando, espera ela sair e voltar ou tocar em Atualizar
+let novaVersao=false,mexeu=false,vigiaSW=null,viSW=Date.now();
+const renova=()=>{try{sessionStorage.setItem('volta',aba)}catch{}location.reload()};
+addEventListener('pointerdown',()=>{mexeu=true},{once:true,capture:true});
+if('serviceWorker'in navigator&&/^https:|\/\/localhost/.test(location.origin)){const sw=navigator.serviceWorker,tinha=!!sw.controller;
+  sw.addEventListener('controllerchange',()=>{if(!tinha||novaVersao)return;novaVersao=true;if(!mexeu&&performance.now()<15e3)renova()});
+  sw.register('sw.js',{updateViaCache:'none'}).then(r=>{vigiaSW=r}).catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(novaVersao&&!$('#dlg').open)return renova();if(vigiaSW&&Date.now()-viSW>5*6e4){viSW=Date.now();vigiaSW.update().catch(()=>{})}})}
