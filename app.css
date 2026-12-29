@@ -214,3 +214,4 @@ b.q{font-weight:700}.mais0{display:contents!important}.vz.sh{display:grid!import
 #lista:not(.g)>.fx .ck{top:21px}#lista:not(.g)>.fx .row{padding-top:21px}#lista.g>.fx{padding-top:21px}.off .fa{opacity:.8}
 #msg:not(:empty){background:#000000a6;border-radius:9px;padding:3px 9px;margin-top:4px}
 @media(max-width:340px){.seg button{font-size:12.500px;padding-inline:2px;letter-spacing:-.01em}.aj button{font-size:12.500px;padding-inline:5px;gap:4px}.prt button{font-size:10px}.prt button b{font-size:12.500px}.bt.fixo button{font-size:13.500px;padding-inline:6px}}
+.bs{padding:9px 12px;font-size:13px;line-height:1.35;flex:none}.bs>b{font-size:14px}.bs p{margin-top:1px}.bs ul{margin:2px 0 0;padding-left:15px;list-style:disc}.bs li::marker{color:var(--soft)}.bs li+li{margin-top:3px}#dlg .bs{margin-block:10px 0;background:var(--bg)}

@@ -1,6 +1,7 @@
 // Liga tudo: abre no parque do dia, atualiza sozinho e responde aos toques.
 'use strict';
 let hojeAberto=dia(),ocupado=false,tToast=0;
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)$('meta[name=viewport]').content+=',maximum-scale=1'; // só no iPhone, onde o zoom com os dedos continua funcionando
 function toast(m,ms=4200){const a=$('#aviso');a.textContent=m;a.hidden=false;if(a.showPopover){a.popover='manual';if(a.matches(':popover-open'))a.hidePopover();a.showPopover()}a.style.animation='none';a.offsetWidth;a.style.animation='';clearTimeout(tToast);tToast=setTimeout(()=>{if(a.popover&&a.matches(':popover-open'))a.hidePopover();a.hidden=true},ms)}
 function desenha(){
   if(!K)return;document.body.className=aba;$$('main>section').forEach(s=>s.classList.toggle('on',s.id==='t-'+aba));

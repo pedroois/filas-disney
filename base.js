@@ -27,7 +27,7 @@ const comGui=r=>r.h<=gui,calmo=r=>r.m.includes('b');
 
 /* ficha do parque */
 function prepara(j,k){
-  j.k=k;j.R=j.r.map((x,i)=>({i,k,id:x[0],n:x[1],a:x[2],t:x[3],e:x[4],h:x[5],m:x[6],d:x[7],la:x[8],lo:x[9],o:x[10],oq:x[11]||'',cr:x[12]||''}));
+  j.k=k;j.R=j.r.map((x,i)=>({i,k,id:x[0],n:x[1],a:x[2],t:x[3],e:x[4],h:x[5],m:x[6],d:x[7],la:x[8],lo:x[9],o:x[10],oq:x[11]||'',cr:x[12]||'',es:x[13]||3}));
   j.by=Object.fromEntries(j.R.map(r=>[r.id,r]));j.C=j.c.map(x=>({id:x[0],n:x[1],a:x[2],t:x[3],d:x[4],la:x[5],lo:x[6]}));
   const n=j.R.length;j.anda=(a,b)=>{if(a===b)return 0;if(a>b)[a,b]=[b,a];return j.w[a*n-a*(a+1)/2+b-a-1]*10};
   passado(j);return j}
@@ -145,23 +145,38 @@ const lota=h=>{const n=LOTA.findIndex(x=>x[0]>h);if(n<1)return n?LOTA.at(-1)[1]:
 /* cronograma: testa muitas ordens e fica com a que rende mais */
 // ids: {id: 1 normal, 2 não abro mão, 3 só entra na digestão}
 // o: ini, fim, folga (h depois de fechar), vivo, come ([[hora, nome]]), leve (até que horas só vale calmo), de (de onde sai)
-const VALE=r=>(.7+r.pop/100-(r.t==='gg'?.25:0))*(fui.has(r.id)?.45:1),RESPIRO=5/60; // 5 min por brinquedo para sair, juntar todo mundo e pegar a mochila
+const VALOR=[0,.35,.65,1.05,1.7,2.4],VALE=r=>(VALOR[r.es]+r.pop/250)*(fui.has(r.id)?.45:1), // imperdível vale quase sete vezes um de criança pequena
+  RESPIRO=5/60; // 5 min por brinquedo para sair, juntar todo mundo e pegar a mochila
 const abreR=r=>{const q=L?.q[r.id]?.hr;return q?hora(q[0]):r.de||0},fechaR=r=>{const q=L?.q[r.id]?.hr;return q?hora(q[1]-6e4)+1/60:r.ate??99}; // hora do próprio brinquedo: oficial hoje; nos outros dias, a que se viu
 const abertoAs=(r,x)=>x>=abreR(r)-.02&&x<=fechaR(r)-.05;
 function planeja(ids,o){
-  const vale=o.vale||VALE,come=o.come||[],N=Object.keys(ids).map(id=>D.by[id]).filter(Boolean),t0=o.vivo?(L?hora(L.at):o.ini):null,L0=o.feixe||(N.length>12?90:260),mem={},custo=w=>w*.004+Math.max(0,w-40)*.014,obj=e=>e.v-e.z;
-  const esp=(r,x)=>{const c=r.i+'|'+Math.round(x*12);return mem[c]??=(()=>{const p=previsto(r,x,t0);return p===null?15:Math.max(3,p)})()};let melhor=null;
-  for(const taxa of[.012,.02,.03]){let feixe=[{t:o.ini,u:o.de,v:0,x:0n,p:0,l:o.leve||0,f:0,z:0,q:0}],best=feixe[0];
+  const vale=o.vale||VALE,come=o.come||[],N=Object.keys(ids).map(id=>D.by[id]).filter(Boolean),t0=o.vivo?(L?hora(L.at):o.ini):null,L0=o.feixe||(N.length>12?120:200),mem={},custo=w=>w*.009+Math.max(0,w-40)*.012,obj=e=>e.v-e.z;
+  const esp=(r,x)=>{const c=r.i+'|'+Math.round(x*12);return mem[c]??=(()=>{const p=previsto(r,x,t0);return p===null?15:Math.max(3,p)})()};
+  const e0={t:o.ini,u:o.de,v:0,x:0n,p:0,l:o.leve||0,f:0,z:0,q:0};
+  // meia hora de folga, quando tudo está cheio
+  const pausa=e=>o.prim&&!e.x||e.q>2||e.n?.livre||e.t+1.2>=o.fim||e.p<come.length&&e.t+.4>=come[e.p][0]?null:{...e,t:e.t+.75,z:e.z+(e.n?.34:.9),q:e.q+1,a:e,n:{livre:1,t:e.t,i:-1}};
+  // do ponto em que se está até sair do próximo brinquedo; a refeição entra sozinha quando chega a hora
+  const segue=(e,n)=>{const r=N[n],bit=1n<<BigInt(n),pr=o.prim&&!e.x;if(e.x&bit||pr&&r.id!==o.prim)return null;
+    let t=e.t,l=e.l,p=e.p,at=0,z=null;if(!pr&&p<come.length&&t>=come[p][0]-.1){z={t,nome:come[p][1]};at=Math.max(0,t-come[p][0])*.8;t+=.75+lota(t)/60;l=t+DIG;p++}
+    const m=e.u==null?(dentro()?metros(eu,r)*1.35:330):D.anda(e.u,r.i),c0=t+m/65/60,cal=calmo(r);let ch=c0,w=esp(r,ch);if(!cal&&!pr)for(let y=0;y<2&&ch+w/60<l;y++){ch=l-w/60;w=esp(r,ch)} // a fila também conta como digestão
+    const emb=ch+w/60;if(ch>o.fim-.08||emb>o.fim+(o.folga||0)||!abertoAs(r,ch))return null;
+    return{t:emb+DURA[r.t]/60+RESPIRO,u:r.i,x:e.x|bit,p,l,q:e.q,f:e.f+w,z:e.z+custo(w)+at+(ch-c0)*.5,v:e.v+(o.antes===r.id&&!e.x?.15:0)+(pr?9:ids[r.id]===2?5:ids[r.id]===3?ch<l?.24+VALOR[r.es]*.25:-9:vale(r)),a:e,n:{r,i:n,t:ch,w:Math.round(w),m:Math.round(m),c:ch<l,z,emb,l}}};
+  // ajuste fino: põe, tira, troca e muda de lugar (um ou dois seguidos) enquanto o dia melhora
+  const ordem=e=>{const s=[];for(;e?.n;e=e.a)s.unshift(e.n.i);return s},testa=s=>{let e=e0,b=e0;for(const n of s){e=n<0?pausa(e):segue(e,n);if(!e)return null;if(obj(e)>obj(b))b=e}return b};
+  const afina=m=>{const tenta=q=>{const e=testa(q);if(e&&obj(e)>obj(m)+.01){m=e;return true}return false};
+    const passo=()=>{const s=ordem(m),fora=N.map((_,n)=>n).filter(n=>!s.includes(n)),T=s.length;
+      for(let i=0;i<=T;i++)for(const n of fora)if(tenta(s.toSpliced(i,0,n))||i<T&&tenta(s.toSpliced(i,1,n)))return true;
+      for(let i=0;i<T;i++){if(tenta(s.toSpliced(i,1)))return true;for(const z of[1,2]){if(i+z>T)break;const q=s.toSpliced(i,z);for(let j=0;j<=q.length;j++)if(j!==i&&tenta(q.toSpliced(j,0,...s.slice(i,i+z))))return true}
+        for(let j=i+1;j<T;j++){const y=[...s];y[i]=s[j];y[j]=s[i];if(tenta(y))return true}}
+      return false};
+    for(let k=0;k<40&&passo();k++);return m};
+  let melhor=e0;
+  for(const taxa of[.015,.026,.04]){let feixe=[e0],bom=e0;
     for(let k=0;k<N.length+3&&feixe.length;k++){const nx=[];
-      for(const e of feixe){const pr=o.prim&&!e.x;if(!pr&&e.q<3&&!e.n?.livre&&e.t+1.2<o.fim&&!(e.p<come.length&&e.t+.4>=come[e.p][0]))nx.push({...e,t:e.t+.75,z:e.z+(e.n?.34:.9),q:e.q+1,a:e,n:{livre:1,t:e.t}});
-        let t=e.t,l=e.l,p=e.p,at=0,z=null;if(!pr&&p<come.length&&t>=come[p][0]-.1){z={t,nome:come[p][1]};at=Math.max(0,t-come[p][0])*.8;t+=.75+lota(t)/60;l=t+DIG;p++}
-        N.forEach((r,n)=>{const bit=1n<<BigInt(n);if(e.x&bit||pr&&r.id!==o.prim)return;
-          const m=e.u==null?(dentro()?metros(eu,r)*1.35:330):D.anda(e.u,r.i),c0=t+m/65/60,cal=calmo(r);let ch=c0,w=esp(r,ch);if(!cal&&!pr)for(let y=0;y<2&&ch+w/60<l;y++){ch=l-w/60;w=esp(r,ch)} // a fila também conta como digestão
-          const emb=ch+w/60;if(ch>o.fim-.08||emb>o.fim+(o.folga||0)||!abertoAs(r,ch))return;
-          nx.push({t:emb+DURA[r.t]/60+RESPIRO,u:r.i,x:e.x|bit,p,l,q:e.q,f:e.f+w,z:e.z+custo(w)+at+(ch-c0)*.5,v:e.v+(o.antes===r.id&&!e.x?.15:0)+(pr?9:ids[r.id]===2?5:ids[r.id]===3?ch<l?.5:-9:vale(r)),a:e,n:{r,t:ch,w:Math.round(w),m:Math.round(m),c:ch<l,z,emb,l}})})}
+      for(const e of feixe){const y=pausa(e);if(y)nx.push(y);for(let n=0;n<N.length;n++){const y=segue(e,n);if(y)nx.push(y)}}
       nx.sort((a,b)=>(obj(b)-b.t*60*taxa)-(obj(a)-a.t*60*taxa));const vis=new Set;feixe=[];for(const e of nx){const c=e.u+'|'+e.x+'|'+Math.round(e.t*2)+'|'+e.p;if(vis.has(c))continue;vis.add(c);feixe.push(e);if(feixe.length>=L0)break}
-      for(const e of feixe)if(obj(e)>obj(best))best=e}
-    if(!melhor||obj(best)>obj(melhor))melhor=best}
+      for(const e of feixe)if(obj(e)>obj(bom))bom=e}
+    bom=afina(bom);if(obj(bom)>obj(melhor))melhor=bom}
   while(melhor.n?.livre)melhor=melhor.a;const s=[];for(let e=melhor;e?.n;e=e.a){s.unshift(e.n);if(e.n.z)s.unshift({pausa:1,t:e.n.z.t,nome:e.n.z.nome,l:e.n.l})}const tem=new Set(s.map(x=>x.r?.id));
   return{s,v:obj(melhor),t:melhor.t,f:Math.round(melhor.f),p:melhor.p||0,fora:N.filter(r=>!tem.has(r.id)&&ids[r.id]!==3)}}
 

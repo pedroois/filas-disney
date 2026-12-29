@@ -1,7 +1,7 @@
 // Hora de chegar, hora de comer e o plano de cada dia da viagem.
 'use strict';
 // c: minutos antes de abrir para estar na catraca (dia lotado, dia comum); p: do estacionamento até a catraca; e: antes da entrada antecipada.
-const CHEGA={epic:{c:[75,60],p:20,e:60},usf:{c:[45,30],p:30,e:45},ioa:{c:[60,45],p:30,e:45},mk:{c:[50,45],p:40,e:20},ep:{c:[60,45],p:20,e:45},hs:{c:[60,45],p:20,e:45},ak:{c:[45,40],p:20,e:40},sw:{c:[30,20],p:20,e:0}};
+const CHEGA={epic:{c:[75,60],p:20,e:60},usf:{c:[45,30],p:30,e:45},ioa:{c:[60,45],p:30,e:45},mk:{c:[50,45],p:45,e:20},ep:{c:[60,45],p:20,e:45},hs:{c:[60,45],p:20,e:45},ak:{c:[45,40],p:20,e:40},sw:{c:[30,20],p:20,e:0}};
 const lotado=(d,k)=>d.slice(5)>='12-19'||d.slice(5)<=(k==='epic'?'01-05':'01-03'); // fim de ano e Ano-Novo
 const h5=x=>Math.round(x*12)/12,meia=x=>Math.round(x*4)/4;
 
@@ -25,4 +25,20 @@ function melhorHora(k,d,de,ate,peso=()=>0){const{o}=custoComer(k,d);let b=null;f
 function almoco(k,d){if(!DD[k]||!horario(DD[k],d))return null;return lembra('a'+chaveD(k,d),()=>{
   const a=melhorHora(k,d,10.75,11.75,fome),b=melhorHora(k,d,13.75,15,fome);if(!a||!b)return null;const cedo=a[1]<=b[1]+4,h=cedo?a[0]:b[0];
   return{h,alt:cedo?b[0]:a[0],cedo,fim:h+.75+lota(h)/60+DIG}})}
-function jantar(k,d,desde=0){if(!DD[k]||!horario(DD[k],d))return null;const F=horario(DD[k],d)[1],b=melhorHora(k,d,Math.max(16.75,desde),Math.min(20.75,F-1.25));return b?b[0]:null}
+function jantares(k,d,desde=0){if(!DD[k]||!horario(DD[k],d))return[];const F=horario(DD[k],d)[1]; // antes do pico das 18h30 ou depois dele
+  return[[17.25,18.25],[19.5,20.75]].map(([a,b])=>melhorHora(k,d,Math.max(a,desde),Math.min(b,F-1.25))?.[0]).filter(Boolean)}
+const penaR=al=>al.reduce((s,[t,n])=>s+(n==='Almoço'?t>13?(t-13)*.25:t<11.25?(11.25-t)*.3:0:t<18?(18-t)*.15:t>20?(t-20)*.2:0),0); // o quanto a hora de comer incomoda, na conta do dia
+
+/* bom saber de cada dia da viagem, conferido em fontes em 29/12. O que começa com ! aparece também nas dicas dos dias anteriores */
+const BOM={
+  '2026-12-30':{usf:['Comecem pelo Universal: no Islands, os hóspedes dos hotéis entram às 8h e já enchem o Hagrid\'s.','O estacionamento é um só para os dois parques e abre perto das 7h.']},
+  '2026-12-31':{mk:['!Confiram o ingresso antes de ir: os de 1 dia esgotaram, e o pacote de 2 ou 3 dias de fim de ano não vale neste parque.','Entrem cedo e não saiam: se lotar, o parque pode parar de deixar entrar.']},
+  '2027-01-01':{hs:['A manhã é a melhor parte: no dia 1º, muita gente chega tarde.','O Rise of the Resistance falha bastante. Se estiver aberto com fila boa, aproveitem.']},
+  '2027-01-03':{usf:['Último dia da programação de Natal nos dois parques.']},
+  '2027-01-04':{ak:['O safári costuma fechar às 16:45, bem antes do parque.']},
+  '2027-01-05':{epic:['Abre às 10h, uma hora mais tarde que na primeira visita.']},
+  '2027-01-06':{ep:['Em 2026, 6 de janeiro foi mais calmo que a média no EPCOT.']}};
+const bom=(d,k)=>(BOM[d]?.[k]||[]).map(x=>x.replace(/^!/,'')),alertaBom=()=>[1,2].map(i=>dia(Date.now()+i*24*HR)).flatMap(d=>(plano(d)?.ks||[]).flatMap(k=>(BOM[d]?.[k]||[]).filter(x=>x[0]==='!').map(x=>[d,k,x.slice(1)])));
+const boaSaber=(d,k)=>{const l=bom(d,k);return l.length?`<div class="cd bs"><b>Bom saber</b>${l.length>1?`<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(l[0])}</p>`}</div>`:''};
+// se a hora do almoço passar (ou a fome vier antes), qual é a outra hora boa?
+const outraHora=(k,d,h)=>{const m=almoco(k,d);if(!m)return'';const c=Math.min(m.h,m.alt),t=Math.max(m.h,m.alt);return h<12.5?`Se passar da hora, só depois das ${hh(t)}.`:`Se a fome vier antes, vão até as ${hh(c+.25)}.`};

@@ -35,7 +35,7 @@ for k in PK:
         if c['entityType']=='RESTAURANT': byn.setdefault(norm(c['name']),[]).append(c)
     o={'r':[],'c':[],'s':{},'i':{},'ic':{},'ia':{}}
     for c in R[k]:
-        i=FULL[c[0]]; d=DET[i]; o['r'].append([i,c[1],c[2],c[3],int(c[4]),int(c[5]),c[6],c[8],round(d['location']['latitude'],6),round(d['location']['longitude'],6),d['name'].replace('™','').replace('®',''),c[9],c[10]])
+        i=FULL[c[0]]; d=DET[i]; o['r'].append([i,c[1],c[2],c[3],int(c[4]),int(c[5]),c[6],c[8],round(d['location']['latitude'],6),round(d['location']['longitude'],6),d['name'].replace('™','').replace('®',''),c[9],c[10],int(c[11])])
         if c[0] in IC: o['ic'][c[0]]=IC[c[0]]
     seen={}
     for c in C[k]:
