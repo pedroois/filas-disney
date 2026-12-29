@@ -30,7 +30,7 @@ function item(id){const o=O.find(o=>o.id===id);if(o)return{t:'b',o,x:o,n:o.n,m:m
 function cartao(id,rota){
   alvoM=id;const el=$('#cartao'),i=id&&item(id);if(!i){el.hidden=true;Mapa.rota(null);alvoM=null;pinos();$('.md').style.bottom='';return}
   const p=aPe(i.x);el.hidden=false;el.innerHTML=`<div class="cb">${i.m}<div><b>${esc(i.n)}</b><span class="sub">${[i.s,i.d,p?`${p} min a pé`:''].filter(Boolean).map(esc).join(' · ')}</span></div><button class="x" data-cartao="" aria-label="Fechar">×</button></div><div class="bt"><button class="p" data-rota="${id}">Como chegar</button>${i.t==='b'?`<button data-more="${id}">Detalhes</button>`:''}</div>`;
-  pinos();$('.md').style.bottom=el.offsetHeight+18+'px';if(!rota){Mapa.rota(null);const[x,y]=Mapa.xy(i.x.la,i.x.lo);if(Mapa.v.s<1.1)Mapa.voa(x,y,1.5,500)}}
+  pinos();$('.md').style.bottom=el.offsetHeight+18+'px';if(!rota){Mapa.rota(null);const[x,y]=Mapa.xy(i.x.la,i.x.lo);const m=$('#mapa'),s=Mapa.v.s,longe=Math.abs((x-Mapa.v.x)*s)>m.clientWidth/2-36||(y-Mapa.v.y)*s<70-m.clientHeight/2||(y-Mapa.v.y)*s>m.clientHeight/2-el.offsetHeight-24;if(s<1.1||longe)Mapa.voa(x,y+(s<1.1?40/1.5:40/s),Math.max(1.5,s),500)}}
 async function caminho(id){
   const i=item(id);if(!i)return;const ok=await localiza();if(!ok)return;
   if(!dentro()){toast('Você está fora do parque. Abri o caminho no Google Maps.');open(`https://www.google.com/maps/dir/?api=1&destination=${i.x.la},${i.x.lo}&travelmode=walking`,'_blank','noopener');return}
