@@ -33,7 +33,7 @@ f0750e5e|Hogwarts Express|dia|tr|1|0|cb||Trem até Hogsmeade. Só entra com ingr
 2365495a|The Cat in the Hat|seu|dk|1|92|cg||Sofás giratórios atravessam a bagunça do Gatola da Cartola.|Casa do Gatola da Cartola, do Dr. Seuss|sofá gira · colorido|3
 23b613e0|Flight of the Hippogriff|hog|mr|2|92|e||Montanha-russa curta, com vista do castelo.|Montanha-russa infantil do Harry Potter|curtinha · vista do castelo|2
 2f95b213|Doctor Doom's Fearfall|mar|ql|4|133|e||Sobe disparado até 56 metros de altura e volta com frio na barriga.|Torre do Doutor Destino, vilão da Marvel|sobe de repente · 56 m de altura|3
-370ba4d1|Skull Island: Kong|kon|dk|3|92|cs||Caminhão entre insetos gigantes e dinossauros. O Kong gigante do final está fora de cena desde setembro, depois de um estrago.|Caminhão na ilha do King Kong|telão · escuro · bichos gigantes|3
+370ba4d1|Skull Island: Kong|kon|dk|3|92|cs||Caminhão entre insetos gigantes e dinossauros. O Kong gigante do final quebrou em setembro e pode ainda não ter voltado.|Caminhão na ilha do King Kong|telão · escuro · bichos gigantes|3
 3cb52134|Caro-Seuss-el|seu|gg|1|0|e||Carrossel com os bichos do Dr. Seuss que você faz mexer.|Carrossel dos bichos do Dr. Seuss|calmo · gira devagar|1
 3daca54f|Pteranodon Flyers|jur|mr|2|92|e||Voo leve para crianças. Quem passa de 1,42 m só entra com uma.|Voo de pterodátilo do Jurassic Park|leve · só entra com criança|1
 578bbd12|Hagrid's Motorbike|hog|mr|3|122|e||Moto com sete arrancadas, trecho de ré e uma queda surpresa.|Moto do Hagrid, do Harry Potter|7 arrancadas · de ré · queda|5
