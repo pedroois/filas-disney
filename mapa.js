@@ -4,7 +4,7 @@ const U=5; // 1 m = 5 unidades no arquivo
 const hex=c=>{c=c.replace('#','');if(c.length===3)c=[...c].map(x=>x+x).join('');return[0,2,4].map(i=>parseInt(c.slice(i,i+2),16))};
 const mix=(a,b,t)=>{a=hex(a);b=hex(b);return'#'+a.map((x,i)=>Math.round(x+(b[i]-x)*t).toString(16).padStart(2,'0')).join('')};
 const soma=a=>{const o=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push([x/U,y/U])}return o};
-let cv,g,box,pinos,W=0,H=0,R=2,d=null,pal=null,v={x:0,y:0,s:1},v0=null,base=null,raf=0,ocioso=0,lim=[.3,7],marcas=[],eu=null,rota=null,rotulos=[],aoTocar=()=>{},aoMover=()=>{},copas=[],noite=false,fonte='serif';
+let cv,g,box,pinos,W=0,H=0,R=2,d=null,pal=null,v={x:0,y:0,s:1},v0=null,base=null,raf=0,ocioso=0,lim=[.3,7],marcas=[],eu=null,rota=null,rotulos=[],aoTocar=()=>{},aoMover=()=>{},copas=[],noite=false,fonte='serif',dedo=0;
 
 function copa(c,tipo){ // árvore pré-desenhada
   const k=document.createElement('canvas');k.width=k.height=48;const x=k.getContext('2d');
@@ -63,7 +63,7 @@ function quadro(){raf=0;if(!d||!W)return;
   g.drawImage(base,cv.width/2+((v0.x-v.x)*v.s)*R-base.width*k2/2,cv.height/2+((v0.y-v.y)*v.s)*R-base.height*k2/2,base.width*k2,base.height*k2);
   const px=(x,y)=>[(x-v.x)*v.s+W/2,(y-v.y)*v.s+H/2];g.setTransform(R,0,0,R,0,0);
   // caminho até o destino
-  if(rota?.length>1){g.lineJoin=g.lineCap='round';for(const[c,l,t]of[['#ffffff',9,0],[pal.rota||'#ff3d8b',5.5,1]]){g.strokeStyle=c;g.lineWidth=l;g.setLineDash(t?[1,9]:[]);g.beginPath();rota.forEach((p,i)=>{const[a,b]=px(...p);i?g.lineTo(a,b):g.moveTo(a,b)});g.stroke()}g.setLineDash([])}
+  if(rota?.length>1){g.lineJoin=g.lineCap='round';for(const[c,l,t]of[['#ffffff',9,0],[pal.rota||'#ff3d8b',5.5,1]]){g.strokeStyle=c;g.lineWidth=l;g.setLineDash(t?[1,9]:[]);g.beginPath();rota.forEach((p,i)=>{const[a,b]=px(...p);i?g.lineTo(a,b):g.moveTo(a,b)});g.stroke()}g.setLineDash([]);const[a,b]=px(...rota.at(-1));for(const[c,r]of[['#ffffff',9],[pal.rota||'#ff3d8b',6]]){g.fillStyle=c;g.beginPath();g.arc(a,b,r,0,7);g.fill()}}
   // nomes das áreas
   if(v.s<2.6){const ja=[];g.textAlign='center';g.textBaseline='middle';for(const r of rotulos){let[a,b]=px(r.x,r.y);b-=r.dy||0;g.font=`${Math.max(14,Math.min(22,17*Math.sqrt(v.s/.7)))}px ${r.f||fonte}`;const lg=g.measureText(r.t).width;b+=[0,19,-19,38].find(z=>!ja.some(q=>Math.abs(q[0]-a)<(q[2]+lg)/2+4&&Math.abs(q[1]-b-z)<18))||0;ja.push([a,b,lg]);g.lineWidth=4.5;g.lineJoin='round';g.strokeStyle=noite?'#0c0a24d9':'#fffffff0';g.strokeText(r.t,a,b);g.fillStyle=noite?'#fff':r.c;g.fillText(r.t,a,b);r.b=[a,b+17,g.measureText(r.t).width,16]}}
   if(eu){const[a,b]=px(eu.x,eu.y),r=Math.min(120,(eu.p||0)*v.s);g.fillStyle='#1f7bff2e';g.beginPath();g.arc(a,b,Math.max(16,r),0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(a,b,10,0,7);g.fill();g.fillStyle='#1f7bff';g.beginPath();g.arc(a,b,7,0,7);g.fill()}
@@ -90,22 +90,28 @@ function gestos(){const D=new Map;let ini=null,andou=0,ult=0,vel=[0,0],tv=0;
   const ref=()=>{const p=[...D.values()];return p.length>1?{x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2,d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}:{x:p[0].x,y:p[0].y,d:0}};
   const pos=e=>{const r=box.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
   box.addEventListener('pointerdown',e=>{if(e.target.closest('.ctl'))return;cancelAnimationFrame(anim);D.set(e.pointerId,pos(e));ini=ref();if(D.size===1)andou=0;vel=[0,0]});
-  addEventListener('pointermove',e=>{if(!D.has(e.pointerId))return;D.set(e.pointerId,pos(e));const n=ref();const dx=n.x-ini.x,dy=n.y-ini.y;andou+=Math.abs(dx)+Math.abs(dy);if(andou>6)box.classList.add('arrasta');v.x-=dx/v.s;v.y-=dy/v.s;if(n.d&&ini.d)zoom(n.d/ini.d,n.x,n.y);const t=performance.now();vel=[dx/(t-tv||16),dy/(t-tv||16)];tv=t;ini=n;prende();pede()});
+  addEventListener('pointermove',e=>{if(!D.has(e.pointerId))return;D.set(e.pointerId,pos(e));const n=ref();const dx=n.x-ini.x,dy=n.y-ini.y;andou+=Math.abs(dx)+Math.abs(dy);if(andou>6){box.classList.add('arrasta');dedo=Date.now()}v.x-=dx/v.s;v.y-=dy/v.s;if(n.d&&ini.d)zoom(n.d/ini.d,n.x,n.y);const t=performance.now();vel=[dx/(t-tv||16),dy/(t-tv||16)];tv=t;ini=n;prende();pede()});
   const sai=e=>{if(!D.delete(e.pointerId))return;if(D.size){ini=ref();return}setTimeout(()=>box.classList.remove('arrasta'),0);
-    if(andou<=6&&e.type==='pointerup'&&!e.target.closest('.pino')){const t=performance.now(),p=pos(e);if(t-ult<300){zoom(1.9,p.x,p.y);ult=0}else{ult=t;aoTocar(null)}}
+    if(andou<=6&&e.type==='pointerup'&&!e.target.closest('.pino')){const t=performance.now(),p=pos(e);if(t-ult<300){dedo=Date.now();zoom(1.9,p.x,p.y);ult=0}else{ult=t;aoTocar(null)}}
     else if(andou>12&&performance.now()-tv<60&&Math.hypot(...vel)>.25){let[a,b]=vel;const f=()=>{a*=.93;b*=.93;v.x-=a*16/v.s;v.y-=b*16/v.s;prende();pede();if(Math.hypot(a,b)>.03)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}};
   addEventListener('pointerup',sai);addEventListener('pointercancel',sai);
-  box.addEventListener('wheel',e=>{e.preventDefault();const p=pos(e);zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),p.x,p.y)},{passive:false});
+  box.addEventListener('wheel',e=>{e.preventDefault();dedo=Date.now();const p=pos(e);zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),p.x,p.y)},{passive:false});
   box.addEventListener('click',e=>{if(box.classList.contains('arrasta')){e.stopPropagation();e.preventDefault()}},true)}
 function rede(){ // caminhos a pé: menor trajeto entre dois pontos do mapa
-  const N=d.nos,A=N.map(()=>[]);d.ar.forEach(([a,b,l,...m],i)=>{const p=[N[a]];for(let j=0;j<m.length;j+=2)p.push([m[j]/U,m[j+1]/U]);p.push(N[b]);A[a].push([b,l,p]);A[b].push([a,l,[...p].reverse()])});
-  const perto=(x,y)=>{let m=[1e9];d.ar.forEach(([a,b])=>{for(const[c,l,p]of A[a])if(c===b){let ac=0;for(let i=1;i<p.length;i++){const[x0,y0]=p[i-1],[x1,y1]=p[i],q=(x1-x0)**2+(y1-y0)**2,t=q?Math.max(0,Math.min(1,((x-x0)*(x1-x0)+(y-y0)*(y1-y0))/q)):0,X=x0+(x1-x0)*t,Y=y0+(y1-y0)*t,z=Math.hypot(X-x,Y-y);if(z<m[0])m=[z,a,b,ac+Math.sqrt(q)*t,l,[X,Y],p,i];ac+=Math.sqrt(q)}}});return m};
-  return(p,q)=>{const a=perto(...p),b=perto(...q);if(a[1]===b[1]&&a[2]===b[2]&&a[6]===b[6]){const s=a[3]<b[3]?a[6].slice(a[7],b[7]):a[6].slice(b[7],a[7]).reverse();return{m:Math.round(a[0]+b[0]+Math.abs(a[3]-b[3])),p:[p,a[5],...s,b[5],q]}}
-    const D=N.map(()=>1e9),V=N.map(()=>null),Q=new Set;D[a[1]]=a[3];D[a[2]]=Math.max(0,a[4]-a[3]);Q.add(a[1]).add(a[2]);
-    while(Q.size){let u=-1;for(const n of Q)if(u<0||D[n]<D[u])u=n;Q.delete(u);for(const[w,l,s]of A[u])if(D[u]+l<D[w]){D[w]=D[u]+l;V[w]=[u,s];Q.add(w)}}
+  const N=d.nos,A=N.map(()=>[]);d.ar.forEach(([a,b,l,...m],i)=>{const p=[N[a]];for(let j=0;j<m.length;j+=2)p.push([m[j]/U,m[j+1]/U]);p.push(N[b]);A[a].push([b,l,p,i]);A[b].push([a,l,[...p].reverse(),i])});
+  const perto=(x,y)=>{let m=[1e9];d.ar.forEach(([a,b])=>{for(const[c,l,p,e]of A[a])if(c===b){let ac=0;for(let i=1;i<p.length;i++){const[x0,y0]=p[i-1],[x1,y1]=p[i],q=(x1-x0)**2+(y1-y0)**2,t=q?Math.max(0,Math.min(1,((x-x0)*(x1-x0)+(y-y0)*(y1-y0))/q)):0,X=x0+(x1-x0)*t,Y=y0+(y1-y0)*t,z=Math.hypot(X-x,Y-y);if(z<m[0])m=[z,a,b,ac+Math.sqrt(q)*t,l,[X,Y],p,i,e];ac+=Math.sqrt(q)}}});return m};
+  const acha=(p,q,w)=>{const a=perto(...p),b=perto(...q);if(a[1]===b[1]&&a[2]===b[2]&&a[6]===b[6]){const s=a[3]<b[3]?a[6].slice(a[7],b[7]):a[6].slice(b[7],a[7]).reverse();return{m:Math.round(a[0]+b[0]+Math.abs(a[3]-b[3])),p:[p,a[5],...s,b[5],q]}}
+    // quem já vai andando para um lado (w) só recebe meia-volta se ela economizar mais de 80 m
+    const[x0,y0]=a[6][a[7]-1],[x1,y1]=a[6][a[7]],cs=w?(w[0]*(x1-x0)+w[1]*(y1-y0))/(Math.hypot(...w)*Math.hypot(x1-x0,y1-y0)||1):0,ta=cs>.35?80:0,tb=cs<-.35?80:0;
+    const D=N.map(()=>1e9),V=N.map(()=>null),Q=new Set;D[a[1]]=a[3]+ta;D[a[2]]=Math.max(0,a[4]-a[3])+tb;Q.add(a[1]).add(a[2]);
+    while(Q.size){let u=-1;for(const n of Q)if(u<0||D[n]<D[u])u=n;Q.delete(u);for(const[w,l,s,e]of A[u])if(e!==a[8]&&D[u]+l<D[w]){D[w]=D[u]+l;V[w]=[u,s];Q.add(w)}}
     const f1=D[b[1]]+b[3],f2=D[b[2]]+Math.max(0,b[4]-b[3]);let n=f1<f2?b[1]:b[2];const t=[];const fim=n;while(V[n]){t.unshift(...V[n][1].slice(1));n=V[n][0]}
     const ini=n===a[1]?a[6].slice(0,a[7]).reverse():a[6].slice(a[7]),ult=fim===b[1]?b[6].slice(0,b[7]):b[6].slice(b[7]).reverse();
-    return{m:Math.round(a[0]+b[0]+Math.min(f1,f2)),p:[p,a[5],...ini,...t,...ult.slice(fim===b[1]?1:1),b[5],q]}}}
+    return{m:Math.round(a[0]+b[0]+Math.min(f1,f2)-(n===a[1]?ta:tb)),p:[p,a[5],...ini,...t,...ult.slice(1),b[5],q]}};
+  acha.perto=perto;return acha}
+function corta(r,[u,w]){ // o resto do caminho r a partir de onde a pessoa está, e a distância dela até a linha
+  let m=[1e9];for(let i=1;i<r.length;i++){const[x0,y0]=r[i-1],[x1,y1]=r[i],q=(x1-x0)**2+(y1-y0)**2,t=q?Math.max(0,Math.min(1,((u-x0)*(x1-x0)+(w-y0)*(y1-y0))/q)):0,X=x0+(x1-x0)*t,Y=y0+(y1-y0)*t,z=Math.hypot(X-u,Y-w);if(z<m[0]-.01)m=[z,i,[X,Y]]}
+  const p=[[u,w],m[2],...r.slice(m[1])];let c=0;for(let i=1;i<p.length;i++)c+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return{d:m[0],p,m:c}}
 return{
   monta(el,o={}){box=el;cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');pinos=document.createElement('div');pinos.className='pinos';box.append(cv,pinos);g=cv.getContext('2d');aoTocar=o.aoTocar||aoTocar;aoMover=o.aoMover||aoMover;gestos();new ResizeObserver(mede).observe(box);mede()},
   carrega(j,p,o={}){const P={};for(const k of['ilha','verde','mata','flor','areia','rocha','agua','rio','praca','ponte','via1','via2','via3','serv','trem','trk'])if(j[k])P[k]=new Path2D(j[k]);
@@ -116,6 +122,6 @@ return{
   areas(m,r){d.manchas=m;rotulos=r;v0=null;pede()},
   noite(n){if(noite!==n){noite=n;v0=null;pede()}},
   marcas(m){for(const x of marcas)if(!m.includes(x))x.el.remove();for(const x of m)if(x.el.parentNode!==pinos)pinos.append(x.el);marcas=m;pede()},
-  eu(p){eu=p;pede()},rota(r){rota=r;pede()},acha:(p,q)=>d.acha(p,q),
+  eu(p){eu=p;pede()},rota(r){rota=r;pede()},acha:(p,q,w)=>d.acha(p,q,w),longe:p=>d.acha.perto(...p)[0],corta,tela:(x,y)=>[(x-v.x)*v.s+W/2,(y-v.y)*v.s+H/2],mexe(){dedo=Date.now()},get dedo(){return dedo},
   tudo(ms,f){cabe([[d.cx[0]+20,d.cx[1]+20],[d.cx[2]-20,d.cx[3]-20]],ms,f||[26,8,26,8])},cabe,voa,zoom,mede,pede,get d(){return d},get v(){return v}}
 })();

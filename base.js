@@ -2,6 +2,8 @@
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],TZ='America/New_York',API='https://api.themeparks.wiki/v1/entity/';
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>`&#${x.charCodeAt(0)};`);
+// tempo de fila como a família lê: 45 min, 1h, 1h15 (tn sem a unidade, tg com o min pequeno, uns no meio de frase)
+const tn=m=>{m=Math.round(m);return m<60?`${m}`:`${Math.floor(m/60)}h${m%60?String(m%60).padStart(2,'0'):''}`},tm=m=>tn(m)+(Math.round(m)<60?' min':''),tg=m=>tn(m)+(Math.round(m)<60?' <small>min</small>':''),uns=m=>Math.round(m)<60?`uns ${tm(m)}`:`cerca de ${tn(m)}`;
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const fmt=(o,l='pt-BR')=>{const f=new Intl.DateTimeFormat(l,{timeZone:TZ,...o});return d=>f.format(d)};
 const hm=fmt({hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),iso=fmt({year:'numeric',month:'2-digit',day:'2-digit'},'sv-SE');
@@ -113,12 +115,12 @@ function estuda(r){
   const F=Math.min(fecha(),fechaR(r));let b=null;for(let x=Math.floor(h)+1.5;x<=F-.75;x++){const p=previsto(r,x,h);if(p!==null&&(b===null||p<b[0]-3))b=[p,x]}
   if(b){o.low=[r5(b[0]),Math.floor(b[1])]}
   const ec=b?o.w-b[0]:0;
-  const com=q.f?`previsto para este horário (${o.ref} min)`:`normal deste horário (${o.ref} min)`;
+  const com=q.f?`previsto para este horário (${tm(o.ref)})`:`normal deste horário (${tm(o.ref)})`;
   if(o.ref===null){o.kind='ok';o.tip='Ainda sem histórico para comparar.'}
   else if((!b||ec<=lim(o.w*.2,8,12))&&(o.g<1.25||o.w<=15)){o.kind='now';o.tip='Até fechar, não deve ficar bem menor que isso.'}
-  else if(o.g<=.85){o.kind='now';o.tip=`Abaixo do ${com}.`+(ec>=20?` Perto das ${o.low[1]}h pode cair para uns ${o.low[0]}.`:'')}
-  else if(ec>=20&&b[0]<=o.w*.65){o.kind='later';o.tip=`Perto das ${o.low[1]}h deve cair para uns ${o.low[0]} min.`}
-  else{o.kind='ok';o.tip=o.g>=1.25?`Acima do ${com}.`:q.f?`Dentro do ${com}.`:`Normal para este horário (${o.ref} min).`}
+  else if(o.g<=.85){o.kind='now';o.tip=`Abaixo do ${com}.`+(ec>=20?` Perto das ${o.low[1]}h pode cair para ${uns(o.low[0])}.`:'')}
+  else if(ec>=20&&b[0]<=o.w*.65){o.kind='later';o.tip=`Perto das ${o.low[1]}h deve cair para ${uns(o.low[0])}.`}
+  else{o.kind='ok';o.tip=o.g>=1.25?`Acima do ${com}.`:q.f?`Dentro do ${com}.`:`Normal para este horário (${tm(o.ref)}).`}
   // vale a pena: o quanto é imperdível, menos o tempo de fila e o que se ganha esperando; shows e personagens vêm depois
   const p=aPe(r);o.nota=o.w*.02+Math.max(0,o.w-60)*.005+(o.low?Math.max(0,o.w-o.low[0])*.014:0)+lim(o.tr/200,-.1,.1)-MERITO(r)+(LEVES.has(r.t)?.8:0)+(p===null?0:Math.min(.5,p/30));return o}
 const KIND={now:'Vá agora',ok:'Pode ir',later:'Melhor depois'};
