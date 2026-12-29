@@ -44,7 +44,10 @@ const posso=async()=>{try{return(await navigator.permissions.query({name:'geoloc
 /* roteiro */
 const rotK=()=>'rot:'+K;
 function rotDados(){const h=dia();let s=ls.get(rotK(),null);if(!s||s.dia!==h||!s.sel){const p=[...O].filter(o=>!fui.has(o.id)&&(!fil.gui||comGui(o))&&(o.on||fechado())&&!['pe','sh','ci','tl','tr'].includes(o.t)).sort((a,b)=>(b.on&&b.w!==null&&b.w<=20)-(a.on&&a.w!==null&&a.w<=20)||b.pop-a.pop).slice(0,9);s={dia:h,sel:Object.fromEntries(p.map(r=>[r.id,1])),pausa:0,ini:'agora',fim:0};if(p.length)ls.set(rotK(),s)}return s}
-let plan=null,montando=false;
+let plan=null,montando=false,ABR={};
+function abertura(){ // por onde começar quando o parque abre: o mesmo começo do roteiro
+  const s=rotDados(),ids={};for(const id in s.sel)if(D.by[id]&&!fui.has(id))ids[id]=s.sel[id];const c=[K,dia(),abreH(),fecha(),JSON.stringify(ids)].join();
+  if(ABR.c!==c)ABR={c,v:Object.keys(ids).length?planeja(ids,{ini:abreH(),fim:fecha(),folga:.7,vivo:false,pausa:0,leve:0,de:null}).s.filter(x=>x.r).map(x=>x.r):[]};return ABR.v}
 function roteiro(){
   const s=rotDados(),F=fecha(),I=abreH(),n=hora(Date.now()),fe=fechado()||n<I,vivoJa=s.ini==='agora'&&!fe,ini=s.ini==='agora'?(fe?I:n):+s.ini,fim=s.fim||F,ids={};for(const id in s.sel)if(D.by[id]&&!fui.has(id))ids[id]=s.sel[id];
   const comi=vivoJa&&comeu&&Date.now()-comeu<HR?ini+(comeu+HR-Date.now())/HR:0,pz=s.pausa?(ini<13?Math.max(ini,12.25):ini<19.5?Math.max(ini,18.25):0):0,ult=D.by[ls.get('ult:'+K,{}).id],de=vivoJa&&ult&&!dentro()&&ls.get('ult:'+K,{}).dia===dia()?ult.i:null;
@@ -85,7 +88,7 @@ function dicas(){
   for(const o of up.filter(o=>o.volta).slice(0,2))add(b(o),`<b>${esc(o.n)} reabriu perto das ${hm(o.volta)}.</b> Fila agora: ${o.w} min.`,3);
   const dn=O.filter(o=>o.q.s==='DOWN');if(dn.length&&!fechado())add(b(dn[0]),`<b>${dn.length>1?'Parados':'Parado'} agora:</b> ${esc(junta(dn.slice(0,4).map(o=>o.n)))}.`,8);
   const nt=up.filter(o=>o.kind==='later'&&!fui.has(o.id)).sort((a,b)=>(b.w-b.low[0])-(a.w-a.low[0])).slice(0,2);if(nt.length)add(b(nt[0]),`<b>Deixe para mais tarde:</b> ${esc(junta(nt.map(o=>`${o.n} (uns ${o.low[0]} min às ${o.low[1]}h)`)))}.`,6);
-  if(fechado()){const m=O.filter(r=>r.md[Math.floor(abreH())-7]!=null).map(r=>({r,x:Math.max(...r.md)-r.md[Math.floor(abreH())-7]})).sort((a,b)=>b.x-a.x).slice(0,3);if(m.length)add(b(m[0].r),`<b>Na abertura, corra para</b> ${esc(junta(m.map(x=>x.r.n)))}: é quando a fila deles mais compensa.`,1)}
+  if(fechado()){const m=abertura().slice(0,3);if(m.length)add(b(m[0]),`<b>Na abertura, comece por ${esc(m[0].n)}</b>${m[1]?`, depois ${esc(junta(m.slice(1).map(r=>r.n)))}`:''}. É quando a fila deles mais compensa.`,1)}
   const S=proximos(3);
   return`<ul class="dc">${I.sort((x,y)=>x[0]-y[0]).slice(0,6).map(x=>x[1]).join('')||'<li class="vz">Buscando as dicas…</li>'}</ul>${S.length?`<div class="cd sw"><b>Próximos shows</b>${S.map(s=>`<button data-nomapa="${s.id}"><b>${hm(s.t[0])}</b><span>${esc(s.n)}</span></button>`).join('')}</div>`:''}<button class="mais" data-sobre="1">Ajustes e sobre o app</button>`}
 const DS=['dom','seg','ter','qua','qui','sex','sáb'],semD=d=>DS[new Date(d+'T12:00:00Z').getUTCDay()];
@@ -106,7 +109,7 @@ function lotacao(){
   let par=null;if(o.hoje.length>5)Q.ps.forEach((p,i)=>{const e=media(o.hoje.map(([x,v])=>{const y=ponto(p,x);return y===null?null:Math.abs(y-v)}).filter(x=>x!==null));if(e!==null&&(!par||e<par[0]))par=[e,D.ds[i]]});
   const pico=md2.map((v,i)=>[v,i+7]).filter(x=>x[0]!==null&&x[1]>=I&&x[1]<F).sort((a,b)=>b[0]-a[0])[0],cal=md2.map((v,i)=>[v,i+7]).filter(x=>x[0]!==null&&x[1]>=I&&x[1]<F-.5).sort((a,b)=>a[0]-b[0])[0];
   const hs=[];for(let x=Math.max(8,Math.floor(I));x<Math.min(F,22);x++)hs.push(x);const RR=[...D.R].filter(r=>r.pop>=15).sort((a,b)=>b.pop-a.pop),top=RR.slice(0,lotT?99:9),mx=Math.max(...top.map(r=>r.pop),40),ac=getComputedStyle(document.documentElement).getPropertyValue(escuro()?'--cD':'--c').trim(),bg=escuro()?tom(ac,'#0c0a18',.86):'#ffffff';
-  return`<div class="cd"><h3>Movimento do parque${R?` <small class="rp r${R.c>=.7?1:R.c>=.5?2:3}">${R.t}</small>`:''}</h3>${Q.R.length&&md2.some(x=>x!==null)?grafico('p',{...o,nome:'Fila média do parque por hora',alt:150}):'<p class="sub">Sem dias anteriores ainda.</p>'}
+  return`<div class="cd"><h3>Movimento do parque${R?` <small class="rp r${R.c>=.7?1:R.c>=.5?2:3}">${R.t}</small>`:''}</h3>${Q.R.length&&md2.some(x=>x!==null)?grafico('p',{...o,nome:'Fila média do parque por hora',alt:150})+emTabela(o):'<p class="sub">Sem dias anteriores ainda.</p>'}
   <p class="sub">${bz&&!fe?`Agora está <b>${Math.abs(bz-1)<.08?'no normal':`${Math.round(Math.abs(bz-1)*100)}% ${bz>1?'acima':'abaixo'} do normal`}</b> do horário. `:''}${par?`O dia mais parecido com hoje foi ${semD(par[1])}, ${+par[1].slice(8)}/${par[1].slice(5,7)}. `:''}${pico&&cal?`Costuma encher mais às ${pico[1]%24}h e aliviar às ${cal[1]%24}h.`:''}</p></div>
   <div class="cd"><h3>Fila costumeira por hora</h3><div class="hm" style="grid-template-columns:92px repeat(${hs.length},minmax(0,1fr))"><u></u>${hs.map(x=>`<u>${x}</u>`).join('')}${top.map(r=>`<button data-more="${r.id}"><b>${esc(r.n)}</b></button>`+hs.map(x=>{const v=ponto(r.md,x+.5),t=v===null?0:Math.pow(v/mx,.8),f=tom(bg,ac,t*.92),L2=[1,3,5].map(i=>parseInt(f.slice(i,i+2),16)).reduce((s,y,i)=>s+y*[.3,.59,.11][i],0);return`<i class="${!fe&&Math.floor(h)===x?'ag':''}" style="background:${f};color:${L2>140?'#1b1430':'#fff'}">${v===null?'':r5(v)}</i>`}).join('')).join('')}</div>${RR.length>top.length?`<button class="mais" data-lot="1">Ver os ${RR.length} brinquedos</button>`:''}<p class="sub">Em minutos: a mediana ${D.ds.length>1?`dos ${nomeDias()}`:''}. Quanto mais forte a cor, maior a fila.</p></div>`}
 let lotT=false;

@@ -17,7 +17,7 @@ const cena=(k,p='xMaxYMax slice')=>`<svg viewBox="0 0 390 150" preserveAspectRat
 const escuro=()=>matchMedia('(prefers-color-scheme:dark)').matches;
 const ff=f=>f.replace(/"/g,"'");
 const NF=n=>n.toLocaleString('pt-BR');
-let aba='filas',area='_',tudo=false,O=[],seg=ls.get('seg','dicas'),ordem=ls.get('aba','best'),comeu=ls.get('comeu',0);
+let caiu=false,aba='filas',area='_',tudo=false,O=[],seg=ls.get('seg','dicas'),ordem=ls.get('aba','best'),comeu=ls.get('comeu',0);
 const fil={gui:ls.get('fgui',false),alm:false,e:0,t:''};if(!['best','min','land','perto'].includes(ordem))ordem='best';
 const fechado=()=>{const o=expediente();if(o)return Date.now()<o[0]&&!O.some(x=>x.on&&x.w!==null)||Date.now()>o[1];return O.length>0&&!O.some(x=>x.on)};
 
@@ -32,19 +32,19 @@ function pinta(){
   cabeTitulo();document.fonts?.load(`25px ${v['--f']}`,P.nome).then(cabeTitulo,()=>{})}
 function cabeTitulo(){const h=$('.t h1');let z=innerWidth>760?34:25;h.style.fontSize=z+'px';while(z>15&&h.scrollWidth>h.clientWidth)h.style.fontSize=--z+'px'}
 function relogio(){
-  const p=[],o=expediente();if(L){const m=Math.floor((Date.now()-L.at)/6e4);p.push(m<2?`Filas das ${hm(L.at)}`:m<60?`Filas de ${m} min atrás`:`Filas das ${hm(L.at)}, desatualizadas`)}else p.push('Buscando os tempos…');
+  const p=[],o=expediente();if(L){const m=Math.floor((Date.now()-L.at)/6e4);p.push(caiu&&m>1?`Sem sinal · filas das ${hm(L.at)}`:m<2?`Filas das ${hm(L.at)}`:m<60?`Filas de ${m} min atrás`:`Filas das ${hm(L.at)}, desatualizadas`)}else p.push('Buscando os tempos…');
   if(o){const n=Date.now();p.push(n<o[0]?`abre às ${hm(o[0])}`:n<o[1]?`aberto até ${hm(o[1])}`:'fechado agora')}
   if(clima&&Date.now()-clima.at<72e5)p.push(Math.round(clima.t)+'°');$('#quando').textContent=p.join(' · ')}
 
 /* filas */
 // Encolhe só o nome que não cabe.
-const encolhe=()=>{for(const b of $$('#lista:not(.g) .row b'))if(b.scrollWidth>b.clientWidth)b.style.fontSize=Math.max(10.4,parseFloat(getComputedStyle(b).fontSize)*(b.clientWidth-1)/b.scrollWidth)+'px'};
+const encolhe=()=>{const r=document.createRange();for(const b of $$('#lista:not(.g) .row b')){let z=0;for(let i=0;i<9;i++){r.selectNodeContents(b);if(r.getBoundingClientRect().width<=b.clientWidth-.5)break;z||=parseFloat(getComputedStyle(b).fontSize);if(z<=10)break;b.style.fontSize=(z=Math.max(10,z-.4))+'px'}}};
 const nivelFila=w=>w<=25?1:w<=50?2:w<=80?3:4;
 const costuma=r=>{const v=costume(r).slice(3,14).filter(x=>x!==null);return v.length?r5(media(v)):null};
 function fila(o){
   if(o.on&&o.w!==null)return`<strong class="w w${nivelFila(o.w)}">${Math.abs(o.tr)>=5?`<em class="${o.tr>0?'s':'d'}" aria-label="${o.tr>0?'subindo':'caindo'}">${o.tr>0?'▲':'▼'}</em>`:''}${o.w}${o.w>99&&Math.abs(o.tr)>=5?'<small class="mm"> min</small>':' <small>min</small>'}</strong>`;
   if(o.on){const p=o.q.t?.find(t=>t>Date.now());return`<strong class="w w1">${p?hm(p):'Aberto'}</strong>`}
-  if(fechado()){const c=costuma(o);return`<span class="w0">${c?`costuma ${c} min`:'Fechado'}</span>`}
+  if(fechado()){const c=costuma(o);return`<span class="w0">${c?`costuma ${c}`:'Fechado'}</span>`}
   return`<span class="w0">${o.q.s==='DOWN'?'Parado':o.q.s==='REFURBISHMENT'?'Em reforma':'Fechado'}</span>`}
 const visivel=o=>(area==='_'||o.a===area)&&(!fil.gui||comGui(o))&&(!fil.alm||calmo(o))&&(!fil.e||o.e===fil.e)&&(!fil.t||o.t===fil.t);
 const ordena={best:(a,b)=>a.nota-b.nota,min:(a,b)=>(a.w??999)-(b.w??999),land:(a,b)=>Object.keys(PARQUES[K].areas).indexOf(a.a)-Object.keys(PARQUES[K].areas).indexOf(b.a)||a.nota-b.nota,perto:(a,b)=>(aPe(a)??99)-(aPe(b)??99)};
@@ -61,13 +61,13 @@ function filas(){
   // sugestão
   const fe=fechado(),V=O.filter(visivel),c=V.filter(o=>o.on&&o.w!==null&&!fui.has(o.id)).sort((a,b)=>a.nota-b.nota),p=c[0],pk=$('#pick');pk.hidden=!L;pk.dataset.more='';
   if(p){pk.dataset.more=p.id;pk.innerHTML=`${md(K,p.id,p.a)}<span>${fil.alm?'Tranquilo e valendo a pena':p.kind==='later'?'Melhor opção que resta':'Vale mais a pena agora'}<b>${esc(p.n)}</b></span><strong>${p.w} <small>min</small></strong>`}
-  else if(fe){const m=[...V].filter(r=>!fui.has(r.id)&&r.md[Math.floor(abreH())-7]!=null).map(r=>({r,x:Math.max(...r.md)-(r.md[Math.floor(abreH())-7])})).sort((a,b)=>b.x-a.x)[0];pk.innerHTML=m?`${md(K,m.r.id,m.r.a)}<span>Parque fechado. Corra primeiro para<b>${esc(m.r.n)}</b></span>`:`${md(K,area)}<span><b>Parque fechado agora</b></span>`;if(m)pk.dataset.more=m.r.id}
+  else if(fe){const m=abertura().find(visivel);pk.innerHTML=m?`${md(K,m.id,m.a)}<span>Parque fechado. Comece por<b>${esc(m.n)}</b></span>`:`${md(K,area)}<span><b>Parque fechado agora</b></span>`;if(m)pk.dataset.more=m.id}
   else pk.innerHTML=`${md(K,area)}<span><b>${V.some(o=>o.on)?'Você já foi em tudo que dá!':'Nada aberto com esse filtro'}</b></span>`;
   // lista
   const el=$('#lista'),g=V.length<=4||(area!=='_'&&K==='epic'),col=innerWidth>=760?4:2,H=$('main').clientHeight-($('#chips').offsetHeight||34)-22,alt=49,cab=Math.max(3,Math.floor((H+5)/(alt+5)));
   V.sort((a,b)=>fui.has(a.id)-fui.has(b.id)||b.on-a.on||(fe?b.pop-a.pop:ordena[ordem](a,b))||a.n.localeCompare(b.n));
   const cort=!g&&!tudo&&col===2&&V.length>cab*2,X=cort?V.slice(0,(cab-1)*2):V,sh=fil.alm&&area==='_'?proximos(3):[];
-  el.className=g?'g':'';el.innerHTML=X.map(o=>li(o,g,V.length<4)).join('')+(sh.length?`<li class="vz sh"><b>Sentado também vale</b>${sh.map(s=>`<span>${hm(s.t[0])} · ${esc(s.n)}</span>`).join('')}</li>`:'')+(cort?`<li class="mais0"><button class="mais" data-tudo="1">Ver todos os ${V.length}</button></li>`:'')+(V.length?'':'<li class="vz">Nenhum brinquedo com esse filtro.</li>');encolhe()}
+  el.className=(g?'g':'')+(fe?' fec':'');el.innerHTML=X.map(o=>li(o,g,V.length<4)).join('')+(sh.length?`<li class="vz sh"><b>Sentado também vale</b>${sh.map(s=>`<span>${hm(s.t[0])} · ${esc(s.n)}</span>`).join('')}</li>`:'')+(cort?`<li class="mais0"><button class="mais" data-tudo="1">Ver todos os ${V.length}</button></li>`:'')+(V.length?'':'<li class="vz">Nenhum brinquedo com esse filtro.</li>');encolhe()}
 
 /* gráfico: dias anteriores em cinza, hoje na cor do parque */
 const teto=m=>[20,30,40,60,80,100,120,160,200,240,300].find(x=>x>=m)||Math.ceil(m/100)*100;
@@ -85,7 +85,7 @@ const nomeDias=()=>{const d=D.ds;if(!d.length)return'';const f=x=>+x.slice(8);re
 function curvas(r,o){const F=fecha(),I=abreH(),h=o?.on||L?hora(Date.now()):I,hoje=[];if(!fechado()||Date.now()>(expediente()?.[1]||0))for(let x=I;x<=Math.min(h,F);x+=.5){const v=hojeEm(r.id,x);hoje.push([x,v])}
   if(o?.on&&o.w!==null)hoje.push([Math.min(h,F),o.w]);const prev=[];for(let x=Math.ceil(Math.max(h,I)*2)/2+(o?.on?0:.5);x<=F;x+=.5){const v=previsto(r,x,o?.on&&o.w!==null?h:null);if(v!==null)prev.push([x,v])}
   return{ps:r.ps,md:r.md,hoje:hoje.filter((p,i)=>p[1]!==null||hoje[i+1]?.[1]!=null),prev:h<F?prev:[],ini:I,fim:F,dias:nomeDias()}}
-function emTabela(o){const hs=[];for(let h=Math.floor(o.ini);h<o.fim;h++)hs.push(h);const pt=(P,h)=>P.filter(p=>Math.abs(p[0]-h-.5)<.3).at(-1)?.[1];return`<details class="ab"><summary>Ver em números</summary><table><tr><th>Hora</th><th>Hoje</th><th>Costume</th><th>Previsão</th></tr>${hs.map(h=>`<tr><td>${h%24}h</td><td>${pt(o.hoje,h)!=null?Math.round(pt(o.hoje,h)):'–'}</td><td>${o.md[h-7]!=null?Math.round(o.md[h-7]):'–'}</td><td>${pt(o.prev,h)!=null?r5(pt(o.prev,h)):'–'}</td></tr>`).join('')}</table></details>`}
+function emTabela(o,nota=''){const hs=[];for(let h=Math.floor(o.ini);h<o.fim;h++)hs.push(h);const pt=(P,h)=>P.filter(p=>Math.abs(p[0]-h-.5)<.3).at(-1)?.[1];return`<details class="ab"><summary>Ver em números</summary><table><tr><th>Hora</th><th>Hoje</th><th>Costume</th><th>Previsão</th></tr>${hs.map(h=>`<tr><td>${h%24}h</td><td>${pt(o.hoje,h)!=null?Math.round(pt(o.hoje,h)):'–'}</td><td>${o.md[h-7]!=null?Math.round(o.md[h-7]):'–'}</td><td>${pt(o.prev,h)!=null?r5(pt(o.prev,h)):'–'}</td></tr>`).join('')}</table>${nota?`<p class="sub">${nota}</p>`:''}</details>`}
 
 /* ficha do brinquedo */
 function ficha(id){
@@ -93,12 +93,12 @@ function ficha(id){
   r.rp??=repete(r.ps,r.md);const T=[tg(sv(o.t)+TIPOS[o.t][1]),tg(barras(o.e)+NIVEL[o.e])];
   T.push(o.h>0?tg(`a partir de ${NF(o.h/100)} m`):o.h===0?tg('sem altura mínima'):tg('altura: confira na entrada'));
   if(comGui(o))T.push(tg(MENINO+'Com o Gui','gg'));if(calmo(o))T.push(tg(sv('garfo')+'Bom depois do almoço'));else if(['si','ql'].includes(o.t)||o.m.includes('g')||o.e>2)T.push(tg('Evite de barriga cheia'));
-  const dis=['mk','ep','hs','ak'].includes(K),jt=[o.m.includes('c')?'Coberto':'Ao ar livre',o.m.includes('m')&&'molha',o.m.includes('s')&&'tem escuro ou sustos',q.g&&'tem fila para quem vai sozinho'].filter(Boolean),ll=[junta(jt)];
+  const dis=['mk','ep','hs','ak'].includes(K),jt=[o.m.includes('c')?'Coberto':'Ao ar livre',o.m.includes('m')&&'molha',o.m.includes('s')&&'tem escuro ou sustos',q.g&&'tem single rider'].filter(Boolean),ll=[junta(jt)];
   if(q.v?.[0]==='AVAILABLE'&&q.v[1])ll.push(`${dis?'Lightning Lane':'Fila virtual'}: próxima entrada às ${hm(q.v[1])}`);else if(dis&&q.v&&o.on)ll.push('Lightning Lane esgotado por enquanto');if(q.p?.[0]==='AVAILABLE')ll.push(`Lightning Lane avulso${q.p[2]?` por ${esc(q.p[2])}`:''}${q.p[1]?`, às ${hm(q.p[1])}`:''}`);if(q.o)ll.push(`Funciona das ${hm(q.o[0])} às ${hm(q.o[1])}`);const nx=q.t?.filter(t=>t>Date.now()).slice(0,4);if(nx?.length)ll.push('Próximos horários: '+nx.map(hm).join(', '));
   const cv=curvas(r,o),p=aPe(o),tem=r.md.some(x=>x!==null);
   $('#dlg').innerHTML=`<div class="dh"${e?` style="--c1:${e[1][0]};--c2:${e[1][1]};--c3:${e[1][2]};--f:${ff(e[0])}"`:''}>${cena(e?o.a:K)}${md(K,id,o.a)}<h2>${esc(o.n)}<small>${P.areas[o.a][0]}${p?` · ${p} min a pé`:''}</small></h2><strong>${o.on&&o.w!==null?`${o.w} <small>min</small>`:`<small>${o.on?'Aberto':q.s==='DOWN'?'Parado':'Fechado'}</small>`}</strong></div>
 <div class="tags">${T.join('')}</div><p class="dp">${esc(o.d)}${o.tip&&o.on?` <b>${KIND[o.kind]}.</b> ${o.tip}${Math.abs(o.tr)>=5?` ${o.tr>0?'Subiu':'Caiu'} ${Math.abs(o.tr)} min em 1 hora.`:''}`:o.desde?` Parado desde ${hm(o.desde)}.`:''}</p>${ll.length?`<p class="sub">${ll.join('. ')}.</p>`:''}
-${tem?`<h3 class="gt_">Fila ao longo do dia${r.rp?` <small class="rp r${r.rp.c>=.7?1:r.rp.c>=.5?2:3}">${r.rp.t}</small>`:''}</h3>${grafico('f',{...cv,nome:`Fila de ${o.n} por hora`,alt:148})}${r.rp?.e!=null?`<p class="sub">Prever 2 a 3 horas antes errou uns ${r.rp.e} min, em média, nesses dias.</p>`:''}`:''}
+${tem?`<h3 class="gt_">Fila ao longo do dia${r.rp?` <small class="rp r${r.rp.c>=.7?1:r.rp.c>=.5?2:3}">${r.rp.t}</small>`:''}</h3>${grafico('f',{...cv,nome:`Fila de ${o.n} por hora`,alt:148})}${emTabela(cv,r.rp?.e!=null?`Prever 2 a 3 horas antes errou uns ${r.rp.e} min, em média, nesses dias.`:'')}`:''}
 <div class="av"><button data-av="-5" aria-label="Diminuir">−</button><button data-av="5" aria-label="Aumentar">+</button><span>Avisar quando ${o.on?`chegar a <b id="alvo">${alvo}</b> min`:'<b id="alvo" hidden>0</b>reabrir'}</span><button class="lg_ ${al!=null?'on':''}" data-avisa="${id}">${al!=null?'Avisando':'Avisar'}</button></div>
 <div class="bt"><button class="p" data-did="${id}">${d?'Desmarcar':'Já fui!'}</button><button data-nomapa="${id}">Ver no mapa</button><button data-close>Fechar</button></div>`;
   $('#dlg').dataset.id=id;$('#dlg').scrollTop=0}

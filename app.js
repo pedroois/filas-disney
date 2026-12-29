@@ -16,8 +16,8 @@ async function abre(k,meu){
   desenha();atualiza()}
 async function atualiza(tap){
   if(ocupado&&!tap)return;const k=K;if(!DD[k])return abre(k);ocupado=true;$('#go').classList.add('gira');agenda(k).then(()=>K===k&&desenha());
-  try{await vivo(k);if(K!==k)return;$('#msg').textContent='';desenha();alertas();if(tap)toast('Tempos atualizados.',1800);historico(k).then(x=>x&&K===k&&desenha());tempo().then(x=>x&&desenha());setTimeout(()=>diasQueFaltam(k).then(n=>n&&K===k&&desenha()),2500)}
-  catch{if(K===k)$('#msg').textContent=tap||!L?'Não consegui buscar os tempos. Veja o sinal e tente de novo.':''}
+  try{await vivo(k);if(K!==k)return;caiu=false;$('#msg').textContent='';desenha();alertas();if(tap)toast('Tempos atualizados.',1800);historico(k).then(x=>x&&K===k&&desenha());tempo().then(x=>x&&desenha());setTimeout(()=>diasQueFaltam(k).then(n=>n&&K===k&&desenha()),2500)}
+  catch{caiu=true;if(K===k)relogio();if(K===k)$('#msg').textContent=tap||!L?'Não consegui buscar os tempos. Veja o sinal e tente de novo.':''}
   finally{ocupado=false;if(K===k)$('#go').classList.remove('gira')}}
 function alertas(){for(const id in avisos){const o=O.find(o=>o.id===id);if(!o||!o.on||o.w===null)continue;const v=avisos[id];if(v===0||o.w<=v){delete avisos[id];ls.set('avisos',avisos);toast(v===0?`${o.n} reabriu! Fila de ${o.w} min.`:`${o.n} chegou a ${o.w} min. Corre!`,12e3);navigator.vibrate?.([200,100,200]);break}}}
 function brilha(b){const q=b.getBoundingClientRect();if(!q.width||matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<10;i++){const s=document.createElement('span'),a=i*Math.PI/5;s.className='sp';s.textContent='★';s.style.cssText=`left:${q.x+q.width/2-8}px;top:${q.y+q.height/2-12}px;--x:${Math.cos(a)*56}px;--y:${Math.sin(a)*56}px`;document.body.append(s);setTimeout(()=>s.remove(),750)}}
