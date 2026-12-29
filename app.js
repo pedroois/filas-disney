@@ -45,7 +45,7 @@ document.addEventListener('click',async e=>{
   if(tem('pino'))return cartao(s.pino);if(tem('cartao'))return cartao(null);if(tem('rota'))return caminho(s.rota);
   if(tem('sel')){const r=rotDados(),v=r.sel[s.sel]||0;if(v===2)delete r.sel[s.sel];else r.sel[s.sel]=v+1;delete r.auto;ls.set(rotK(),r);montando=true;return roteiro()}
   if(tem('limpa')){const r=rotDados();r.sel={};delete r.auto;ls.set(rotK(),r);montando=true;return roteiro()}if(tem('monta')){montando=false;roteiro();return topoM()}if(tem('escolhe')){montando=true;roteiro();return topoM()}
-  if(tem('pausa')){const r=rotDados();r.pausa=r.pausa?0:1;ls.set(rotK(),r);return roteiro()}if(tem('comi')){comeu=comeu&&Date.now()-comeu<HR?0:Date.now();ls.set('comeu',comeu);return roteiro()}if(tem('manda'))return manda(textoRoteiro());
+  if(tem('pausa')){const r=rotDados();r.pausa=r.pausa?0:1;ls.set(rotK(),r);return roteiro()}if(tem('comi')){comeu=comeu&&Date.now()-comeu<DIG*HR?0:Date.now();ls.set('comeu',comeu);return roteiro()}if(tem('manda'))return manda(textoRoteiro());
   if(tem('matheus'))return matheus();if(tem('com')){fcom=s.com;comT=false;comido=0;return comer()}if(tem('perto')){if(await localiza()){if(!dentro())toast('Você está fora deste parque agora.');comer()}return}
   if(tem('wc')){cam=new Set(['w']);aba='mapa';desenha();await mapa();if(await localiza()&&dentro()){const[x,y]=Mapa.xy(eu.la,eu.lo),m=Mapa.d.wc.map((p,i)=>[Math.hypot(p[0]-x,p[1]-y),i]).sort((a,b)=>a[0]-b[0])[0];if(m){cartao('wc'+m[1],1);caminho('wc'+m[1])}}return}
   if(tem('gui')){gui=lim(gui+ +s.gui,80,200);ls.set('gui',gui);$('#g-h').textContent=NF(gui/100)+' m';return desenha()}

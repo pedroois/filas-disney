@@ -21,10 +21,10 @@ dbc4f0d8|Harry Potter: Ministry|hp|si|3|102|cs||Um elevador mágico foge em toda
 625a3cc3|Race Through New York|ny|si|2|102|c||Corrida em 3D pela cidade com o Jimmy Fallon.
 70ac72a3|Escape from Gringotts|dia|mr|3|107|cs||Metade montanha-russa, metade filme 3D, dentro dos cofres do banco.
 7288f24a|Despicable Me|min|si|2|102|c||Vire um Minion em um treinamento maluco.
-750939c5|Transformers|pro|si|3|102|cg||Um carro gira e sacode entre telas 3D no meio da batalha.
-7e70bc9e|The Simpsons Ride|wex|si|2|102|cg||Passeio desastrado pelo parque do Krusty, em tela gigante.
+750939c5|Transformers|ny|si|3|102|cg||Um carro gira e sacode entre telas 3D no meio da batalha.
+7e70bc9e|The Simpsons Ride|spr|si|2|102|cg||Passeio desastrado pelo parque do Krusty, em tela gigante.
 91cae293|Men in Black|wex|al|2|107|cg||Atire nos alienígenas e dispute pontos com o outro carro.
-96e71193|Kang & Kodos|wex|gg|1|0|e||Discos voadores que sobem, descem e giram devagar.
+96e71193|Kang & Kodos|spr|gg|1|0|e||Discos voadores que sobem, descem e giram devagar.
 e99b72a6|Ollivanders|dia|sh|1|0|cb||A varinha escolhe o bruxo: cerimônia curtinha para a família.
 ec25d9a7|Revenge of the Mummy|ny|mr|4|122|cs||No escuro, com ré, arrancada e fogo no teto.
 f0750e5e|Hogwarts Express|dia|tr|1|0|cb||Trem até Hogsmeade. Só entra com ingresso Park-to-Park.
@@ -52,7 +52,7 @@ fa743143|The Incredible Hulk|mar|mr|4|138|e||Arrancada para cima e direto de pon
 012a211b|Meet Ariel|fan|pe|1|0|cb||Foto com a Ariel na gruta dela.
 0aae716c|Mad Tea Party|fan|gg|2|0|eg||As xícaras malucas: você controla o giro.
 0d94ad60|Winnie the Pooh|fan|dk|1|0|cb||Dentro de um pote de mel, pelas histórias do Ursinho Pooh.
-0f57cecf|Country Bear Jamboree|fro|sh|1|0|cb||Ursos músicos cantam clássicos da Disney. Descanso no ar gelado.
+0f57cecf|Country Bear Musical|fro|sh|1|0|cb||Ursos músicos cantam clássicos da Disney. Descanso no ar gelado.
 166f2985|Meet Pateta e Donald|fan|pe|1|0|cb||Os dois em versão circo.
 2551a77d|Haunted Mansion|lib|dk|2|0|csb||Mansão mal-assombrada divertida, com 999 fantasmas.
 273ddb8d|Regal Carrousel|fan|gg|1|0|e||Carrossel clássico atrás do castelo.
@@ -83,9 +83,8 @@ e8f0b426|Laugh Floor|tom|sh|1|0|cb||Comédia ao vivo com os Monstros S.A. Em ing
 f163ddcd|Tomorrowland Speedway|tom|cr|1|81|e||Carrinhos de verdade em um trilho. Com 1,37 m já dirige sozinho.
 f5aad2d4|it's a small world|fan|bc|1|0|cb||Barquinho entre bonecos do mundo todo cantando.
 ffcfeaa2|PeopleMover|tom|tr|1|0|eb||Passeio calmo no alto, perfeito para descansar as pernas.
-e39b831b|Trem · Main Street|mai|tr|1|0|eb||Trem a vapor que dá a volta no parque.
-e40ac396|Trem · Fantasyland|fan|tr|1|0|eb||Trem a vapor que dá a volta no parque.
-06c599f9|Trem · Frontierland|fro|tr|1|0|eb||Trem a vapor que dá a volta no parque.
+e39b831b|Trem · Main Street|mai|tr|1|0|eb||Trem a vapor até a Fantasyland. Com a obra, não dá a volta no parque.
+e40ac396|Trem · Fantasyland|fan|tr|1|0|eb||Trem a vapor até a Main Street. Com a obra, não dá a volta no parque.
 8183f3f2|Carousel of Progress|tom|sh|1|0|cb||Teatro giratório que conta cem anos de invenções.
 = ep
 1e735ffb|Remy's Ratatouille|sho|dk|2|0|c||Você encolhe ao tamanho de um rato e foge pela cozinha.
@@ -107,7 +106,7 @@ ee070d46|Reflections of China|sho|ci|1|0|c||Filme em 360 graus sobre a China, as
 fb076275|Nemo & Friends|nat|dk|1|0|cb||Dentro de uma concha até o aquário gigante.
 00666fe9|Impressions de France|sho|ci|1|0|cb||Filme com paisagens da França, sentado e no ar gelado.
 = hs
-02861a9b|Meet Mickey e Minnie|ech|pe|1|0|cb||As estrelas no tapete vermelho.
+02861a9b|Meet Mickey e Minnie|com|pe|1|0|cb||As estrelas no tapete vermelho.
 1a2e70d9|Rise of the Resistance|gal|dk|3|102|cs||Você é capturado pela Primeira Ordem e foge em uma aventura longa.
 20b5daa8|Toy Story Mania!|toy|al|1|0|c||Jogos de parque em 3D: puxe a cordinha e faça pontos.
 27f9fc86|Meet Olaf|ech|pe|1|0|cb||Abraço quentinho no boneco de neve.

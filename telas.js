@@ -42,7 +42,8 @@ function relogio(){
 // Ajusta só o que não cabe: o nome encolhe até 10 px; na faixa, some o desenho, a letra encolhe e, por fim, fica só o desenho.
 // Em tela estreita e alta (ou bem pequena), o nome pode usar duas linhas.
 const duasLinhas=()=>innerWidth<=340||innerWidth<=366&&innerHeight>=720;
-const encolhe=()=>{const r=document.createRange(),larg=e=>(r.selectNodeContents(e),r.getBoundingClientRect().width),cx=e=>e.getBoundingClientRect().width;
+const encolhe=()=>{for(const b of $$('#pick b'))for(let z=parseFloat(getComputedStyle(b).fontSize);z>8.7&&(b.scrollWidth>b.clientWidth||b.scrollHeight>b.clientHeight+1);z-=.3)b.style.fontSize=z-.3+'px';
+  const r=document.createRange(),larg=e=>(r.selectNodeContents(e),r.getBoundingClientRect().width),cx=e=>e.getBoundingClientRect().width;
   if(!duasLinhas())for(const b of $$('#lista:not(.g) .row b')){const c=b.clientWidth-.5,z=parseFloat(getComputedStyle(b).fontSize),w=larg(b);if(w<=c)continue;let n=Math.max(10,Math.floor(z*c/w*10)/10);b.style.fontSize=n+'px';while(n>10&&larg(b)>c)b.style.fontSize=(n=Math.max(10,n-.2))+'px'}
   for(const k of $$('#lista:not(.g) .k')){const n=k.querySelector('.tt_'),x=()=>larg(n)>cx(n)+.04;if(!x())continue;k.classList.add('ap');for(let z=11;z>9.8&&x();z-=.3)k.style.fontSize=z-.3+'px';if(x()){k.style.fontSize='';k.classList.replace('ap','so')}}};
 const nivelFila=w=>w<=25?1:w<=50?2:w<=80?3:4;
@@ -64,11 +65,10 @@ function filas(){
   // áreas, com estrela na que está mais abaixo do normal
   const A=Object.keys(P.areas).map(a=>{const q=O.filter(o=>o.a===a&&o.on&&o.ref&&o.w!==null);return{a,g:q.length>1||(q.length&&O.filter(o=>o.a===a).length===1)?media(q.map(o=>o.w))/media(q.map(o=>o.ref)):9}}).sort((x,y)=>x.g-y.g),boa=A[0]?.g<.97?A[0].a:null;
   $('#areas').innerHTML=['_',...Object.keys(P.areas)].map(a=>`<button data-area="${a}" aria-pressed="${a===area}">${md(K,a,a,a===boa?'boa':'')}${a==='_'?'Tudo':P.areas[a][1]}</button>`).join('');$('#areas').dataset.boa=boa||'';
-  // sugestão
-  const fe=fechado(),V=O.filter(visivel),c=V.filter(o=>o.on&&o.w!==null&&!fui.has(o.id)).sort((a,b)=>a.nota-b.nota),p=c[0],pk=$('#pick');pk.hidden=!L;pk.dataset.more='';
-  if(p){pk.dataset.more=p.id;pk.innerHTML=`${md(K,p.id,p.a)}<span>${(fil.alm?'Tranquilo e valendo a pena':p.kind==='later'?'Melhor opção que resta':area==='_'?innerWidth>340?'Vale a pena agora':'Vale a pena':'Vale mais a pena agora')+(area==='_'?` · ${P.areas[p.a][1]}`:'')}<b>${esc(p.n)}</b></span><strong>${p.w} <small>min</small></strong>`}
-  else if(fe){const m=abertura().find(visivel);pk.innerHTML=m?`${md(K,m.id,m.a)}<span>Parque fechado. Comece por<b>${esc(m.n)}</b></span>`:`${md(K,area)}<span><b>Parque fechado agora</b></span>`;if(m)pk.dataset.more=m.id}
-  else pk.innerHTML=`${md(K,area)}<span><b>${V.some(o=>o.on)?'Você já foi em tudo que dá!':'Nada aberto com esse filtro'}</b></span>`;
+  // as três que mais valem a pena; com o parque fechado, por onde começar
+  const fe=fechado(),V=O.filter(visivel),pk=$('#pick'),c=V.filter(o=>o.on&&o.w!==null&&!fui.has(o.id)).sort((a,b)=>LEVES.has(a.t)-LEVES.has(b.t)||a.nota-b.nota).slice(0,3),cel=(o,z)=>`<button data-more="${o.id}">${md(K,o.id,o.a)}<span><strong>${z}</strong><b>${esc(o.n)}</b></span></button>`;pk.hidden=!L;
+  if(c.length)pk.innerHTML=`<em>${fil.alm?'Tranquilos que valem a pena':c[0].kind==='later'?'As melhores opções de agora':c.length>1?'Valem mais a pena agora':'Vale a pena agora'}</em>`+c.map(o=>cel(o,`${o.w} <small>min</small>`)).join('');
+  else{const m=fe?abertura().filter(x=>visivel(x.r)).slice(0,3):[];pk.innerHTML=m.length?`<em>${Date.now()<(expediente()?.[0]||0)?'Na abertura, comece por':'Fechado. Na abertura, comece por'}</em>`+m.map(x=>cel(x.r,hh(x.t))).join(''):`<p>${md(K,area)}${fe?'Parque fechado agora':V.some(o=>o.on)?'Você já foi em tudo que dá!':'Nada aberto com esse filtro'}</p>`}
   // lista
   const el=$('#lista'),g=V.length<=4||(area!=='_'&&K==='epic'),col=innerWidth>=760?4:2,H=$('main').clientHeight-($('#chips').offsetHeight||34)-22,alt=col>2?49:duasLinhas()?innerHeight>=720?67:62:innerHeight>=720?62:49,cab=Math.max(3,Math.floor((H+5)/(alt+5)));
   const AA=Object.keys(P.areas),por=ordem==='land'&&area==='_'&&!g;V.sort((a,b)=>(por?AA.indexOf(a.a)-AA.indexOf(b.a):0)||fui.has(a.id)-fui.has(b.id)||b.on-a.on||(fe?b.pop-a.pop:ordena[ordem](a,b))||a.n.localeCompare(b.n));

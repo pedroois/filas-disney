@@ -7,7 +7,7 @@ Pizza Moon|cel|r|Pizza e massas
 Meteor Astropub|cel|r|Hambúrgueres e sanduíches
 The Oak & Star Tavern|cel|r|Churrasco defumado
 Star Sui Bao|cel|l|Pãezinhos bao e drinks
-Comet Dogs|cel|l|Cachorro-quente
+Comet Dogs|cel|l|Tacos e nachos|Comet Bites
 Celestial Popcorn|cel|l|Pipoca
 Frosty Moon|cel|d|Sorvetes
 Satellite Shakes|cel|d|Milk-shakes
@@ -30,7 +30,7 @@ Café L’air De La Sirène™|hp|r|Crepes, sanduíches e doces franceses
 Le Gobelet Noir™|hp|r|Pratos franceses e drinks
 Bieraubeurre Cart|hp|l|Cerveja amanteigada
 Bar Moonshine™|hp|b|Drinks
-The Plastered Owl|hp|b|Drinks
+The Plastered Owl|cel|b|Drinks
 = usf
 Finnegan's Bar and Grill™|ny|m|Pub irlandês
 Lombard's Seafood Grille™|sf|m|Frutos do mar à beira da lagoa
@@ -41,24 +41,24 @@ The Fountain of Fair Fortune|dia|b|Cerveja amanteigada e bebidas
 Illumination’s Minion Cafe|min|r|Pratos divertidos dos Minions
 Pop-A-Nana Popcorn and Drink Cart|min|l|Pipoca de banana
 Freeze Ray Pops|min|d|Picolés dos Minions
-TODAY Cafe|pro|c|Café, sanduíches e doces
+TODAY Cafe|hol|c|Café, sanduíches e doces
 Louie's Italian Restaurant™|ny|r|Pizza e massas
-Central Park Crêpes|ny|l|Crepes
+Central Park Crêpes|hol|l|Crepes
 Starbucks® Coffee|ny|c|Café e lanches
 Häagen-Dazs®|ny|d|Sorvete
 Richter's Burger Co.™|sf|r|Hambúrgueres
 San Francisco Pastry Company™|sf|c|Doces e sanduíches
 Chez Alcatraz™|sf|b|Drinks à beira da lagoa
-Fast Food Boulevard|wex|r|Praça de alimentação dos Simpsons
-Krusty Burger|wex|r|Hambúrgueres dos Simpsons
-Cletus' Chicken Shack|wex|r|Frango frito
-The Frying Dutchman|wex|r|Peixe e camarão
-Luigi's Pizza|wex|r|Pizza
-Lard Lad Donuts|wex|d|A rosquinha gigante dos Simpsons
-Bumblebee Man's Taco Truck|wex|l|Tacos
-Lisa's Teahouse of Horror|wex|l|Saladas e wraps
-Moe's Tavern|wex|b|Flaming Moe e cerveja
-Duff Brewery|wex|b|Cerveja Duff e petiscos
+Fast Food Boulevard|spr|r|Praça de alimentação dos Simpsons
+Krusty Burger|spr|r|Hambúrgueres dos Simpsons
+Cletus' Chicken Shack|spr|r|Frango frito
+The Frying Dutchman|spr|r|Peixe e camarão
+Luigi's Pizza|spr|r|Pizza
+Lard Lad Donuts|spr|d|A rosquinha gigante dos Simpsons
+Bumblebee Man's Taco Truck|spr|l|Tacos
+Lisa's Teahouse of Horror|spr|l|Saladas e wraps
+Moe's Tavern|spr|b|Flaming Moe e cerveja
+Duff Brewery|spr|b|Cerveja Duff e petiscos
 Mel's Drive-In™|hol|r|Lanchonete dos anos 50
 Cafe La Bamba™|hol|r|Comida mexicana
 Schwab's Pharmacy|hol|d|Sorvetes
@@ -75,7 +75,7 @@ Hog's Head™|hog|b|Cerveja amanteigada e cervejas
 Croissant Moon Bakery™|por|c|Sanduíches, doces e café
 Starbucks® Coffee|por|c|Café e lanches
 Cinnabon®|por|d|Rolinhos de canela
-Auntie Anne's|por|l|Pretzels
+Auntie Anne's|mar|l|Pretzels
 Captain America Diner®|mar|r|Hambúrgueres e frango
 Cafe 4™|mar|r|Pizza e massas
 Super Hero Cotton Candy|mar|d|Algodão-doce
@@ -83,7 +83,6 @@ Comic Strip Cafe|too|r|Praça com pizza, frango e hambúrguer
 Blondie's: Home of the Dagwood|too|r|Sanduíches enormes
 Wimpy's|too|r|Hambúrgueres do Popeye
 Cathy's Ice Cream|too|d|Sorvete
-Thunder Falls Terrace™|jur|r|Frango e costela, com vista da queda
 The Burger Digs™|jur|r|Hambúrgueres
 Pizza Predattoria™|jur|r|Pizza
 The Watering Hole™|jur|b|Drinks
@@ -100,7 +99,7 @@ The Crystal Palace|mai|m|Bufê com o Ursinho Pooh
 Tony's Town Square Restaurant|mai|m|Italiano da Dama e o Vagabundo
 The Plaza Restaurant|mai|m|Sanduíches e sundaes
 Liberty Tree Tavern|lib|m|Comida americana de família
-The Diamond Horseshoe|lib|m|Churrasco no salão do Velho Oeste
+The Diamond Horseshoe|lib|b|Petiscos e drinks no salão do Velho Oeste, por tempo limitado
 Jungle Navigation Co. LTD Skipper Canteen|adv|m|Pratos asiáticos e africanos
 Columbia Harbour House|lib|r|Peixe, frango e sopas
 Pecos Bill Tall Tale Inn and Cafe|fro|r|Tex-mex: tacos e fajitas
@@ -108,9 +107,8 @@ Cosmic Ray's Starlight Café|tom|r|Hambúrgueres e frango
 Pinocchio Village Haus|fan|r|Pizza e massas
 Casey's Corner|mai|r|Cachorro-quente
 The Friar's Nook|fan|r|Batatas e lanches
-Tortuga Tavern|adv|r|Lanches, abre em dias cheios
 The Lunching Pad|tom|r|Pretzels e cachorro-quente
-Tomorrowland Terrace Restaurant|tom|r|Lanches, com vista do castelo
+Tomorrowland Terrace Restaurant|tom|d|Só na festa de sobremesas dos fogos (paga)
 Gaston's Tavern|fan|l|Rolinho de canela gigante e bebida do Gaston
 Golden Oak Outpost|fro|l|Lanches rápidos
 Sleepy Hollow|lib|l|Waffles e funnel cake
@@ -179,14 +177,14 @@ UK Beer Cart|sho|b|Reino Unido: cervejas
 = hs
 The Hollywood Brown Derby|hlb|m|Clássico elegante: saladas e carnes
 50's Prime Time Café|ech|m|Comida caseira em cozinha dos anos 50
-Sci-Fi Dine-In Theater Restaurant|ech|m|Hambúrguer dentro de carros antigos
+Sci-Fi Dine-In Theater Restaurant|com|m|Hambúrguer dentro de carros antigos
 Hollywood & Vine|ech|m|Bufê com o Mickey e a turma
 Roundup Rodeo BBQ|toy|m|Churrasco do Toy Story
 Docking Bay 7 Food and Cargo|gal|r|Comida do espaço: frango e costela
 Ronto Roasters|gal|r|Wrap de carne assada
 Woody's Lunch Box|toy|r|Sanduíches e tortinhas
 Backlot Express|ech|r|Hambúrgueres e sanduíches
-ABC Commissary|hlb|r|Hambúrgueres e tacos
+ABC Commissary|com|r|Hambúrgueres e tacos
 Rosie's All-American Café|sun|r|Hambúrgueres
 Catalina Eddie's|sun|r|Pizza
 Fairfax Fare|sun|r|Tigelas e cachorro-quente
@@ -225,27 +223,26 @@ Thirsty River Bar|asi|b|Drinks perto do Everest
 = sw
 Sharks Underwater Grill® and Bar|lag|m|Refeição em frente ao tanque dos tubarões
 Dine with Orcas|lag|m|Refeição ao lado das orcas
-Air Conditioned Voyager's Smokehouse|ent|r|Churrasco defumado, com ar gelado
-Seafire Grill|ent|r|Hambúrgueres e tex-mex
+Air Conditioned Voyager's Smokehouse|lag|r|Churrasco defumado, com ar gelado
+Seafire Grill|lag|r|Hambúrgueres e tex-mex
 Lakeside Grill|lag|r|Grelhados e saladas
 Expedition Café|leg|r|Pizza, comida asiática e americana
-Altitude Burgers|lag|r|Hambúrgueres
-Chick-fil-A|lag|r|Sanduíche de frango
-Dockside Pizza Co.|ent|r|Pizza
+Altitude Burgers|art|r|Hambúrgueres
+Chick-fil-A|ent|r|Sanduíche de frango
+Dockside Pizza Co.|lag|r|Pizza
 Panini Shore Café|lag|r|Sanduíches prensados
-Waterway Grill|ent|r|Grelhados
+Waterway Grill|lag|r|Grelhados
 Captain Pete's Island Hot Dogs|ent|l|Cachorro-quente
 Mama's Pretzel Kitchen|lag|l|Pretzels
-Seaport Market|ent|l|Lanches para levar
 ABC Eats|ses|l|Lanches da Vila Sésamo
 Yummy Yummy Nom Noms|ses|d|Doces do Come-Come
 Sesame Sips|ses|l|Bebidas e lanches
-Edy's Ice Cream Parlor|lag|d|Sorvete
+Edy's Ice Cream Parlor|ent|d|Sorvete
 Rita's Italian Ice|ent|d|Raspadinha italiana
 Sweet Sailin' Candy Shop|ent|d|Doces
 Coaster Coffee Company|ent|c|Café e doces
 Coaster Coffee Express|lag|c|Café
-Waterway Bar|ent|b|Drinks
-Flamecraft Bar|ent|b|Cervejas
-Glacier Bar|leg|b|Drinks
+Waterway Bar|lag|b|Drinks
+Flamecraft Bar|lag|b|Cervejas
+Glacier Bar|art|b|Drinks
 South Pole Sips|leg|b|Bebidas

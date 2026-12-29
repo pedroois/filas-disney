@@ -18,6 +18,13 @@ def de_trem(o,quem,estacao,extra=80): # atração aonde só se chega de trem: va
     o['r'][a][8:10]=o['r'][b][8:10]
     for j in range(n):
         if j!=a: o['w'][p(a,j)]=extra+(0 if j==b else o['w'][p(b,j)])
+def abre(k): # hora de abrir e de fechar de cada dia, para comparar dias que abrem em horas diferentes
+    o={}
+    for m in ('2026-12','2027-01'):
+        for s in json.load(open(f'mes/{k}_{m}.json'))['schedule']:
+            if s['type']!='OPERATING' or not '2026-12-20'<=s['date']<='2027-01-09': continue
+            f=lambda t:int(t[11:13])+int(t[14:16])/60+(24 if t[:10]>s['date'] else 0); o[s['date']]=[f(s['openingTime']),f(s['closingTime'])]
+    return {d:[int(x) if x==int(x) else x for x in v] for d,v in sorted(o.items())}
 R=tab('brinquedos.txt'); C=tab('restaurantes.txt'); IC=dict(l.split() for l in open(AQ+'ferramentas/icones.txt') if l.strip() and l[0]!='#')
 A='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
 norm=lambda s:s.lower().replace('’',"'").strip()
@@ -33,7 +40,7 @@ for k in PK:
     seen={}
     for c in C[k]:
         q=byn[norm(c[0])]; n=seen.get(norm(c[0]),0); seen[norm(c[0])]=n+1; e=q[min(n,len(q)-1)]; l=e.get('location') or {}
-        o['c'].append([e['id'],c[0].replace('™','').replace('®',''),c[1],c[2],c[3],round(l['latitude'],6),round(l['longitude'],6)])
+        o['c'].append([e['id'],(c[4] if len(c)>4 else c[0]).replace('™','').replace('®',''),c[1],c[2],c[3],round(l['latitude'],6),round(l['longitude'],6)])
     ids={r[0][:8] for r in o['r']}
     for e in kids:
         if e['entityType']=='SHOW' and e['id'][:8] not in ids and e.get('location'): o['s'][e['id']]=[round(e['location']['latitude'],6),round(e['location']['longitude'],6)]
@@ -45,6 +52,7 @@ for k in PK:
     o['w']=json.load(open(f'w_{k}.json')); ds=sorted({d for (p,_,_),D in H.items() if p==k for d in D}); o['dias']=[f'2026-12-{d}' for d in ds]; o['h']={}
     for (p,i,n),D in H.items():
         if p==k and i[:8] in ids: o['h'][i]=[''.join('-' if (z:=hora(D[d],h) if d in D else None) is None else A[min(61,round(z/5))] for h in range(7,24)) for d in ds]
+    o['ab']=abre(k)
     if k=='ak': de_trem(o,'d5dfc051','4f391f0e')
     s=json.dumps(o,separators=(',',':'),ensure_ascii=False); open(AQ+f'dados/{k}.json','w').write(s)
     import gzip; print(k,len(o['r']),'brinquedos',len(o['c']),'restaurantes',len(o['s']),'shows',len(o['i']),'ícones',ds,len(s)//1024,'KB ->',len(gzip.compress(s.encode()))//1024,'KB')

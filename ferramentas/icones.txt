@@ -6,7 +6,7 @@
 70ac72a3 dragon-head
 7288f24a steampunk-goggles
 750939c5 robot-golem
-7e70bc9e donut
+7e70bc9e clown
 91cae293 sunglasses
 96e71193 ufo
 e99b72a6 crystal-wand
@@ -131,12 +131,12 @@ ee569e12 waterfall
 90dafba8 control-tower
 # areas
 usf:_ film-projector
-usf:pro clapperboard
 usf:min steampunk-goggles
 usf:ny modern-city
-usf:sf sail
+usf:sf cable-stayed-bridge
 usf:dia dragon-head
-usf:wex donut
+usf:wex sunglasses
+usf:spr donut
 usf:hol palm-tree
 usf:dw musical-notes
 ioa:_ compass
@@ -164,6 +164,7 @@ hs:_ film-spool
 hs:hlb clapperboard
 hs:sun palm-tree
 hs:ech theater-curtains
+hs:com director-chair
 hs:gra beer-stein
 hs:gal spaceship
 hs:toy jumping-dog
