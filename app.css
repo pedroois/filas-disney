@@ -172,3 +172,5 @@ b.q{font-weight:700}.mais0{display:contents!important}.vz.sh{display:grid!import
 #lista.g .ck{place-content:center;gap:3px}#lista.g .ck .ar{font-size:11px;line-height:13px;padding:0 5px;border-radius:7px;background:var(--a1)}
 #lista.por{grid-auto-rows:auto;align-content:start}#lista.por>li{min-height:54px}#lista>li.ca{grid-column:1/-1;min-height:28px;padding:0 11px;border:0;border-radius:10px;background:var(--a1);color:var(--a2);align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:600}#lista>li.ca b{font:400 16px/1.2 var(--f),Figtree;color:inherit}
 @media(min-height:720px){#lista:not(.g) .v{height:23px}#lista:not(.g) .w{line-height:21px}#lista:not(.g) .k{height:19px;font-size:11.500px}#lista:not(.g) .ck,#lista:not(.g) .row{margin-bottom:19px}#lista:not(.g) .ck .md_{width:38px;height:38px;padding:6px}#lista:not(.g) .ck .md_.ep{padding:4px}#lista.por>li:not(.ca){min-height:64px}}
+#lista:not(.g) .row b{line-height:17px;height:18px;margin:-1.500px 0 -2px}#lista.g .ck{width:76px;padding:0 4px 0 8px}
+@media(min-height:720px){#lista:not(.g) .row b{line-height:18px;height:20px;margin:-1px 0 -1px}}
