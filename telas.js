@@ -16,6 +16,8 @@ const mg=(g,c,x='')=>`<span class="md_ ${x}" style="--k:${c}">${svg512(GI[g])}</
 const cena=(k,p='xMaxYMax slice')=>`<svg viewBox="0 0 390 150" preserveAspectRatio="${p}" aria-hidden="true">${SCENE[k]||''}</svg>`;
 const escuro=()=>matchMedia('(prefers-color-scheme:dark)').matches;
 const ff=f=>f.replace(/"/g,"'");
+// Faixa da área: fundo claro e letra escura na cor da área (no modo noturno, o contrário).
+const faixa=(k,a)=>{const c=cor(k,a);return escuro()?`--a1:${tom(c,'#120d2c',.6)};--a2:${tom(c,'#ffffff',.74)}`:`--a1:${tom(c,'#ffffff',.86)};--a2:${tom(c,'#12082a',.34)}`};
 const NF=n=>n.toLocaleString('pt-BR');
 let caiu=false,aba='filas',area='_',tudo=false,O=[],seg=ls.get('seg','dicas'),ordem=ls.get('aba','best'),comeu=ls.get('comeu',0);
 const fil={gui:ls.get('fgui',false),alm:false,e:0,t:''};if(!['best','min','land','perto'].includes(ordem))ordem='best';
@@ -38,7 +40,8 @@ function relogio(){
 
 /* filas */
 // Encolhe só o nome que não cabe.
-const encolhe=()=>{const r=document.createRange();for(const b of $$('#lista:not(.g) .row b')){let z=0;for(let i=0;i<9;i++){r.selectNodeContents(b);if(r.getBoundingClientRect().width<=b.clientWidth-.5)break;z||=parseFloat(getComputedStyle(b).fontSize);if(z<=10)break;b.style.fontSize=(z=Math.max(10,z-.4))+'px'}}};
+const encolhe=()=>{const r=document.createRange();for(const b of $$('#lista:not(.g) .row b')){let z=0;for(let i=0;i<9;i++){r.selectNodeContents(b);if(r.getBoundingClientRect().width<=b.clientWidth-.5)break;z||=parseFloat(getComputedStyle(b).fontSize);if(z<=10)break;b.style.fontSize=(z=Math.max(10,z-.4))+'px'}}
+  for(const k of $$('#lista:not(.g) .k')){const n=k.querySelector('.tt_'),x=()=>{r.selectNodeContents(n);return r.getBoundingClientRect().width>n.getBoundingClientRect().width+.2};if(x())k.classList.add('ap');for(let z=11;z>9.8&&x();z-=.3)k.style.fontSize=z-.3+'px'}};
 const nivelFila=w=>w<=25?1:w<=50?2:w<=80?3:4;
 const costuma=r=>{const v=costume(r).slice(3,14).filter(x=>x!==null);return v.length?r5(media(v)):null};
 function fila(o){
@@ -48,9 +51,9 @@ function fila(o){
   return`<span class="w0">${o.q.s==='DOWN'?'Parado':o.q.s==='REFURBISHMENT'?'Em reforma':'Fechado'}</span>`}
 const visivel=o=>(area==='_'||o.a===area)&&(!fil.gui||comGui(o))&&(!fil.alm||calmo(o))&&(!fil.e||o.e===fil.e)&&(!fil.t||o.t===fil.t);
 const ordena={best:(a,b)=>a.nota-b.nota,min:(a,b)=>(a.w??999)-(b.w??999),land:(a,b)=>Object.keys(PARQUES[K].areas).indexOf(a.a)-Object.keys(PARQUES[K].areas).indexOf(b.a)||a.nota-b.nota,perto:(a,b)=>(aPe(a)??99)-(aPe(b)??99)};
-function li(o,g,x){const d=fui.has(o.id),p=aPe(o),ck=`<button class="ck" data-did="${o.id}" aria-pressed="${d}" aria-label="Já fui: ${esc(o.n)}">${md(K,o.id,o.a)}</button>`,c=`class="${o.on?'':'off'} ${d?'did':''}"`;
+function li(o,g,x){const d=fui.has(o.id),p=aPe(o),ar=`<i class="ar">${esc(PARQUES[K].areas[o.a][1])}</i>`,ck=`<button class="ck" data-did="${o.id}" aria-pressed="${d}" aria-label="Já fui: ${esc(o.n)}">${md(K,o.id,o.a)}${g&&area==='_'?ar:''}</button>`,c=`class="${o.on?'':'off'} ${d?'did':''}" style="${faixa(K,o.a)}"`;
   if(g)return`<li ${c}>${ck}<button class="row" data-more="${o.id}"><span class="n1_"><b>${esc(o.n)}</b>${fila(o)}</span><span class="k">${sv(o.t)}<span>${TIPOS[o.t][0]}</span>${barras(o.e)}<span>${NIVEL[o.e]}</span>${calmo(o)?`<span class="alm" title="Tranquilo depois do almoço">${sv('garfo')}</span>`:''}${comGui(o)?GUI:''}</span><span class="d_">${x?esc(o.d)+' ':''}${o.tip?`<b>${KIND[o.kind]}.</b> ${o.tip}`:x?'':esc(o.d)}${Math.abs(o.tr)>=5&&o.on?` ${o.tr>0?'Subiu':'Caiu'} ${Math.abs(o.tr)} min em 1 hora.`:''}${p?` Fica a ${p} min a pé.`:''}</span></button></li>`;
-  return`<li ${c}>${ck}<button class="row" data-more="${o.id}"><b>${esc(o.n)}</b><span class="v">${fila(o)}${comGui(o)?GUI:''}</span><span class="k">${sv(o.t)}<span>${TIPOS[o.t][0]}</span>${calmo(o)?`<span class="alm" title="Tranquilo depois do almoço">${sv('garfo')}</span>`:''}${barras(o.e)}</span></button></li>`}
+  return`<li ${c}>${ck}<button class="row" data-more="${o.id}"><b>${esc(o.n)}</b><span class="v">${fila(o)}${comGui(o)?GUI:''}</span><span class="k">${ar}${sv(o.t)}<span class="tt_">${TIPOS[o.t][0]}</span>${calmo(o)?`<span class="alm" title="Tranquilo depois do almoço">${sv('garfo')}</span>`:''}${barras(o.e)}</span></button></li>`}
 function proximos(n=3){const a=Date.now();return(L?.sh||[]).map(s=>({...s,t:s.t.filter(t=>t>a+6e4)})).filter(s=>s.t.length).sort((x,y)=>x.t[0]-y.t[0]).slice(0,n)}
 function filas(){
   const P=PARQUES[K],op=(v,a,t)=>`<option value="${v}" ${String(a)===String(v)?'selected':''}>${t}</option>`,tipos=[...new Set(D.R.map(r=>r.t))].sort((a,b)=>TIPOS[a][1].localeCompare(TIPOS[b][1]));
@@ -60,14 +63,15 @@ function filas(){
   $('#areas').innerHTML=['_',...Object.keys(P.areas)].map(a=>`<button data-area="${a}" aria-pressed="${a===area}">${md(K,a,a,a===boa?'boa':'')}${a==='_'?'Tudo':P.areas[a][1]}</button>`).join('');$('#areas').dataset.boa=boa||'';
   // sugestão
   const fe=fechado(),V=O.filter(visivel),c=V.filter(o=>o.on&&o.w!==null&&!fui.has(o.id)).sort((a,b)=>a.nota-b.nota),p=c[0],pk=$('#pick');pk.hidden=!L;pk.dataset.more='';
-  if(p){pk.dataset.more=p.id;pk.innerHTML=`${md(K,p.id,p.a)}<span>${fil.alm?'Tranquilo e valendo a pena':p.kind==='later'?'Melhor opção que resta':'Vale mais a pena agora'}<b>${esc(p.n)}</b></span><strong>${p.w} <small>min</small></strong>`}
+  if(p){pk.dataset.more=p.id;pk.innerHTML=`${md(K,p.id,p.a)}<span>${(fil.alm?'Tranquilo e valendo a pena':p.kind==='later'?'Melhor opção que resta':area==='_'?'Vale a pena agora':'Vale mais a pena agora')+(area==='_'?` · ${P.areas[p.a][1]}`:'')}<b>${esc(p.n)}</b></span><strong>${p.w} <small>min</small></strong>`}
   else if(fe){const m=abertura().find(visivel);pk.innerHTML=m?`${md(K,m.id,m.a)}<span>Parque fechado. Comece por<b>${esc(m.n)}</b></span>`:`${md(K,area)}<span><b>Parque fechado agora</b></span>`;if(m)pk.dataset.more=m.id}
   else pk.innerHTML=`${md(K,area)}<span><b>${V.some(o=>o.on)?'Você já foi em tudo que dá!':'Nada aberto com esse filtro'}</b></span>`;
   // lista
-  const el=$('#lista'),g=V.length<=4||(area!=='_'&&K==='epic'),col=innerWidth>=760?4:2,H=$('main').clientHeight-($('#chips').offsetHeight||34)-22,alt=49,cab=Math.max(3,Math.floor((H+5)/(alt+5)));
-  V.sort((a,b)=>fui.has(a.id)-fui.has(b.id)||b.on-a.on||(fe?b.pop-a.pop:ordena[ordem](a,b))||a.n.localeCompare(b.n));
-  const cort=!g&&!tudo&&col===2&&V.length>cab*2,X=cort?V.slice(0,(cab-1)*2):V,sh=fil.alm&&area==='_'?proximos(3):[];
-  el.className=(g?'g':'')+(fe?' fec':'');el.innerHTML=X.map(o=>li(o,g,V.length<4)).join('')+(sh.length?`<li class="vz sh"><b>Sentado também vale</b>${sh.map(s=>`<span>${hm(s.t[0])} · ${esc(s.n)}</span>`).join('')}</li>`:'')+(cort?`<li class="mais0"><button class="mais" data-tudo="1">Ver todos os ${V.length}</button></li>`:'')+(V.length?'':'<li class="vz">Nenhum brinquedo com esse filtro.</li>');encolhe()}
+  const el=$('#lista'),g=V.length<=4||(area!=='_'&&K==='epic'),col=innerWidth>=760?4:2,H=$('main').clientHeight-($('#chips').offsetHeight||34)-22,alt=innerHeight>=720&&col===2?62:49,cab=Math.max(3,Math.floor((H+5)/(alt+5)));
+  const AA=Object.keys(P.areas),por=ordem==='land'&&area==='_'&&!g;V.sort((a,b)=>(por?AA.indexOf(a.a)-AA.indexOf(b.a):0)||fui.has(a.id)-fui.has(b.id)||b.on-a.on||(fe?b.pop-a.pop:ordena[ordem](a,b))||a.n.localeCompare(b.n));
+  const cort=!g&&!por&&!tudo&&col===2&&V.length>cab*2,X=cort?V.slice(0,(cab-1)*2):V,sh=fil.alm&&area==='_'?proximos(3):[];
+  const titA=a=>{const q=O.filter(o=>o.a===a&&o.on&&o.w!==null);return`<li class="ca" style="${faixa(K,a)}"><b>${P.areas[a][0]}</b>${q.length?`<span>fila média de ${r5(media(q.map(o=>o.w)))} min</span>`:''}</li>`};
+  el.className=(g?'g':'')+(fe?' fec':'')+(por?' por':'');el.innerHTML=X.map((o,i)=>(por&&o.a!==X[i-1]?.a?titA(o.a):'')+li(o,g,V.length<4)).join('')+(sh.length?`<li class="vz sh"><b>Sentado também vale</b>${sh.map(s=>`<span>${hm(s.t[0])} · ${esc(s.n)}</span>`).join('')}</li>`:'')+(cort?`<li class="mais0"><button class="mais" data-tudo="1">Ver todos os ${V.length}</button></li>`:'')+(V.length?'':'<li class="vz">Nenhum brinquedo com esse filtro.</li>');encolhe()}
 
 /* gráfico: dias anteriores em cinza, hoje na cor do parque */
 const teto=m=>[20,30,40,60,80,100,120,160,200,240,300].find(x=>x>=m)||Math.ceil(m/100)*100;
