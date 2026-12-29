@@ -25,6 +25,7 @@ let K=null,D=null,L=null;           // parque aberto, ficha dele e leitura ao vi
 const DD={},LL={},HH={},SS={},hAt={};
 let fui=new Set(ls.get('jafui',[])),fuiDia=ls.get('fuidia',{}),avisos=ls.get('avdia','')===dia()?ls.get('avisos',{}):{},gui=ls.get('gui',129),eu=null,clima=ls.get('clima',null);
 const feito=id=>fui.has(id)&&(!fuiDia[id]||fuiDia[id]===dia()); // já foi hoje? A marca de outro dia não conta na segunda visita
+const naoQ=new Set(ls.get('naoquero',[])),quer=id=>!naoQ.has(id); // o que a pessoa tirou do cronograma com "Não quero ir"
 const comGui=r=>r.h>=0&&r.h<=gui,calmo=r=>r.m.includes('b');
 
 /* ficha do parque */
