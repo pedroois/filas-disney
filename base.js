@@ -154,11 +154,11 @@ function planeja(ids,o){
   for(const taxa of[.012,.02,.03]){let feixe=[{t:o.ini,u:o.de,v:0,x:0n,p:0,l:o.leve||0,f:0,z:0,q:0}],best=feixe[0];
     for(let k=0;k<N.length+3&&feixe.length;k++){const nx=[];
       for(const e of feixe){const pr=o.prim&&!e.x;if(!pr&&e.q<3&&!e.n?.livre&&e.t+1.2<o.fim&&!(e.p<come.length&&e.t+.4>=come[e.p][0]))nx.push({...e,t:e.t+.75,z:e.z+(e.n?.34:.9),q:e.q+1,a:e,n:{livre:1,t:e.t}});
-        let t=e.t,l=e.l,p=e.p,at=0,z=null;if(!pr&&p<come.length&&t>=come[p][0]-.1){z={t,nome:come[p][1]};at=Math.max(0,t-come[p][0])*.3;t+=.75+lota(t)/60;l=t+DIG;p++}
+        let t=e.t,l=e.l,p=e.p,at=0,z=null;if(!pr&&p<come.length&&t>=come[p][0]-.1){z={t,nome:come[p][1]};at=Math.max(0,t-come[p][0])*.8;t+=.75+lota(t)/60;l=t+DIG;p++}
         N.forEach((r,n)=>{const bit=1n<<BigInt(n);if(e.x&bit||pr&&r.id!==o.prim)return;
           const m=e.u==null?(dentro()?metros(eu,r)*1.35:330):D.anda(e.u,r.i),c0=t+m/65/60,cal=calmo(r);let ch=c0,w=esp(r,ch);if(!cal&&!pr)for(let y=0;y<2&&ch+w/60<l;y++){ch=l-w/60;w=esp(r,ch)} // a fila também conta como digestão
           const emb=ch+w/60;if(ch>o.fim-.08||emb>o.fim+(o.folga||0)||!abertoAs(r,ch))return;
-          nx.push({t:emb+DURA[r.t]/60+RESPIRO,u:r.i,x:e.x|bit,p,l,q:e.q,f:e.f+w,z:e.z+custo(w)+at+(ch-c0)*.5,v:e.v+(pr?9:ids[r.id]===2?5:ids[r.id]===3?ch<l?.5:-9:vale(r)),a:e,n:{r,t:ch,w:Math.round(w),m:Math.round(m),c:ch<l,z,emb,l}})})}
+          nx.push({t:emb+DURA[r.t]/60+RESPIRO,u:r.i,x:e.x|bit,p,l,q:e.q,f:e.f+w,z:e.z+custo(w)+at+(ch-c0)*.5,v:e.v+(o.antes===r.id&&!e.x?.15:0)+(pr?9:ids[r.id]===2?5:ids[r.id]===3?ch<l?.5:-9:vale(r)),a:e,n:{r,t:ch,w:Math.round(w),m:Math.round(m),c:ch<l,z,emb,l}})})}
       nx.sort((a,b)=>(obj(b)-b.t*60*taxa)-(obj(a)-a.t*60*taxa));const vis=new Set;feixe=[];for(const e of nx){const c=e.u+'|'+e.x+'|'+Math.round(e.t*2)+'|'+e.p;if(vis.has(c))continue;vis.add(c);feixe.push(e);if(feixe.length>=L0)break}
       for(const e of feixe)if(obj(e)>obj(best))best=e}
     if(!melhor||obj(best)>obj(melhor))melhor=best}
