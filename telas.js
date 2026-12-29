@@ -39,14 +39,17 @@ function relogio(){
   if(!caiu&&clima&&Date.now()-clima.at<72e5)p.push(Math.round(clima.t)+'°');$('#quando').textContent=p.join(' · ')}
 
 /* filas */
-// Encolhe só o nome que não cabe.
-const encolhe=()=>{const r=document.createRange();for(const b of $$('#lista:not(.g) .row b')){let z=0;for(let i=0;i<9;i++){r.selectNodeContents(b);if(r.getBoundingClientRect().width<=b.clientWidth-.5)break;z||=parseFloat(getComputedStyle(b).fontSize);if(z<=10)break;b.style.fontSize=(z=Math.max(10,z-.4))+'px'}}
-  for(const k of $$('#lista:not(.g) .k')){const n=k.querySelector('.tt_'),x=()=>{r.selectNodeContents(n);return r.getBoundingClientRect().width>n.getBoundingClientRect().width+.04};if(x())k.classList.add('ap');for(let z=11;z>9.8&&x();z-=.3)k.style.fontSize=z-.3+'px'}};
+// Ajusta só o que não cabe: o nome encolhe até 10 px; na faixa, some o desenho, a letra encolhe e, por fim, fica só o desenho.
+// Em tela estreita e alta (ou bem pequena), o nome pode usar duas linhas.
+const duasLinhas=()=>innerWidth<=340||innerWidth<=366&&innerHeight>=720;
+const encolhe=()=>{const r=document.createRange(),larg=e=>(r.selectNodeContents(e),r.getBoundingClientRect().width),cx=e=>e.getBoundingClientRect().width;
+  if(!duasLinhas())for(const b of $$('#lista:not(.g) .row b')){const c=b.clientWidth-.5,z=parseFloat(getComputedStyle(b).fontSize),w=larg(b);if(w<=c)continue;let n=Math.max(10,Math.floor(z*c/w*10)/10);b.style.fontSize=n+'px';while(n>10&&larg(b)>c)b.style.fontSize=(n=Math.max(10,n-.2))+'px'}
+  for(const k of $$('#lista:not(.g) .k')){const n=k.querySelector('.tt_'),x=()=>larg(n)>cx(n)+.04;if(!x())continue;k.classList.add('ap');for(let z=11;z>9.8&&x();z-=.3)k.style.fontSize=z-.3+'px';if(x()){k.style.fontSize='';k.classList.replace('ap','so')}}};
 const nivelFila=w=>w<=25?1:w<=50?2:w<=80?3:4;
 const costuma=r=>{const v=costume(r).slice(3,14).filter(x=>x!==null);return v.length?r5(media(v)):null};
 function fila(o){
   if(o.on&&o.w!==null)return`<strong class="w w${nivelFila(o.w)}">${Math.abs(o.tr)>=5?`<em class="${o.tr>0?'s':'d'}" aria-label="${o.tr>0?'subindo':'caindo'}">${o.tr>0?'▲':'▼'}</em>`:''}${o.w}${o.w>99&&Math.abs(o.tr)>=5?'<small class="mm"> min</small>':' <small>min</small>'}</strong>`;
-  if(o.on){const p=o.q.t?.find(t=>t>Date.now());return`<strong class="w w1">${p?hm(p):'Aberto'}</strong>`}
+  if(o.on){const p=o.q.t?.find(t=>t>Date.now());return`<strong class="w w1${p?'':' tx'}">${p?hm(p):'Aberto'}</strong>`}
   if(fechado()){const c=costuma(o);return`<span class="w0">${c?`costuma ${c}`:'Fechado'}</span>`}
   return`<span class="w0">${o.q.s==='DOWN'?'Parado':o.q.s==='REFURBISHMENT'?'Em reforma':'Fechado'}</span>`}
 const visivel=o=>(area==='_'||o.a===area)&&(!fil.gui||comGui(o))&&(!fil.alm||calmo(o))&&(!fil.e||o.e===fil.e)&&(!fil.t||o.t===fil.t);
@@ -63,13 +66,13 @@ function filas(){
   $('#areas').innerHTML=['_',...Object.keys(P.areas)].map(a=>`<button data-area="${a}" aria-pressed="${a===area}">${md(K,a,a,a===boa?'boa':'')}${a==='_'?'Tudo':P.areas[a][1]}</button>`).join('');$('#areas').dataset.boa=boa||'';
   // sugestão
   const fe=fechado(),V=O.filter(visivel),c=V.filter(o=>o.on&&o.w!==null&&!fui.has(o.id)).sort((a,b)=>a.nota-b.nota),p=c[0],pk=$('#pick');pk.hidden=!L;pk.dataset.more='';
-  if(p){pk.dataset.more=p.id;pk.innerHTML=`${md(K,p.id,p.a)}<span>${(fil.alm?'Tranquilo e valendo a pena':p.kind==='later'?'Melhor opção que resta':area==='_'?'Vale a pena agora':'Vale mais a pena agora')+(area==='_'?` · ${P.areas[p.a][1]}`:'')}<b>${esc(p.n)}</b></span><strong>${p.w} <small>min</small></strong>`}
+  if(p){pk.dataset.more=p.id;pk.innerHTML=`${md(K,p.id,p.a)}<span>${(fil.alm?'Tranquilo e valendo a pena':p.kind==='later'?'Melhor opção que resta':area==='_'?innerWidth>340?'Vale a pena agora':'Vale a pena':'Vale mais a pena agora')+(area==='_'?` · ${P.areas[p.a][1]}`:'')}<b>${esc(p.n)}</b></span><strong>${p.w} <small>min</small></strong>`}
   else if(fe){const m=abertura().find(visivel);pk.innerHTML=m?`${md(K,m.id,m.a)}<span>Parque fechado. Comece por<b>${esc(m.n)}</b></span>`:`${md(K,area)}<span><b>Parque fechado agora</b></span>`;if(m)pk.dataset.more=m.id}
   else pk.innerHTML=`${md(K,area)}<span><b>${V.some(o=>o.on)?'Você já foi em tudo que dá!':'Nada aberto com esse filtro'}</b></span>`;
   // lista
-  const el=$('#lista'),g=V.length<=4||(area!=='_'&&K==='epic'),col=innerWidth>=760?4:2,H=$('main').clientHeight-($('#chips').offsetHeight||34)-22,alt=innerHeight>=720&&col===2?62:49,cab=Math.max(3,Math.floor((H+5)/(alt+5)));
+  const el=$('#lista'),g=V.length<=4||(area!=='_'&&K==='epic'),col=innerWidth>=760?4:2,H=$('main').clientHeight-($('#chips').offsetHeight||34)-22,alt=col>2?49:duasLinhas()?innerHeight>=720?67:62:innerHeight>=720?62:49,cab=Math.max(3,Math.floor((H+5)/(alt+5)));
   const AA=Object.keys(P.areas),por=ordem==='land'&&area==='_'&&!g;V.sort((a,b)=>(por?AA.indexOf(a.a)-AA.indexOf(b.a):0)||fui.has(a.id)-fui.has(b.id)||b.on-a.on||(fe?b.pop-a.pop:ordena[ordem](a,b))||a.n.localeCompare(b.n));
-  const cort=!g&&!por&&!tudo&&col===2&&V.length>cab*2,X=cort?V.slice(0,(cab-1)*2):V,sh=fil.alm&&area==='_'?proximos(3):[];
+  const cort=!g&&!por&&!tudo&&col===2&&V.length>cab*2+2,X=cort?V.slice(0,(cab-1)*2):V,sh=fil.alm&&area==='_'?proximos(3):[];
   const titA=a=>{const q=O.filter(o=>o.a===a&&o.on&&o.w!==null);return`<li class="ca" style="${faixa(K,a)}"><b>${P.areas[a][0]}</b>${q.length?`<span>fila média de ${r5(media(q.map(o=>o.w)))} min</span>`:''}</li>`};
   el.className=(g?'g':'')+(fe?' fec':'')+(por?' por':'');el.innerHTML=X.map((o,i)=>(por&&o.a!==X[i-1]?.a?titA(o.a):'')+li(o,g,V.length<4)).join('')+(sh.length?`<li class="vz sh"><b>Sentado também vale</b>${sh.map(s=>`<span>${hm(s.t[0])} · ${esc(s.n)}</span>`).join('')}</li>`:'')+(cort?`<li class="mais0"><button class="mais" data-tudo="1">Ver todos os ${V.length}</button></li>`:'')+(V.length?'':'<li class="vz">Nenhum brinquedo com esse filtro.</li>');encolhe()}
 
