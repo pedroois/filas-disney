@@ -2,6 +2,21 @@
 # tipo|começo do id na fonte, ou lat,lon,área quando o carrinho não está nela|nome (com @lat,lon,área quando a fonte não diz)|o que é|como pedir|preço|último dia, se for de fim de ano|onde fica|fonte
 # x|p|o que dizer quando o parque não tem
 = epic
+p|4e4f74ec|Turbo-Boost Treats|Pretzel quente de canela e açúcar, com creme doce|Cinnamon Sugar Pretzel|US$ 15||Entre o Mario Kart e o Yoshi's Adventure|https://www.disneyfoodblog.com/2026/04/08/review-these-new-epic-universe-snacks-are-a-carb-lovers-dream/ e cardápio oficial relido em 21/12/2026
+p|188ef8e0|Goddess of Refreshment|Pretzel macio com açúcar e canela|Bavarian Cinnamon Pretzel|||?Quiosque da Coca-Cola, perto da entrada da área do Harry Potter|https://meetup.orlandoinformer.com/wristband/menu/?day=2026-12-04 e https://www.universalorlandovegans.com/universal-epic-universe
+p|0,0,cel|Celestial Snacks|Pretzel macio com açúcar e canela|Bavarian Cinnamon Pretzel|||Quiosque no Celestial Park: procure o nome no mapa oficial|https://meetup.orlandoinformer.com/wristband/menu/?day=2026-12-11 e https://www.universalorlandovegans.com/universal-epic-universe
+p|28.439235,-81.447042,cel|Moonship Chocolates|Pretzel duro coberto de chocolate|Gourmet Pretzel|US$ 6||?Loja de doces em frente ao restaurante Atlantic, perto da entrada|https://wdwnt.com/2025/05/review-we-eat-captain-cacao-at-moonship-chocolates-and-celestial-sweets-in-epic-universe/ (preço de 2025)
+c|0060ddaa|Café L’air De La Sirène|Chocolate quente e cerveja amanteigada quente|Chocolat Chaud|||Na Paris do Harry Potter, perto do carrinho de cerveja amanteigada|https://www.universalorlando.com/web/en/us/things-to-do/dining/cafe-lair-de-la-sirene/menu.html relido em 20/12/2026
+c|42ecc12b|Le Gobelet Noir|Chocolate quente e cerveja amanteigada quente|Chocolat Chaud|US$ 4,79||Na Paris do Harry Potter, entre o Café L'air e o Bar Moonshine|https://www.universalorlando.com/web/en/us/things-to-do/dining/le-gobelet-noir/menu.html relido em 21/12/2026
+c|d78bf618|Mead Hall|Chocolate quente|Hot Chocolate|US$ 4,79||Salão viking ao lado do Fyre Drill|https://www.universalorlando.com/web/en/us/things-to-do/dining/mead-hall/menu.html relido em 21/12/2026
+c|20a9f6a4|Spit Fyre Grill|Chocolate quente|Hot Chocolate|||Perto do Fyre Drill e do encontro com o Banguela|https://www.universalorlando.com/web/en/us/things-to-do/dining/spit-fyre-grill/menu.html relido em 21/12/2026
+c|52c98564|Das Stakehaus|Chocolate quente|Hot Chocolate|||Restaurante dos vampiros, perto do Monsters Unchained|https://www.universalorlando.com/web/en/us/things-to-do/dining/das-stakehaus/menu.html relido em 20/12/2026
+c|18613025|The Oak & Star Tavern|Chocolate quente|Hot Cocoa|US$ 4,79||Em frente ao quiosque do Starbucks, do lado do Dark Universe|https://www.themouseforless.com/universal-orlando-resort/menus/the-oak-and-star-tavern-menu/
+c|9c46d9cf|Starbucks da entrada|Chocolate quente com chantili|Hot Chocolate|||Loja grande, à direita de quem entra no parque|https://wdwnt.com/2025/10/full-tour-epic-universe-starbucks-exclusive-mugs/ (cardápio padrão da rede)
+c|d0a904c4|Starbucks do carrossel|Chocolate quente com chantili|Hot Chocolate|||Quiosque perto do Constellation Carousel|https://wdwnt.com/2025/10/full-tour-epic-universe-starbucks-exclusive-mugs/ (cardápio padrão da rede)
+c|c168d4bf|Meteor Astropub|Chocolate quente|Hot Cocoa|||Ao lado do Satellite Shakes, perto do Stardust Racers|https://www.universalorlando.com/web/en/us/things-to-do/dining/meteor-astropub/menu.html relido em 21/12/2026
+c|966818c7|The Blue Dragon Pan-Asian Restaurant|Chocolate quente, em restaurante com garçom|Hot Chocolate|||Depois do CelesTiki, indo para o fundo do parque|https://www.universalorlando.com/web/en/us/things-to-do/dining/the-blue-dragon-pan-asian-restaurant/menu.html relido em 21/12/2026
+c|0b27c09f|Atlantic|Chocolate quente, em restaurante com garçom|Hot Cocoa|||?Perto da entrada, em frente à loja Moonship Chocolates|https://www.universalorlando.com/web/en/us/things-to-do/dining/atlantic/menu.html relido em 20/12/2026
 = usf
 = ioa
 = mk

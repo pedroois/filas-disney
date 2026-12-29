@@ -39,7 +39,8 @@ document.addEventListener('click',async e=>{
   if(tem('fil')){fil[s.fil]=!fil[s.fil];if(s.fil==='gui')ls.set('fgui',fil.gui);tudo=false;return desenha()}if(tem('tudo')){tudo=true;return filas()}if(tem('comt')){comT=true;return comer()}if(tem('lot')){lotT=true;return hojeT()}
   if(tem('did')){const dentroDlg=dlg.contains(b);carimba(s.did,b);if(dentroDlg)dlg.close();desenha();if(s.rot&&feito(s.did))toast('Boa! O resto do dia se ajustou.',2500);else if(!dentroDlg&&aba==='filas')$(`.ck[data-did="${s.did}"]`)?.focus({preventScroll:true});return}
   if(tem('nomapa')){dlg.close();const c=D.C.find(c=>c.id===s.nomapa);cam=new Set(s.nomapa[0]==='*'?[s.nomapa.slice(0,2)]:[...cam,c?'c':D.by[s.nomapa]?'b':'s']);if(aba!=='mapa'){aba='mapa';desenha();await mapa()}else mapa();return cartao(s.nomapa)}
-  if(tem('gmapa')){cam=new Set(['*'+s.gmapa]);aba='mapa';desenha();await mapa();return Mapa.cabe(gostos(s.gmapa).map(g=>Mapa.xy(g.la,g.lo)),500,[70,74,50,40])}
+  if(tem('semlugar'))return toast('Não achamos o ponto exato deste quiosque. Procure o nome no mapa oficial do parque.');
+  if(tem('gmapa')){cam=new Set(['*'+s.gmapa]);aba='mapa';desenha();await mapa();return Mapa.cabe(gostos(s.gmapa).filter(g=>g.la).map(g=>Mapa.xy(g.la,g.lo)),500,[70,74,50,40])}
   if(tem('more')){if(!s.more)return;ficha(s.more);if(!dlg.open)dlg.showModal();return}
   if(tem('dia')){fichaDia(s.dia);dlg.showModal();const ks=plano(s.dia).ks;if(ks.some(k=>!SS[k]||!DD[k]))Promise.all(ks.flatMap(k=>[agenda(k),carrega(k)])).then(()=>dlg.open&&!dlg.dataset.id&&$('#p-d')?.dataset.d===s.dia&&fichaDia(s.dia));return}
   if(tem('diar')){if(dlg.open)dlg.close();diaR=s.diar;modoR='melhor';parteR=parqR='';montando=false;if(aba!=='roteiro'){aba='roteiro';desenha()}else roteiro();topoM();return $(`.dias [data-diar="${diaR}"]`)?.scrollIntoView({inline:'center',block:'nearest'})}
