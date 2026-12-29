@@ -25,10 +25,11 @@ function carimba(id,b){if(fui.has(id)){fui.delete(id);delete fuiDia[id]}else{bri
 async function manda(t){try{if(navigator.share)return await navigator.share({text:t})}catch(e){if(e?.name==='AbortError')return}try{await navigator.clipboard.writeText(t);toast('Copiado! Agora é só colar no grupo da família.')}catch{open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')}}
 const topoM=()=>{$('main').scrollTop=0};
 function vai(a){if(a!==aba){aba=a;tudo=comT=lotT=montando=false;comido=0;desenha();topoM()}else topoM();if(a==='mapa')posso().then(s=>s&&localiza(true));if(a==='comer'||a==='roteiro')posso().then(s=>s&&!eu&&localiza(true));if(a==='hoje'&&seg==='viagem')horarios()}
-async function horarios(){const ks=[...new Set(Object.keys({...VIAGEM,...ls.get('plano',{})}).flatMap(d=>plano(d).ks))].filter(k=>!SS[k]);if(ks.length){await Promise.all(ks.map(agenda));if(aba==='hoje'&&seg==='viagem')desenha();if(!$('#escolha').hidden&&K)escolha()}}
+async function horarios(){const ks=[...new Set(Object.keys({...VIAGEM,...ls.get('plano',{})}).flatMap(d=>plano(d).ks))].filter(k=>!SS[k]);if(ks.length){await Promise.all(ks.map(agenda));if(aba==='hoje'&&seg==='viagem')desenha();if(K)reescolhe()}}
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(e.target.id==='dlg')return $('#dlg').close();if(!b)return;const s=b.dataset,tem=x=>x in s,dlg=$('#dlg');
-  if(b.id==='go')return atualiza(true);if(b.id==='troca'){escolha();return Promise.all(Object.keys(PARQUES).map(agenda)).then(()=>!$('#escolha').hidden&&escolha())}
+  if(b.id==='go')return atualiza(true);if(b.id==='troca'){escolha();return Promise.all(Object.keys(PARQUES).map(agenda)).then(()=>reescolhe())}
+  if(tem('dirce'))return dirce(s.dirce);if(tem('piada'))return piada();if(tem('foto'))return fotoDirce();if(tem('trocad'))return escolha();
   if(tem('parque'))return abre(s.parque,true);if(tem('fecha'))return $('#escolha').hidden=true;if(tem('close'))return dlg.close();
   if(tem('area')){area=s.area;tudo=false;desenha();topoM();return $(`#areas [data-area="${area}"]`)?.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}
   if(tem('tab'))return vai(s.tab);if(tem('seg')){seg=s.seg;ls.set('seg',seg);desenha();topoM();if(seg==='viagem')horarios();return}
