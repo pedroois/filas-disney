@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Filas Epic Universe</title>
+<meta name="claude:search" content="App de filas dos brinquedos do Epic Universe, em Orlando. Mostra todos os brinquedos em uma tela, com abas de dicas, áreas e shows, sugere qual brinquedo vale mais a pena agora, quais deixar para depois, a melhor área do parque e os próximos shows, e deixa marcar onde você já foi. Também: queue times, wait times, tempo de espera, parque Universal.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17101f);--ink:light-dark(#1d1328,#f6f0fa);--soft:light-dark(#5e5269,#bdb0c9);--line:light-dark(#e6dfeb,#372a45);--pan:light-dark(#f3ecf8,#241831);--top:#43206b;--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button,select{font:600 15px Figtree,system-ui,sans-serif;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ff5da2;outline-offset:-2px}
+p{margin:0}h1,h2{font-family:Federo,Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+header{background:var(--top);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 14px 6px;flex:none}
+.top{display:flex;align-items:center;gap:10px}
+.top>div{flex:1}h1{font-size:21px}#when{font-size:13px}
+#go{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--sun);color:#1d1328;font-weight:800}
+#go:disabled{opacity:.7}
+#msg{font-size:14px;margin-top:4px}#msg:empty{display:none}
+#pick{display:flex;align-items:center;gap:12px;width:100%;margin-top:6px;padding:0;border:0;background:none;text-align:left;font-weight:400;color:#fff}
+#pick span{flex:1;font-size:13px;line-height:1.3}#pick b{display:block;font:400 23px/1.1 Federo,Georgia,serif}
+#pick strong{flex:none;font-size:36px;line-height:1;font-weight:800;color:var(--sun)}small{font-size:13px;font-weight:600}
+main{flex:1;overflow:auto;display:flex;flex-direction:column}
+section{display:none;padding:0 14px}section.on{display:flex;flex-direction:column;flex:1 0 auto}
+h2{font-size:21px;padding:12px 0 6px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;min-height:38px}
+.bar i{display:inline-block;width:20px;height:13px;border-radius:4px;background:var(--sun);vertical-align:-1px;margin-right:4px}
+.bar select{min-height:34px;font-size:16px;border:0;background:var(--bg);text-align:right}
+ul{list-style:none;margin:0;padding:0}
+#list{flex:1;display:flex;flex-direction:column}
+#list li{flex:1 0 36px;max-height:52px;display:flex;border-top:1px solid var(--line)}
+#list button{border:0;background:none;padding:0;display:flex;align-items:center}
+.ck{flex:none;width:38px}.ck::before{content:'';width:22px;height:22px;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center;font-size:14px;line-height:1}
+.ck[aria-pressed=true]::before{content:'✓';background:var(--c);color:#fff}
+.row{flex:1;gap:8px;text-align:left}
+.row b{flex:1;font-weight:600;font-size:16px;line-height:1.15}
+.row em{font-style:normal;font-size:13px;color:var(--soft);white-space:nowrap}
+.row strong{flex:none;min-width:46px;padding:2px 6px;border-radius:7px;text-align:center;font-size:20px;line-height:1.25;font-weight:800}
+.row .now{background:var(--sun);color:#1d1328}.row .no{font-size:13px;font-weight:600;color:var(--soft);padding-inline:0}
+.off b,.did b,.did strong{color:var(--soft)}.did b{text-decoration:line-through}.did .now{background:none;color:var(--soft)}
+#ins li{padding:7px 0;line-height:1.3;border-top:1px solid var(--line);font-size:15px}
+#area div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px 10px;border-radius:8px}
+#area .best{background:var(--sun);color:#1d1328}#area span{font-size:14px;grid-column:1/3}
+#shows li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}#shows b{text-align:right}
+.about summary{min-height:44px;display:flex;align-items:center;text-decoration:underline;cursor:pointer}.about{padding:0 0 8px;color:var(--soft);font-size:13px}.about a{color:inherit}
+nav{flex:none;display:flex;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;min-height:50px;border:0;background:none;color:var(--soft);border-top:3px solid transparent}
+nav [aria-pressed=true]{color:var(--ink);font-weight:800;border-color:var(--ink)}
+dialog{border:0;margin:auto 0 0;width:100%;max-width:none;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:start}.dh h2{font-size:26px;padding:0}.dh strong{font-size:34px;line-height:1;white-space:nowrap}
+dialog p{margin-top:8px}.act{display:flex;gap:8px;margin-top:16px}.act button{flex:1;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:none}
+.act [data-did]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.h{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;align-items:end;text-align:center;font-size:13px;margin-top:10px}
+.h i{display:block;background:var(--line);border-radius:3px 3px 0 0;min-height:2px}.h .on{background:var(--c)}.h u{text-decoration:none;color:var(--soft);display:block}
+@media(max-height:640px){#list li{flex-basis:32px}.bar,.bar select{min-height:29px}nav button{min-height:46px}}
+@media(min-width:860px){nav{display:none}main{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:auto auto 1fr;max-width:1160px;width:100%;margin:auto;gap:0 32px}section,section.on{display:block}#sList{grid-row:1/4}#list li{min-height:44px}dialog{width:460px;margin:auto;border-radius:18px}}
+@media(max-width:859px){#sIns h2,#sArea h2,#sShows h2{display:none}#sIns,#sArea,#sShows{padding-top:6px}}
+</style></head><body>
+<header><div class="top"><div><h1>Filas Epic Universe</h1><p id="when">Buscando os tempos…</p></div><button id="go">Atualizar</button></div>
+<p id="msg" role="status"></p><button id="pick" hidden></button></header>
+<main>
+<section id="sList"><div class="bar"><span><i></i>vá agora <span id="count"></span></span><select id="sort" aria-label="Ordenar"><option value="best">Vale a pena</option><option value="min">Menor fila</option><option value="land">Por área</option></select></div><ul id="list"></ul></section>
+<section id="sIns"><h2>Dicas</h2><ul id="ins"></ul><details class="about"><summary>Sobre os dados</summary>Atualiza sozinho a cada 15 minutos com a página aberta. As sugestões comparam a fila de agora com a mediana de cada hora entre 23 e 28 de dezembro de 2026: são estimativa, não garantia. "Já fui" fica salvo só neste aparelho. Single Rider não é informado. Horário de Orlando. App não oficial, com dados do <a href="https://www.themeparks.wiki/">ThemeParks.wiki</a>.</details></section>
+<section id="sArea"><h2>Áreas</h2><div id="area"></div></section>
+<section id="sShows"><h2>Shows e encontros</h2><ul id="shows"></ul></section>
+</main>
+<nav id="tabs"><button data-v="sList">Filas</button><button data-v="sIns">Dicas</button><button data-v="sArea">Áreas</button><button data-v="sShows">Shows</button></nav>
+<dialog id="dlg"></dialog>
+<script>
+{
+const PARK='12dbb85b-265f-44e6-bccf-f1faa17211fc',API='https://api.themeparks.wiki/v1/entity/'+PARK;
+const LANDS={cel:['Celestial Park','#3b6fe0'],dark:['Dark Universe','#6d7480'],berk:['Isle of Berk','#0f8f8a'],nin:['Super Nintendo World','#e4002b'],hp:['Ministry of Magic','#a8662a'],out:['Outros','#8a4bd0']};
+// Área e fila mediana por hora (9h a 21h), de 23 a 28/12/2026.
+const META={"0c6a9af8-c006-4849-8475-1a6925e8f7d4":{"land":"nin","typ":[5,5,5,10,10,10,10,10,10,10,10,10,5]},"07143999-bacd-475f-a00b-8cc476204aff":{"land":"cel","typ":[5,5,20,22,30,30,30,30,25,40,40,35,20]},"eaca831d-bcbb-4a1e-9bf0-6ea97ccc88e0":{"land":"dark","typ":[5,45,40,60,70,68,78,75,80,62,40,35,15]},"76caa8d0-f54b-4601-9d57-a7f1ddc02af4":{"land":"berk","typ":[15,50,55,45,45,45,45,40,38,25,18,15,10]},"281bc9e6-b208-4a70-85d2-0fb749c7658b":{"land":"berk","typ":[5,5,5,5,5,5,5,5,5,5,5,5,5]},"dbc4f0d8-fdef-4dfc-a1c2-33917f742f40":{"land":"hp","typ":[100,95,100,100,100,105,105,108,95,95,62,45,18]},"c6b1b8cf-55ef-416c-b00d-e469993617b0":{"land":"berk","typ":[15,45,60,58,60,55,60,50,50,30,25,15,10]},"43df71bf-aa7c-46c0-925c-46f69d8bf23f":{"land":"nin","typ":[70,115,125,118,92,100,90,92,100,78,55,35,12]},"9d47d7fe-ff0d-4a52-bf9d-1e07436aa22c":{"land":"berk","typ":[40,72,70,75,70,55,75,60,60,45,40,30,22]},"dd8c015d-511f-47d4-b98b-18ce15735588":{"land":"nin","typ":[100,120,120,150,132,105,120,180,110,105,105,95,60]},"1fda5e1f-8712-4165-a81d-ad74eef3e8ee":{"land":"dark","typ":[10,15,25,25,28,25,20,15,10,10,10,10,10]},"447033ce-ee1f-4cca-bb12-47d22583ac12":{"land":"cel","typ":[10,30,35,45,25,15,20,15,15,15,15,10,10]},"00feb57b-4fcc-48bc-9490-c9af71f30c1c":{"land":"nin","typ":[20,60,82,85,72,55,58,45,45,40,32,20,15]}};
+const n=v=>Number.isFinite(v)?v:null,by=q=>n(q?.STANDBY?.waitTime);
+function normLive(j){
+  const rides=[],shows=[];
+  for(const e of j.liveData){
+    if(META[e.id]||e.entityType==='ATTRACTION'){const w=by(e.queue),open=e.status==='OPERATING'&&w!==null;rides.push({id:e.id,name:e.name,open,status:e.status||'',wait:open?w:null})}
+    else if(e.entityType==='SHOW'&&e.showtimes?.length)shows.push({name:e.name,times:e.showtimes.map(s=>s.startTime)});
+  }
+  return{fetchedAt:new Date().toISOString(),rides,shows};
+}
+function normHist(j){
+  const h={};
+  for(const e of j.entities||[])if(META[e.id])h[e.id]=e.history.map(r=>[Math.round(Date.parse(r.time)/6e4),r.status==='OPERATING'?by(r.queue):-1]).filter(r=>r[1]!==null);
+  return h;
+}
+
+const TRIGGER='',$=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const TZ='America/New_York',fmt=o=>{const f=new Intl.DateTimeFormat('pt-BR',{timeZone:TZ,...o});return d=>f.format(d)};
+const hm=fmt({hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),day=fmt({year:'numeric',month:'2-digit',day:'2-digit'});
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let doc=null,sort=store.get('aba','best'),done=new Set(store.get('jafui',[])),open=null,view='sList',rides=[],wait=null,viaClaude=false,busy=false,histAt=0,hist={};
+if(!['best','min','land'].includes(sort))sort='best';
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a.at(-1);
+const short=s=>s.replace(/™/g,'').replace(/^Harry Potter and the Battle at the /,'Harry Potter: ').replace(/: The Frankenstein.*/,'').replace(/: Bowser's.*/,'');
+
+function series(id){ // histórico do dia + leituras deste aparelho
+  const s=store.get('leituras',{}),mine=s.day===day(new Date())?(s.r?.[id]||[]):[];
+  return[...(hist[id]||[]),...mine.map(x=>[...x,1])].sort((a,b)=>a[0]-b[0]);
+}
+// O histórico pode vir até 1h atrasado: uma mudança vista só neste aparelho só vale com leitura anterior recente.
+const sure=(s,i)=>!s[i][2]||(i>0&&s[i-1][2]===1&&s[i][0]-s[i-1][0]<=20);
+function study(r){
+  const m=META[r.id]||{land:'out',typ:[]},t=Date.parse(doc.fetchedAt)/6e4,h=+hm(new Date(doc.fetchedAt)).slice(0,2),s=series(r.id).filter(x=>x[0]<=t);
+  const o={...r,name:short(r.name),land:m.land,typ:m.typ,h,ref:m.typ[h-9]??null,trend:0,g:null};
+  if(!r.open){let i=s.length-1;while(i>0&&s[i][1]===-1&&s[i-1][1]===-1)i--;if(i>=0&&s[i][1]===-1&&sure(s,i))o.since=s[i][0]*6e4;o.kind='off';return o}
+  const old=s.filter(x=>x[0]<=t-60).at(-1);if(old&&old[1]>=0)o.trend=r.wait-old[1];
+  const lastDown=s.findLastIndex(x=>x[1]===-1),back=lastDown>=0?s[lastDown+1]:null;
+  if(back&&lastDown>0&&t-back[0]<=40&&sure(s,lastDown+1))o.back=back[0]*6e4;
+  if(o.ref)o.g=r.wait/o.ref;
+  const later=m.typ.map((w,i)=>[w,i+9]).filter(x=>x[1]>h&&x[1]<21&&x[0]!==null);
+  if(later.length){const lo=Math.min(...later.map(x=>x[0]));o.min=lo;o.low=later.find(x=>x[0]<=lo+5)}
+  const save=o.low?r.wait-o.low[0]:0;
+  if(o.ref===null){o.kind='ok';o.tip='Sem histórico para comparar.'}
+  else if(!o.low||r.wait<=o.min+5){o.kind='now';o.tip='Não costuma ficar bem menor que isso hoje.'}
+  else if(o.g<=.85){o.kind='now';o.tip=`Abaixo do normal deste horário (${o.ref} min).`+(save>=20?` Mais tarde, às ${o.low[1]}h, costuma ficar em ${o.low[0]}.`:'')}
+  else if(save>=20&&o.low[0]<=r.wait*.65){o.kind='later';o.tip=`Às ${o.low[1]}h costuma ficar perto de ${o.low[0]} min.`}
+  else{o.kind='ok';o.tip=o.g>=1.25?`Acima do normal deste horário (${o.ref} min).`:`Normal para este horário (${o.ref} min).`}
+  o.score=({now:0,ok:1,later:2})[o.kind]+(o.g??1)+Math.max(-.2,Math.min(.2,o.trend/100));
+  return o;
+}
+const TAG={now:'Vá agora',later:'Melhor depois',ok:'Pode ir'};
+const tr=r=>r.trend>=5?`subiu ${r.trend} em 1h`:r.trend<=-5?`caiu ${-r.trend} em 1h`:'';
+function row(r){
+  const d=done.has(r.id),t=r.trend;
+  return `<li class="${r.open?'':'off'} ${d?'did':''}" style="--c:${LANDS[r.land][1]}"><button class="ck" data-did="${esc(r.id)}" aria-pressed="${d}" aria-label="Já fui: ${esc(r.name)}"></button><button class="row" data-more="${esc(r.id)}"><b>${esc(r.name)}</b>${r.open?`${Math.abs(t)>=5?`<em>${t>0?'▲':'▼'} ${Math.abs(t)}</em>`:''}<strong class="${r.kind}">${r.wait}</strong>`:`<strong class="no">${r.status==='DOWN'?'Parado':'Fechado'}</strong>`}</button></li>`;
+}
+function sheet(){
+  const r=rides.find(x=>x.id===open);if(!r)return;
+  const d=done.has(r.id),mx=Math.max(1,...r.typ.map(x=>x||0));
+  $('dlg').style.setProperty('--c',LANDS[r.land][1]);
+  $('dlg').innerHTML=`<div class="dh"><h2>${esc(r.name)}</h2><strong>${r.open?`${r.wait} <small>min</small>`:'<small>Parado</small>'}</strong></div><p>${LANDS[r.land][0]}${tr(r)?`, ${tr(r)}`:''}${!r.open&&r.since?`, desde ${hm(r.since)}`:''}.</p>${r.open?`<p><b>${TAG[r.kind]}.</b> ${r.tip}</p>`:''}
+  ${r.typ.length?`<p><small>Fila normal por hora, em minutos</small></p><div class="h">${r.typ.map((w,i)=>`<span>${w??''}<i class="${i+9===r.h?'on':''}" style="height:${w?Math.round(80*w/mx):0}px"></i><u>${i+9}</u></span>`).join('')}</div>`:''}
+  <div class="act"><button data-did="${esc(r.id)}">${d?'Desmarcar "já fui"':'Já fui'}</button><button data-close>Fechar</button></div>`;
+}
+function draw(){
+  document.querySelectorAll('#tabs button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===view);$(b.dataset.v).classList.toggle('on',b.dataset.v===view)});$('sort').value=sort;
+  if(!doc)return;
+  const age=Math.max(0,Math.round((Date.now()-Date.parse(doc.fetchedAt))/6e4)),rs=doc.rides.map(study),up=rs.filter(r=>r.open);rides=rs;
+  $('when').textContent=`Às ${hm(new Date(doc.fetchedAt))}, ${age<1?'agora mesmo':age<60?`há ${age} min`:'há mais de 1 hora'}${age>20?'. Toque em atualizar.':''}`;
+  const todo=up.filter(r=>!done.has(r.id)).sort((a,b)=>a.score-b.score),p=todo[0];
+  $('pick').hidden=false;$('pick').dataset.more=p?.id||'';
+  $('pick').innerHTML=p?`<span>${p.kind==='later'?'Melhor opção que resta':'Vale mais a pena agora'}<b>${esc(p.name)}</b></span><strong>${p.wait} <small>min</small></strong>`:`<span><b>${up.length?'Você já foi em tudo que está aberto!':'Nenhum brinquedo aberto agora'}</b></span>`;
+  // insights
+  const I=[],T=[...up].sort((a,b)=>a.trend-b.trend),lo=T[0],hi=T.at(-1),refd=up.filter(r=>r.ref);
+  if(refd.length>4){const g=refd.reduce((s,r)=>s+r.wait,0)/refd.reduce((s,r)=>s+r.ref,0)-1,q=Math.round(Math.abs(g)*100);I.push(q<8?'<b>Movimento normal</b> para este horário, comparado com a última semana de dezembro.':`<b>Filas ${q}% ${g>0?'maiores':'menores'}</b> que o normal deste horário.`)}
+  if(lo?.trend<=-10)I.push(`<b>${esc(lo.name)} está caindo:</b> ${lo.wait-lo.trend} para ${lo.wait} min em 1 hora.`);
+  if(hi?.trend>=10)I.push(`<b>${esc(hi.name)} está subindo:</b> ${hi.wait-hi.trend} para ${hi.wait} min em 1 hora.`);
+  for(const r of up.filter(r=>r.back))I.push(`<b>${esc(r.name)} reabriu perto das ${hm(r.back)}.</b> Fila agora: ${r.wait} min.`);
+  const dn=rs.filter(r=>r.status==='DOWN');if(dn.length)I.push(`<b>${dn.length>1?'Parados':'Parado'} agora:</b> ${esc(list(dn.map(r=>r.name)))}.`);
+  const nt=up.filter(r=>r.kind==='later'&&!done.has(r.id)).sort((a,b)=>(b.wait-b.low[0])-(a.wait-a.low[0])).slice(0,3);
+  if(nt.length)I.push(`<b>Deixe para mais tarde:</b> ${esc(list(nt.map(r=>`${r.name} (${r.wait} agora, perto de ${r.low[0]} às ${r.low[1]}h)`)))}.`);
+  $('ins').innerHTML=I.map(x=>`<li>${x}</li>`).join('');
+  // áreas
+  const A=Object.keys(LANDS).map(k=>{const a=rs.filter(r=>r.land===k),o=a.filter(r=>r.open),q=o.filter(r=>r.ref);return{k,a,o,off:a.length-o.length,avg:o.length?Math.round(o.reduce((s,r)=>s+r.wait,0)/o.length):null,g:q.length&&o.length*2>a.length?q.reduce((s,r)=>s+r.wait,0)/q.reduce((s,r)=>s+r.ref,0):9}}).filter(x=>x.a.length).sort((a,b)=>a.g-b.g||(a.avg??999)-(b.avg??999));
+  $('area').innerHTML=A.map((x,i)=>`<div class="${!i&&x.g<9?'best':''}"><b>${LANDS[x.k][0]}</b><b>${x.avg===null?'tudo parado':`média ${x.avg} min`}</b><span>${!i&&x.g<9?'Melhor área agora. ':''}${x.g<9?(x.g<.92?`Filas ${Math.round((1-x.g)*100)}% abaixo do normal`:x.g>1.08?`Filas ${Math.round((x.g-1)*100)}% acima do normal`:'Filas no normal'):x.avg===null?'Nenhum brinquedo aberto agora':'Muitos brinquedos fora do ar'}${x.off&&x.avg!==null?`, ${x.off} de ${x.a.length} sem funcionar`:''}.</span></div>`).join('');
+  // lista
+  $('count').textContent=done.size?`· ${rs.filter(r=>done.has(r.id)).length} de ${rs.length} feitos`:'';
+  const L=[...rs].sort((a,b)=>done.has(a.id)-done.has(b.id)||b.open-a.open||(sort==='best'?a.score-b.score:a.wait-b.wait)||a.name.localeCompare(b.name));
+  $('list').innerHTML=(sort==='land'?A.flatMap(x=>L.filter(r=>r.land===x.k)):L).map(row).join('');
+  const S=(doc.shows||[]).map(s=>({n:s.name.replace(/™/g,''),t:s.times.map(Date.parse).filter(t=>t>Date.now()).sort((a,b)=>a-b).slice(0,3)})).filter(s=>s.t.length).sort((a,b)=>a.t[0]-b.t[0]);
+  $('shows').innerHTML=S.map(s=>`<li><span>${esc(s.n)}</span><b>${s.t.map(t=>hm(t)).join(' · ')}</b></li>`).join('')||'<li>Sem mais horários hoje.</li>';if($('dlg').open)sheet();
+}
+function keep(d){ // guarda as leituras do dia neste aparelho
+  const t=Math.round(Date.parse(d.fetchedAt)/6e4),k=day(new Date());let s=store.get('leituras',{});if(s.day!==k)s={day:k,r:{}};
+  for(const r of d.rides){const a=s.r[r.id]||=[];if(a.at(-1)?.[0]!==t)a.push([t,r.open?r.wait:-1])}
+  store.set('leituras',s);
+}
+function show(d){if(d.hist)hist=d.hist;doc=d;keep(d);draw()}
+async function get(p){const r=await fetch(API+p,{signal:AbortSignal.timeout(2e4)});if(!r.ok)throw Error(r.status);return r.json()}
+async function direct(){
+  const d=normLive(await get('/live'));if(!d.rides.length)throw Error('vazio');
+  show(d);
+  if(Date.now()-histAt>18e5){histAt=Date.now();get('/history').then(j=>{hist=normHist(j);draw()}).catch(()=>{histAt=0})}
+}
+const end=m=>{clearTimeout(wait?.t);wait=null;busy=false;$('go').disabled=false;$('go').textContent='Atualizar';$('msg').textContent=m||''};
+async function refresh(tap){
+  if(busy)return;busy=true;$('go').disabled=true;$('go').textContent='Buscando…';$('msg').textContent='';
+  if(viaClaude){
+    if(!tap)return end();
+    $('msg').textContent='O Claude está buscando os tempos. Costuma levar cerca de um minuto.';
+    wait={from:doc?.fetchedAt,t:setTimeout(()=>end('Ainda não chegou uma leitura nova. Tente de novo.'),24e4)};
+    try{const m=await claude.use('mcp');if(!m)throw{code:'indisponível'};await m.callTool('Claude Code Remote','fire_trigger',{trigger_id:TRIGGER})}
+    catch(e){end(`Não consegui acionar o Claude por aqui (${e?.code||'erro'}).`)}
+    return;
+  }
+  try{await direct();end(tap?'Tempos atualizados.':'')}
+  catch{end('Não consegui buscar os tempos. Veja o sinal do celular e tente de novo.')}
+}
+async function start(){
+  if(!window.claude?.use)return refresh();
+  viaClaude=true;
+  try{const db=await claude.use('db');if(!db)throw 0;
+    db.doc('queue/latest').onSnapshot(s=>{if(!s.exists)return;const d=s.data();if(!d.rides?.[0]||!d.shows)return;show(d);if(wait&&d.fetchedAt!==wait.from)end('Tempos atualizados.')},()=>{$('when').textContent='Não consegui carregar os tempos. Reabra a página.'});
+  }catch{$('when').textContent='Abra esta página conectado à sua conta Claude.'}
+}
+$('go').onclick=()=>refresh(true);
+$('tabs').onclick=e=>{const v=e.target.dataset.v;if(v){view=v;draw();document.querySelector('main').scrollTop=0}};
+$('sort').onchange=e=>{sort=e.target.value;store.set('aba',sort);draw()};
+const tapped=e=>{const b=e.target.closest('button');if(!b)return;const{did,more}=b.dataset;
+  if('close'in b.dataset)return $('dlg').close();
+  if(did){done.has(did)?done.delete(did):done.add(did);store.set('jafui',[...done]);const inDlg=$('dlg').contains(b);draw();if(inDlg)$('dlg').close();else[...document.querySelectorAll('.ck')].find(x=>x.dataset.did===did)?.focus({preventScroll:true})}
+  else if(more){open=more;sheet();$('dlg').showModal()}};
+$('list').onclick=$('pick').onclick=tapped;
+$('dlg').onclick=e=>e.target===$('dlg')?$('dlg').close():tapped(e);
+setInterval(()=>{draw();if(!viaClaude&&doc&&Date.now()-Date.parse(doc.fetchedAt)>9e5)refresh()},3e4);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!viaClaude&&(!doc||Date.now()-Date.parse(doc.fetchedAt)>12e4))refresh()});
+draw();start();
+}
+</script></body></html>
