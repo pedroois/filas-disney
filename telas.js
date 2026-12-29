@@ -41,7 +41,7 @@ function relogio(){
 /* filas */
 // Encolhe só o nome que não cabe.
 const encolhe=()=>{const r=document.createRange();for(const b of $$('#lista:not(.g) .row b')){let z=0;for(let i=0;i<9;i++){r.selectNodeContents(b);if(r.getBoundingClientRect().width<=b.clientWidth-.5)break;z||=parseFloat(getComputedStyle(b).fontSize);if(z<=10)break;b.style.fontSize=(z=Math.max(10,z-.4))+'px'}}
-  for(const k of $$('#lista:not(.g) .k')){const n=k.querySelector('.tt_'),x=()=>{r.selectNodeContents(n);return r.getBoundingClientRect().width>n.getBoundingClientRect().width+.2};if(x())k.classList.add('ap');for(let z=11;z>9.8&&x();z-=.3)k.style.fontSize=z-.3+'px'}};
+  for(const k of $$('#lista:not(.g) .k')){const n=k.querySelector('.tt_'),x=()=>{r.selectNodeContents(n);return r.getBoundingClientRect().width>n.getBoundingClientRect().width+.04};if(x())k.classList.add('ap');for(let z=11;z>9.8&&x();z-=.3)k.style.fontSize=z-.3+'px'}};
 const nivelFila=w=>w<=25?1:w<=50?2:w<=80?3:4;
 const costuma=r=>{const v=costume(r).slice(3,14).filter(x=>x!==null);return v.length?r5(media(v)):null};
 function fila(o){
@@ -52,7 +52,7 @@ function fila(o){
 const visivel=o=>(area==='_'||o.a===area)&&(!fil.gui||comGui(o))&&(!fil.alm||calmo(o))&&(!fil.e||o.e===fil.e)&&(!fil.t||o.t===fil.t);
 const ordena={best:(a,b)=>a.nota-b.nota,min:(a,b)=>(a.w??999)-(b.w??999),land:(a,b)=>Object.keys(PARQUES[K].areas).indexOf(a.a)-Object.keys(PARQUES[K].areas).indexOf(b.a)||a.nota-b.nota,perto:(a,b)=>(aPe(a)??99)-(aPe(b)??99)};
 function li(o,g,x){const d=fui.has(o.id),p=aPe(o),ar=`<i class="ar">${esc(PARQUES[K].areas[o.a][1])}</i>`,ck=`<button class="ck" data-did="${o.id}" aria-pressed="${d}" aria-label="Já fui: ${esc(o.n)}">${md(K,o.id,o.a)}${g&&area==='_'?ar:''}</button>`,c=`class="${o.on?'':'off'} ${d?'did':''}" style="${faixa(K,o.a)}"`;
-  if(g)return`<li ${c}>${ck}<button class="row" data-more="${o.id}"><span class="n1_"><b>${esc(o.n)}</b>${fila(o)}</span><span class="k">${sv(o.t)}<span>${TIPOS[o.t][0]}</span>${barras(o.e)}<span>${NIVEL[o.e]}</span>${calmo(o)?`<span class="alm" title="Tranquilo depois do almoço">${sv('garfo')}</span>`:''}${comGui(o)?GUI:''}</span><span class="d_">${x?esc(o.d)+' ':''}${o.tip?`<b>${KIND[o.kind]}.</b> ${o.tip}`:x?'':esc(o.d)}${Math.abs(o.tr)>=5&&o.on?` ${o.tr>0?'Subiu':'Caiu'} ${Math.abs(o.tr)} min em 1 hora.`:''}${p?` Fica a ${p} min a pé.`:''}</span></button></li>`;
+  if(g)return`<li ${c}>${ck}<button class="row" data-more="${o.id}"><span class="n1_"><b>${esc(o.n)}</b>${fila(o)}</span><span class="k">${sv(o.t)}<span>${TIPOS[o.t][0]}</span>${barras(o.e)}<span>${NIVEL[o.e]}</span>${calmo(o)&&!fil.alm?`<span class="alm" title="Tranquilo depois do almoço">${sv('garfo')}</span>`:''}${comGui(o)?GUI:''}</span><span class="d_">${x?esc(o.d)+' ':''}${o.tip?`<b>${KIND[o.kind]}.</b> ${o.tip}`:x?'':esc(o.d)}${Math.abs(o.tr)>=5&&o.on?` ${o.tr>0?'Subiu':'Caiu'} ${Math.abs(o.tr)} min em 1 hora.`:''}${p?` Fica a ${p} min a pé.`:''}</span></button></li>`;
   return`<li ${c}>${ck}<button class="row" data-more="${o.id}"><b>${esc(o.n)}</b><span class="v">${fila(o)}${comGui(o)?GUI:''}</span><span class="k">${ar}${sv(o.t)}<span class="tt_">${TIPOS[o.t][0]}</span>${calmo(o)?`<span class="alm" title="Tranquilo depois do almoço">${sv('garfo')}</span>`:''}${barras(o.e)}</span></button></li>`}
 function proximos(n=3){const a=Date.now();return(L?.sh||[]).map(s=>({...s,t:s.t.filter(t=>t>a+6e4)})).filter(s=>s.t.length).sort((x,y)=>x.t[0]-y.t[0]).slice(0,n)}
 function filas(){
