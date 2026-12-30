@@ -39,6 +39,9 @@ const BOM={
   '2027-01-05':{epic:['Abre às 10h, uma hora mais tarde que na primeira visita.']},
   '2027-01-06':{ep:['Em 2026, 6 de janeiro foi mais calmo que a média no EPCOT.']}};
 const bom=(d,k)=>(BOM[d]?.[k]||[]).map(x=>x.replace(/^!/,'')),alertaBom=()=>[1,2].map(i=>dia(Date.now()+i*24*HR)).flatMap(d=>(plano(d)?.ks||[]).flatMap(k=>(BOM[d]?.[k]||[]).filter(x=>x[0]==='!').map(x=>[d,k,x.slice(1)])));
-const boaSaber=(d,k)=>{const l=bom(d,k);return l.length?`<div class="cd bs"><b>Bom saber</b>${l.length>1?`<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(l[0])}</p>`}</div>`:''};
+const friozinho=(d,k)=>{ // o que vestir: a hora da catraca é a mais fria do dia
+  const x=clima?.d?.[d],c=chegada(k,d);if(!x||!c||x[2]>12)return'';const t=clima.h?.[`${d}T${String(Math.floor(c.h)).padStart(2,'0')}`]?.[0]??x[2];if(t>14)return'';
+  return`Faz ${t}° na chegada e no máximo ${x[1]}° no dia: levem casaco${t<=8?', luva e gorro':''}.`};
+const boaSaber=(d,k)=>{const l=[friozinho(d,k),...bom(d,k)].filter(Boolean);return l.length?`<div class="cd bs"><b>Bom saber</b>${l.length>1?`<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(l[0])}</p>`}</div>`:''};
 // se a hora do almoço passar (ou a fome vier antes), qual é a outra hora boa?
 const outraHora=(k,d,h)=>{const m=almoco(k,d);if(!m)return'';const c=Math.min(m.h,m.alt),t=Math.max(m.h,m.alt);return h<12.5?`Se passar da hora, só depois das ${hh(t)}.`:`Se a fome vier antes, vão até as ${hh(c+.25)}.`};

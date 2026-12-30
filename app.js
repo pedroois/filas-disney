@@ -5,7 +5,7 @@ document.addEventListener('click',e=>{if(e.isTrusted&&quando(e)-toque2[0]<500&&M
 const quando=e=>Math.abs(e.timeStamp-performance.now())<3e3?e.timeStamp:performance.now(); // a hora do toque de verdade, não a hora em que o celular conseguiu atender
 let hojeAberto=dia(),ocupado=false,tToast=0,mudo=-1e9; // até a hora "mudo", o segundo toque de um toque duplo não faz nada
 if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)$('meta[name=viewport]').content+=',maximum-scale=1'; // só no iPhone, onde o zoom com os dedos continua funcionando
-function toast(m,ms=4200){const a=$('#aviso');a.textContent=m;a.hidden=false;if(a.showPopover){a.popover='manual';if(a.matches(':popover-open'))a.hidePopover();a.showPopover()}a.style.animation='none';a.offsetWidth;a.style.animation='';clearTimeout(tToast);tToast=setTimeout(()=>{if(a.popover&&a.matches(':popover-open'))a.hidePopover();a.hidden=true},ms)}
+function toast(m,ms=4200){const a=$('#aviso');a.textContent=m;a.hidden=false;if(a.showPopover){a.popover='manual';if(a.matches(':popover-open'))a.hidePopover();a.showPopover()}a.style.animation='none';a.offsetWidth;a.style.animation='';clearTimeout(tToast);a.onclick=()=>{if(a.popover&&a.matches(':popover-open'))a.hidePopover();a.hidden=true};tToast=setTimeout(a.onclick,ms)} // ele cobre os botões do topo: um toque nele fecha
 function desenha(){
   if(!K)return;ajustaK();descansa();document.body.className=aba+(K==='uni'?' uni':'');$$('main>section').forEach(s=>s.classList.toggle('on',s.id==='t-'+aba));
   $('#tabs').innerHTML=[['filas','Filas'],['mapa','Mapa'],['roteiro','Cronograma'],['comer','Comer'],['hoje','Hoje']].map(([v,t])=>`<button data-tab="${v}" aria-pressed="${v===aba}">${sv({roteiro:'rota',comer:'garfo'}[v]||v,'')}${t}</button>`).join('');
@@ -23,7 +23,7 @@ async function atualiza(tap){
   if(tap&&novaVersao)return renova();
   if(ocupado&&!tap)return;const k=K,j=k==='uni';if(!DD[k])return abre(k);ocupado=true;$('#go').classList.add('gira');(j?Promise.all(GRUPO.map(agenda)):agenda(k)).then(()=>K===k&&desenha());
   if(deu&&!vigia&&velho())localiza(true);
-  try{await(j?vivoJ():vivo(k));if(K!==k)return;caiu=false;$('#msg').textContent=avisoJ();desenha();alertas();const ou=Object.keys(DD).find(x=>x!==k&&!(j&&GRUPO.includes(x))&&Object.keys(avisos).some(i=>DD[x].by[i]));if(ou)vivo(ou).then(alertas,()=>{});if(tap)toast('Tempos atualizados.',1800);(j?emCada(historico):historico(k)).then(x=>x&&K===k&&desenha());tempo().then(x=>x&&desenha());setTimeout(()=>(j?emCada(diasQueFaltam):diasQueFaltam(k)).then(n=>n&&K===k&&desenha()),2500)}
+  try{await(j?vivoJ():vivo(k));if(K!==k)return;caiu=false;$('#msg').textContent=avisoJ();desenha();alertas();const ou=Object.keys(DD).find(x=>x!==k&&!(j&&GRUPO.includes(x))&&Object.keys(avisos).some(i=>DD[x].by[i]));if(ou)vivo(ou).then(alertas,()=>{});if(tap)toast('Tempos atualizados.',1800);(j?emCada(historico):historico(k)).then(x=>x&&K===k&&desenha());tempo().then(x=>x&&desenha());setTimeout(()=>(j?emCada(diasQueFaltam):diasQueFaltam(k)).then(n=>{if(n){antesR=null;if(K===k)desenha()}}),2500)}
   catch{caiu=true;if(K===k)relogio();if(K===k)$('#msg').textContent=tap||!L?'Não consegui buscar os tempos. Veja o sinal e tente de novo.':''}
   finally{ocupado=false;if(K===k)$('#go').classList.remove('gira');else if(DD[K])atualiza()}}
 const achaR=id=>{const o=O.find(o=>o.id===id);if(o)return o;for(const x in DD)if(x!==K&&DD[x].by[id]&&LL[x]){const q=LL[x].q[id];return q&&{...DD[x].by[id],w:q.w,on:q.s==='OPERATING'}}};

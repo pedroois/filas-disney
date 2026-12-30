@@ -31,7 +31,7 @@ const comGui=r=>r.h>=0&&r.h<=gui,calmo=r=>r.m.includes('b');
 
 /* ficha do parque */
 function prepara(j,k){
-  j.k=k;j.R=j.r.map((x,i)=>({i,k,id:x[0],n:x[1],a:x[2],t:x[3],e:x[4],h:x[5],m:x[6],d:x[7],la:x[8],lo:x[9],o:x[10],oq:x[11]||'',cr:x[12]||'',es:x[13]||3,ra:x[14]||0}));
+  j.k=k;j.R=j.r.map((x,i)=>({i,k,id:x[0],n:x[1],a:x[2],t:x[3],e:x[4],h:x[5],m:x[6],d:x[7],la:x[8],lo:x[9],o:x[10],oq:x[11]||'',cr:x[12]||'',es:x[13]||3,ra:x[14]||0,mo:x[3]==='ag'&&x[6].includes('m')?/encharc|molha muito/.test(x[12]||'')?2:1:0})); // mo: 1 molha, 2 encharca
   j.by=Object.fromEntries(j.R.map(r=>[r.id,r]));j.C=j.c.map(x=>({id:x[0],n:x[1],a:x[2],t:x[3],d:x[4],la:x[5],lo:x[6]}));
   j.G=(j.g||[]).map((x,i)=>({id:'*'+x[0]+i,g:x[0],c:x[1],n:x[2],a:x[3],la:x[4],lo:x[5],d:x[6],pe:x[7],pr:x[8],ate:x[9],onde:x[10],talvez:x[11]&1,perto:x[11]&2})); // pretzel doce (p) e chocolate quente (c)
   const n=j.R.length;j.anda=(a,b)=>{if(a===b)return 0;if(a>b)[a,b]=[b,a];return j.w[a*n-a*(a+1)/2+b-a-1]*10};
@@ -125,7 +125,7 @@ function estuda(r){
   else if(ec>=20&&b[0]<=o.w*.65){o.kind='later';o.tip=`Perto das ${o.low[1]}h deve cair para ${uns(o.low[0])}.`}
   else{o.kind='ok';o.tip=o.g>=1.25?`Acima do ${com}.`:q.f?`Dentro do ${com}.`:`Normal para este horário (${tm(o.ref)}).`}
   // vale a pena: o quanto é imperdível, menos o tempo de fila e o que se ganha esperando; shows e personagens vêm depois
-  const p=aPe(r);o.nota=o.w*.02+Math.max(0,o.w-60)*.005+(o.low?Math.max(0,o.w-o.low[0])*.014:0)+lim(o.tr/200,-.1,.1)-MERITO(r)+(LEVES.has(r.t)?.8:0)+(p===null?0:Math.min(.5,p/30))+(K==='uni'?idaJ(r.k):0);return o}
+  const p=aPe(r);o.nota=o.w*.02+Math.max(0,o.w-60)*.005+(o.low?Math.max(0,o.w-o.low[0])*.014:0)+lim(o.tr/200,-.1,.1)-MERITO(r)+(LEVES.has(r.t)?.8:0)+(p===null?0:Math.min(.5,p/30))+(K==='uni'?idaJ(r.k):0)+(gela(r)?1.6:0);return o}
 const KIND={now:'Vá agora',ok:'Pode ir',later:'Melhor depois'};
 
 /* distância */
@@ -153,6 +153,13 @@ function hojeEm(id,x,s=serie(id)){const t=(inicioDia(dia())+(x-7)*HR)/6e4;let v=
 const DIG=1.5,LOTA=[[10.5,5],[11,8],[11.5,15],[12,25],[12.5,30],[13,30],[13.5,22],[14,14],[14.5,8],[15,5],[17,8],[17.5,15],[18,24],[18.5,28],[19,26],[19.5,18],[20,10],[21,5]];
 const lota=h=>{const n=LOTA.findIndex(x=>x[0]>h);if(n<1)return n?LOTA.at(-1)[1]:LOTA[0][1];const[a,b]=[LOTA[n-1],LOTA[n]];return a[1]+(b[1]-a[1])*(h-a[0])/(b[0]-a[0])};
 
+/* frio: sair molhado num dia de 15 graus não é passeio */
+const grau=d=>clima?.d?.[d]?.[1]??null, // a máxima prevista do dia
+  gelado=(r,d)=>{const g=grau(d);return!!r.mo&&g!==null&&g<(r.mo>1?20:15)}, // nem na hora mais quente
+  solR=(r,d)=>{const g=grau(d);return r.mo&&g!==null&&g<25?[11,16.5]:null}, // em dia fresco, só no meio do dia
+  friaR=(r,d,ja)=>gelado(r,d)||!!ja&&!!solR(r,d)&&hora(Date.now())>16.5,
+  gela=r=>!!r.mo&&!!clima&&Date.now()-clima.at<3*HR&&Math.min(clima.t,clima.s)<(r.mo>1?18:13); // agora mesmo
+
 /* cronograma: testa muitas ordens e fica com a que rende mais */
 // ids: {id: 1 normal, 2 não abro mão, 3 só entra na digestão}
 // o: ini, fim, folga (h depois de fechar), vivo, come ([[hora, nome]]), leve (até que horas só vale calmo), de (de onde sai)
@@ -163,7 +170,7 @@ const abreR=r=>{const q=L?.q[r.id],h=q?.hr?hora(q.hr[0]):r.de||0;return q?.s==='
   fechaR=r=>{const q=L?.q[r.id]?.hr;return q?hora(q[1]-6e4)+1/60:r.ate??99}; // hora do próprio brinquedo: oficial hoje; nos outros dias, a que se viu
 const abertoAs=(r,x)=>x>=abreR(r)-.02&&x<=fechaR(r)-.05;
 function planeja(ids,o){
-  const vale=o.vale||VALE,come=o.come||[],N=Object.keys(ids).map(id=>D.by[id]).filter(Boolean),t0=o.vivo?(L?hora(L.at):o.ini):null,L0=o.feixe||(N.length>12?120:200),mem={},custo=w=>w*.009+Math.max(0,w-40)*.012,obj=e=>e.v-e.z-(e.t-o.ini)*CANSA; // ficar mais tarde só para esperar também cansa
+  const vale=o.vale||VALE,come=o.come||[],N=Object.keys(ids).map(id=>D.by[id]).filter(Boolean),J=N.map(r=>o.sol?.(r)||null),t0=o.vivo?(L?hora(L.at):o.ini):null,L0=o.feixe||(N.length>12?120:200),mem={},custo=w=>w*.009+Math.max(0,w-40)*.012,obj=e=>e.v-e.z-(e.t-o.ini)*CANSA; // ficar mais tarde só para esperar também cansa
   const esp=(r,x)=>{const c=r.i+'|'+Math.round(x*12);return mem[c]??=(()=>{const p=previsto(r,x,t0);return p===null?15:Math.max(3,p)})()};
   const e0={t:o.ini,u:o.de,v:0,x:0n,p:0,l:o.leve||0,f:0,z:0,q:0};
   // meia hora de folga, quando tudo está cheio
@@ -171,10 +178,12 @@ function planeja(ids,o){
   // do ponto em que se está até sair do próximo brinquedo; a refeição entra sozinha quando chega a hora
   const segue=(e,n)=>{const r=N[n],bit=1n<<BigInt(n),pr=o.prim&&!e.x;if(e.x&bit||pr&&r.id!==o.prim)return null;
     let t=e.t,l=e.l,p=e.p,at=0,z=null;if(!pr&&p<come.length&&t>=come[p][0]-.1){z={t,nome:come[p][1]};at=Math.max(0,t-come[p][0])*.8;t+=.75+lota(t)/60;l=t+DIG;p++}
-    const m=e.u==null?(dentro()?metros(eu,r)*1.35:330):D.anda(e.u,r.i),c0=t+m/65/60,cal=calmo(r);let ch=c0,w=esp(r,ch);if(!cal&&!pr){for(let y=0;y<2&&ch+w/60<l;y++){ch=l-w/60;w=esp(r,ch)}ch=Math.max(ch,l-w/60)} // a fila também conta como digestão
+    const m=e.u==null?(dentro()?metros(eu,r)*1.35:330):D.anda(e.u,r.i),c0=t+m/65/60,cal=calmo(r);let ch=!pr&&c0<t0+.25&&t0>=abreR(r)&&L?.q[r.id]?.s==='CLOSED'?t0+.25:c0,w=esp(r,ch); // ainda fechado logo depois da hora: conta como quem abre em uns 15 min
+    if(!cal&&!pr){for(let y=0;y<2&&ch+w/60<l;y++){ch=l-w/60;w=esp(r,ch)}ch=Math.max(ch,l-w/60)} // a fila também conta como digestão
     if(o.nao&&!pr&&ch<o.nao[1]&&ch+(w+DURA[r.t])/60>o.nao[0]){ch=o.nao[1];w=esp(r,ch)} // a hora dos fogos fica livre
+    const mol=J[n]&&!pr&&(ch<J[n][0]||ch>J[n][1]),fr=J[n]&&!pr?Math.max(0,ch-15,12.5-ch)*.35:0;if(mol&&ids[r.id]!==2)return null; // o que encharca, só nas horas mais quentes, e de preferência das 12h30 às 15h
     const emb=ch+w/60,F=pr&&o.ate||o.fim;if(ch>F-.08||emb>F+(o.folga||0)||!abertoAs(r,ch))return null;
-    return{t:emb+DURA[r.t]/60+RESPIRO,u:r.i,x:e.x|bit,p,l,q:e.q,f:e.f+w,z:e.z+custo(w)+at+(ch-c0)*.5,v:e.v+(o.antes===r.id&&!e.x?.15:0)+(pr?9:ids[r.id]===2?5:ids[r.id]===3?ch<l?(.24+VALOR[r.es]*.25)*(fui.has(r.id)||jaVai.has(r.id)?.6:1):-9:vale(r)),a:e,n:{r,i:n,t:ch,w:Math.round(w),m:Math.round(m),c:ch<l,z,emb,l}}};
+    return{t:emb+DURA[r.t]/60+RESPIRO,u:r.i,x:e.x|bit,p,l,q:e.q,f:e.f+w,z:e.z+custo(w)+at+(ch-c0)*.5,v:e.v-Math.min(1.2,fr)+(o.antes===r.id&&!e.x?.15:0)+(pr?9:ids[r.id]===2?5:ids[r.id]===3?ch<l?(.24+VALOR[r.es]*.25)*(fui.has(r.id)||jaVai.has(r.id)?.6:1):-9:vale(r)),a:e,n:{r,i:n,t:ch,w:Math.round(w),m:Math.round(m),c:ch<l,z,emb,l}}};
   // ajuste fino: põe, tira, troca e muda de lugar (um ou dois seguidos) enquanto o dia melhora
   const ordem=e=>{const s=[];for(;e?.n;e=e.a)s.unshift(e.n.i);return s},testa=s=>{let e=e0,b=e0;for(const n of s){e=n<0?pausa(e):segue(e,n);if(!e)return null;if(obj(e)>obj(b))b=e}return b};
   const afina=m=>{const tenta=q=>{const e=testa(q);if(e&&obj(e)>obj(m)+.01){m=e;return true}return false};
