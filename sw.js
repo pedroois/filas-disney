@@ -1,13 +1,14 @@
 // Guarda o app no celular: abre na hora, mesmo com sinal ruim, e troca de versão sozinho e por inteiro.
-const V='41',C='filas-orlando-'+V,LETRAS='filas-letras-1',
+const V='42',C='filas-orlando-'+V,LETRAS='filas-letras-1',
   CASCA=['./','app.css','parques.js','arte.js','icones.js','mapa.js','base.js','telas.js','dirce.js','hora.js','roteiro.js','juntos.js','abas.js','app.js'],
   RESTO=['epic','usf','ioa','mk','ep','hs','ak','sw'].flatMap(k=>[`dados/${k}.json`,`mapas/${k}.json`]),
   FONTES=['figtree','berkshire','caesar','comfortaa','federo','grenze','lilita','limelight','macondo','metamorphous','righteous','sansita'].map(f=>`letras/${f}.woff2`);
 const pega=u=>fetch(`${u}?v=${V}`,{cache:'reload'}).then(r=>{if(!r.ok)throw Error(u);return r}); // a versão no endereço fura qualquer cópia velha no caminho
 addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>Promise.all(CASCA.map(async u=>c.put(u,await pega(u))))).then(()=>skipWaiting())));
-addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('filas-orlando-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
-let enchendo;const enche=()=>enchendo??=(async()=>{const c=await caches.open(C),l=await caches.open(LETRAS);
-  for(const u of RESTO)if(!await c.match(u))await pega(u).then(r=>c.put(u,r)).catch(()=>{});
+addEventListener('activate',e=>e.waitUntil(clients.claim()));
+let enchendo;const enche=()=>enchendo??=(async()=>{const c=await caches.open(C),l=await caches.open(LETRAS);let falta=0;
+  for(const u of RESTO)if(!await c.match(u))await pega(u).then(r=>c.put(u,r)).catch(()=>{falta=1});
+  if(!falta)for(const x of await caches.keys())if(x.startsWith('filas-orlando-')&&x!==C)await caches.delete(x); // a versão anterior só sai quando os dados e mapas novos já estão guardados
   for(const u of FONTES)if(!await l.match(u))await l.add(u).catch(()=>{})})(); // o resto vem depois, sem atrapalhar a abertura
 addEventListener('fetch',e=>{
   const q=e.request,u=new URL(q.url),p=u.pathname;if(q.method!=='GET')return;
@@ -17,6 +18,7 @@ addEventListener('fetch',e=>{
   if(q.mode==='navigate'&&/(\/|\.html)$/.test(p))return e.respondWith(acha(C,'./').then(r=>r||fetch(q)));
   if(/\.(js|css)$/.test(p))return e.respondWith(acha(C).then(r=>r||fetch(q)));
   if(/\/letras\//.test(p))return e.respondWith(acha(LETRAS).then(r=>r||fetch(q).then(guarda(LETRAS))));
-  if(/\/mapas\//.test(p))return e.respondWith(acha(C).then(r=>r||fetch(q).then(guarda(C))));
+  const velho=()=>caches.match(u.origin+p,{ignoreSearch:true}); // o da versão anterior, se o sinal caiu no meio da troca
+  if(/\/mapas\//.test(p))return e.respondWith(acha(C).then(r=>r||fetch(q).then(guarda(C)).catch(x=>velho().then(r=>{if(r)return r;throw x}))));
   const rede=fetch(q,{cache:'no-cache'}).then(guarda(C));
-  e.respondWith(Promise.race([rede,new Promise((_,n)=>setTimeout(n,3000))]).catch(()=>acha(C).then(r=>r||rede)))});
+  e.respondWith(Promise.race([rede,new Promise((_,n)=>setTimeout(n,3000))]).catch(()=>acha(C).then(r=>r||velho()).then(r=>r||rede)))});

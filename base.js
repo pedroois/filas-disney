@@ -9,6 +9,7 @@ const fmt=(o,l='pt-BR')=>{const f=new Intl.DateTimeFormat(l,{timeZone:TZ,...o});
 const hm0=fmt({hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),hm=t=>hm0(t).replace(/^0(?=\d:)/,''),iso=fmt({year:'numeric',month:'2-digit',day:'2-digit'},'sv-SE');
 const HR=36e5,dia=(t=Date.now())=>iso(t-4*HR); // o dia do parque só vira às 4h da manhã
 const hora=t=>{const[a,b]=hm(t).split(':'),h=+a+b/60;return h<4?h+24:h};
+const crase=s=>(/^1:/.test(s)?'à ':'às ')+s;
 const hh=x=>{const m=Math.round(x*60);return`${Math.floor(m/60)%24}:${String(m%60).padStart(2,'0')}`};
 const lim=(x,a,b)=>Math.max(a,Math.min(b,x)),r5=x=>Math.round(x/5)*5,media=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
 const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);const n=a.length;return n?n%2?a[n>>1]:(a[n/2-1]+a[n/2])/2:null};
