@@ -127,7 +127,7 @@ function dicas(){
   const up=O.filter(o=>o.on&&o.w!==null),I=[],add=(m,t,p)=>I.push([p,`<li class="li">${m}<p>${t}</p></li>`]),b=o=>md(K,o.id,o.a),P=PARQUES[K],T=up.filter(o=>quer(o.id)).sort((a,b)=>a.tr-b.tr),lo=T[0],hi=T.at(-1),rf=up.filter(o=>o.ref&&o.pop>=10),n=hora(Date.now()),C=chuvaHoje();
   if(clima&&C){const c=C.c||C.r,ja=c&&c[0]-Date.now()<6e4,f=x=>(fechado()?O:up).filter(o=>!feito(o.id)&&quer(o.id)&&o.m.includes(x)&&o.pop>=20).sort((a,b)=>b.pop-a.pop).slice(0,2).map(o=>o.n);
     I.push([0,`<li class="li tm">${tempoI(clima.c)}<strong>${Math.round(clima.t)}°</strong><p><b>${CEU(clima.c)[1]}${Math.abs(clima.s-clima.t)>=3?`, sensação de ${Math.round(clima.s)}°`:''}.</b> ${c?`${c[3]>=95?'Trovoada':'Chuva'} provável ${ja?'nesta hora':`perto das ${+hm(c[0]).slice(0,2)}h`} (${c[2]}%). ${!ja&&f('e').length?`Faça antes: ${esc(junta(f('e')))}.`:''}`:fechado()?'':'Sem chuva à vista até fechar.'}</p></li>`])}
-  const at=Date.now()-(L?.at||0)<9e5;
+  const at=Date.now()-(L?.at||0)<9e5&&!fechado();
   const mv=at&&rf.length>4?movimento():null,mu=mv?.hoje.at(-1),mn=mu&&ponto(mv.md,mu[0]);
   if(mn&&!fechado()){const g=mu[1]/Math.max(5,mn)-1,q=Math.round(Math.abs(g)*100);add(md(K,'_'),q<8?'<b>Movimento normal</b> para este horário.':`<b>Filas ${q}% ${g>0?'maiores':'menores'}</b> que o normal deste horário.`,1)}
   const ba=$('#areas').dataset.boa;if(ba&&at)add(md(K,ba),`<b>Melhor área agora: ${P.areas[ba][0]}.</b> Está abaixo do movimento normal.`,5);

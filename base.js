@@ -154,7 +154,8 @@ const lota=h=>{const n=LOTA.findIndex(x=>x[0]>h);if(n<1)return n?LOTA.at(-1)[1]:
 let jaVai=new Set; // o que já está no plano de um dia anterior da viagem
 const VALOR=[0,.3,.6,1.05,1.8,2.9],REP=[0,.2,.25,.35,.5,.6],rep=r=>fui.has(r.id)?REP[r.es]:1,VALE0=r=>(VALOR[r.es]+r.pop/250)*rep(r),MERITO=r=>([0,.35,.65,1.05,1.7,2.4][r.es]+r.pop/250)*rep(r),VALE=r=>VALE0(r)*(jaVai.has(r.id)&&!fui.has(r.id)?REP[r.es]+.1:1), // imperdível vale quase dez vezes um de criança pequena; repetir vale menos
   CANSA=.15,RESPIRO=5/60; // 5 min por brinquedo para sair, juntar todo mundo e pegar a mochila
-const abreR=r=>{const q=L?.q[r.id]?.hr;return q?hora(q[0]):r.de||0},fechaR=r=>{const q=L?.q[r.id]?.hr;return q?hora(q[1]-6e4)+1/60:r.ate??99}; // hora do próprio brinquedo: oficial hoje; nos outros dias, a que se viu
+const abreR=r=>{const q=L?.q[r.id],h=q?.hr?hora(q.hr[0]):r.de||0;return q?.s==='OPERATING'?Math.min(h,hora(L.at)):h}, // já ligado antes da hora: é a entrada antecipada
+  fechaR=r=>{const q=L?.q[r.id]?.hr;return q?hora(q[1]-6e4)+1/60:r.ate??99}; // hora do próprio brinquedo: oficial hoje; nos outros dias, a que se viu
 const abertoAs=(r,x)=>x>=abreR(r)-.02&&x<=fechaR(r)-.05;
 function planeja(ids,o){
   const vale=o.vale||VALE,come=o.come||[],N=Object.keys(ids).map(id=>D.by[id]).filter(Boolean),t0=o.vivo?(L?hora(L.at):o.ini):null,L0=o.feixe||(N.length>12?120:200),mem={},custo=w=>w*.009+Math.max(0,w-40)*.012,obj=e=>e.v-e.z-(e.t-o.ini)*CANSA; // ficar mais tarde só para esperar também cansa
