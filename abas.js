@@ -44,7 +44,7 @@ const emRumo=()=>rumo&&rumo.k===K?rumo:null;
 async function caminho(id){
   const i=item(id)||(rumo?.id===id&&{x:rumo,n:rumo.n});if(!i)return;const k=K,vz=++vezC,ok=await localiza();if(!ok||K!==k||vz!==vezC)return;
   if(!dentro()){toast('Você está fora do parque. Abrindo o caminho no Google Maps.');location.href=`https://www.google.com/maps/dir/?api=1&destination=${i.x.la},${i.x.lo}`;return}
-  rumo={k:K,id,la:i.x.la,lo:i.x.lo,n:i.n,ini:Date.now()};guia();acompanha(true)}
+  rumo={k:K,id,la:i.x.la,lo:i.x.lo,n:i.n,ini:Date.now()};guia();acompanha(true);mudo=performance.now()+450} // o cartão acabou de mudar: um segundo toque não abre o que apareceu embaixo do dedo
 function fimRumo(){rumo=null;ls.set('rumo',null);if(Mapa.d)Mapa.rota(null);descansa()}
 function guia(){ // cartão pequeno: para onde vão e quanto falta
   const r=rumo,i=item(r.id),el=$('#cartao');alvoM=r.id;el.hidden=false;
@@ -57,22 +57,23 @@ function acompanha(ini){ // a cada posição nova a linha sai de onde a pessoa e
   const a=Mapa.xy(eu.la,eu.lo),q=Mapa.xy(r.la,r.lo),n=Date.now(),H=(r.h||[]).filter(h=>n-h[2]<6e4),u=H.at(-1);if(!u||Math.hypot(a[0]-u[0],a[1]-u[1])>4)H.push([...a,n]);r.h=H;
   let c=r.p&&!ini?Mapa.corta(r.p,a):null,novo=!c;
   if(c){const g=Math.max(0,Math.min(50,eu.p)-8),fora=eu.p<=80&&(c.d>15+g*.9||c.d>9+g*.8&&c.d-Mapa.longe(a)>7+g*.7);if(!fora)r.f=0;else if(!r.f){r.f=1;r.t0=n}else r.f++;
-    novo=fora&&(c.d>45||r.f>2||r.f>1&&n-r.t0>3500)&&n-(r.nv||0)>4e3;if(novo)r.nv=n}
+    novo=fora&&(c.d>45||r.f>2||r.f>1&&n-r.t0>3500||n-(r.vt||0)<1e4)&&n-(r.nv||0)>4e3;if(novo){r.nv=n;r.vt=0}}
   if(novo){const v=[...H].reverse().find(h=>Math.hypot(a[0]-h[0],a[1]-h[1])>12),x=Mapa.acha(a,q,v&&[a[0]-v[0],a[1]-v[1]]),[y,z]=x.p.slice(-2);r.p=x.p;r.pf=Math.hypot(y[0]-z[0],y[1]-z[1]);r.f=0;c=Mapa.corta(r.p,a)}
   r.m=c.m;const falta=c.m-r.pf;r.f0??=falta;if(falta>35||falta<r.f0-10||n-r.ini>2e4)r.longe=1;
   r.c=r.longe&&(falta<=15||Math.hypot(a[0]-q[0],a[1]-q[1])<=20)?(r.c||0)+1:0; // uma leitura ruim do GPS não vale como chegada
   if(r.c>=(eu.p<=30?3:15)){const id=r.id,nome=r.n;fimRumo();if(alvoM===id)cartao(id);return toast(`Vocês chegaram: ${nome}.`,6e3)}
   Mapa.rota(c.p);if($('#cartao').hidden||alvoM===r.id&&$('#cartao [data-rota]'))guia();else dizGuia();olha(c,novo);
   if(!r.sv||n-r.sv>8e3){r.sv=n;ls.set('rumo',{k:r.k,id:r.id,la:r.la,lo:r.lo,n:r.n,at:n})}}
+const folgaG=()=>[innerHeight<480?56:112,74,50+(innerWidth<760?Math.max($('#cartao').offsetHeight,emRumo()?75:0):0),40]; // deixa livre o lugar do cartão, também o do caminho, que volta logo
 function olha(c,novo){ // mantém a pessoa e o resto do caminho na tela, sem brigar com o dedo
-  const r=rumo;if(aba!=='mapa'||alvoM!==r.id)return;const m=$('#mapa'),W=m.clientWidth,H=m.clientHeight,e=$('#cartao').offsetHeight,lado=innerWidth>=760,F=[H<330?56:$('#sub').hidden?112:152,lado?H<330?515:466:60,lado?24:e+34,40],P=c.p.map(p=>Mapa.tela(...p)),[x,y]=P[0],fora=x<34||x>W-54||y<F[0]-56||y>H-e-30;
+  const r=rumo;if(aba!=='mapa'||alvoM!==r.id)return;const m=$('#mapa'),W=m.clientWidth,H=m.clientHeight,e=$('#cartao').offsetHeight,lado=innerWidth>=760,F=[H<330?56:$('#sub').hidden?112:152,lado?W-$('#cartao').offsetLeft+14:60,lado?24:e+34,40],P=c.p.map(p=>Mapa.tela(...p)),[x,y]=P[0],fora=x<34||x>W-54||y<F[0]-56||y>H-e-30;
   if(r.cola&&Mapa.dedo<=r.cola){if(Math.abs(x-W/2)>W*.2||Math.abs(y-(H-e)/2)>H*.18)Mapa.voa(c.p[0][0],c.p[0][1]+e/2/Mapa.v.s,Mapa.v.s,500);return} // tocou na mira: o mapa anda junto
   if(Mapa.dedo>r.ini){if(fora&&Date.now()-Mapa.dedo>8e3)Mapa.voa(c.p[0][0],c.p[0][1]+e/2/Mapa.v.s,Mapa.v.s,500);return} // mexeu com o dedo: só volta se a pessoa sair da tela
   const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),g=Math.max((Math.max(...xs)-Math.min(...xs))/(W-100),(Math.max(...ys)-Math.min(...ys))/(H-F[0]-F[2]));
   if(novo||fora||g>1.1||g<.5&&Mapa.v.s<3)Mapa.cabe(c.p,600,F)}
 document.addEventListener('visibilitychange',()=>{ // o iPhone para o GPS com a tela apagada: ao voltar, liga de novo
   if(document.hidden)return;if(rumo&&Date.now()-(rumo.sv||rumo.ini||0)>60*6e4){fimRumo();if(K&&mapaK===K)cartao(null)}
-  if(rumo)rumo.f=2; // andou com a tela apagada: a primeira posição fora da linha já recalcula
+  if(rumo)rumo.vt=Date.now(); // andou com a tela apagada: nos primeiros 10 s, a primeira posição fora da linha já recalcula
   if(vigia){navigator.geolocation.clearWatch(vigia);vigia=0;if(rumo||aba==='mapa')localiza(true)}});
 function localiza(silencio){ // só pede a posição quando a pessoa toca
   if(!navigator.geolocation){if(!silencio)toast('Este navegador não informa a localização.');return Promise.resolve(false)}

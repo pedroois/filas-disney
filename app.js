@@ -1,5 +1,6 @@
 // Liga tudo: abre no parque do dia, atualiza sozinho e responde aos toques.
 'use strict';
+const quando=e=>Math.abs(e.timeStamp-performance.now())<3e3?e.timeStamp:performance.now(); // a hora do toque de verdade, não a hora em que o celular conseguiu atender
 let hojeAberto=dia(),ocupado=false,tToast=0,mudo=-1e9; // até a hora "mudo", o segundo toque de um toque duplo não faz nada
 if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)$('meta[name=viewport]').content+=',maximum-scale=1'; // só no iPhone, onde o zoom com os dedos continua funcionando
 function toast(m,ms=4200){const a=$('#aviso');a.textContent=m;a.hidden=false;if(a.showPopover){a.popover='manual';if(a.matches(':popover-open'))a.hidePopover();a.showPopover()}a.style.animation='none';a.offsetWidth;a.style.animation='';clearTimeout(tToast);tToast=setTimeout(()=>{if(a.popover&&a.matches(':popover-open'))a.hidePopover();a.hidden=true},ms)}
@@ -35,7 +36,7 @@ const topoM=()=>{$('main').scrollTop=0};
 function vai(a){if(a==='roteiro'){diaR=modoR=parteR=parqR='';marcando=null;montando=comendo=false}if(a!==aba){aba=a;tudo=comT=lotT=montando=false;comido=0;desenha();topoM()}else{topoM();if(a==='roteiro')roteiro()}if(a==='mapa')posso().then(s=>s&&localiza(true));if(a==='comer'||a==='roteiro')posso().then(s=>s&&velho()&&localiza(true));if(a==='hoje'&&seg==='viagem')horarios()}
 async function horarios(){const ks=[...new Set(Object.keys({...VIAGEM,...ls.get('plano',{})}).filter(d=>d>=dia()).flatMap(d=>plano(d).ks))].filter(k=>!SS[k]||!DD[k]);if(ks.length){await Promise.all(ks.flatMap(k=>[agenda(k),carrega(k)]));if(aba==='hoje'&&seg==='viagem')desenha();if(K)reescolhe()}}
 document.addEventListener('click',async e=>{
-  const b=e.target.closest('button');if(performance.now()<mudo)return;if(e.target.id==='dlg')return $('#dlg').close();if(!b)return;const s=b.dataset,tem=x=>x in s,dlg=$('#dlg');
+  const b=e.target.closest('button');if(quando(e)<mudo)return;if(e.target.id==='dlg')return $('#dlg').close();if(!b)return;const s=b.dataset,tem=x=>x in s,dlg=$('#dlg');
   if(b.id==='go')return atualiza(true);if(b.id==='troca'){escolha();return Promise.all(Object.keys(PARQUES).map(agenda)).then(()=>reescolhe())}
   if(tem('dirce'))return dirce(s.dirce);if(tem('piada'))return piada();if(tem('foto'))return fotoDirce();if(tem('trocad'))return escolha();
   if(tem('parque'))return abre(s.parque,true);if(tem('fecha'))return $('#escolha').hidden=true;if(tem('close'))return dlg.close();
@@ -46,14 +47,14 @@ document.addEventListener('click',async e=>{
   if(tem('naoq')){const id=s.naoq,nao=quer(id),n=Object.values(DD).map(j=>j.by[id]).find(Boolean)?.n||'O brinquedo';naoQuero(id,nao,!nao);if(dlg.open)dlg.close();desenha();mudo=performance.now()+350;setTimeout(()=>{mudo=performance.now()+350});return toast(nao?`${n} fica fora do cronograma.`:`${n} pode entrar no cronograma de novo.`,3e3)}
   if(tem('nomapa')){dlg.close();const c=D.C.find(c=>c.id===s.nomapa);cam=new Set(s.nomapa[0]==='*'?['c',s.nomapa.slice(0,2)]:[...cam,c?'c':D.by[s.nomapa]?'b':'s']);if(aba!=='mapa'){aba='mapa';desenha();await mapa()}else mapa();return cartao(s.nomapa)}
   if(tem('semlugar'))return toast('Não achamos o ponto exato deste quiosque. Procure o nome no mapa oficial do parque.');
-  if(tem('gmapa')){cam=new Set(['c','*'+s.gmapa]);aba='mapa';desenha();await mapa();Mapa.mexe();return Mapa.cabe(gostos(s.gmapa).filter(g=>g.la).map(g=>Mapa.xy(g.la,g.lo)),500,[112,74,50,40])}
+  if(tem('gmapa')){cam=new Set(['c','*'+s.gmapa]);aba='mapa';desenha();await mapa();Mapa.mexe();return Mapa.cabe(gostos(s.gmapa).filter(g=>g.la).map(g=>Mapa.xy(g.la,g.lo)),500,folgaG())}
   if(tem('more')){if(!s.more)return;ficha(s.more);if(!dlg.open)dlg.showModal();return}
   if(tem('dia')){fichaDia(s.dia);dlg.showModal();const ks=plano(s.dia).ks;if(ks.some(k=>!SS[k]||!DD[k]))Promise.all(ks.flatMap(k=>[agenda(k),carrega(k)])).then(()=>dlg.open&&!dlg.dataset.id&&$('#p-d')?.dataset.d===s.dia&&fichaDia(s.dia));return}
   if(tem('diar')){if(dlg.open)dlg.close();diaR=s.diar;modoR='melhor';parteR=parqR='';montando=false;if(aba!=='roteiro'){aba='roteiro';desenha()}else roteiro();topoM();return $(`.dias [data-diar="${diaR}"]`)?.scrollIntoView({inline:'center',block:'nearest'})}
   if(tem('av')){const a=$('#alvo'),id=dlg.dataset.id;if(!a.hidden){const v=a.dataset.v=lim(+a.dataset.v+ +s.av,5,240);a.textContent=tm(v);if(avisos[id]>0){avisos[id]=v;ls.set('avisos',avisos)}}return}
   if(tem('avisa')){if(b.classList.contains('on'))delete avisos[s.avisa];else{avisos[s.avisa]=+$('#alvo').dataset.v;toast('Combinado! O aviso funciona com o app aberto na tela.')}ls.set('avisos',avisos);ls.set('avdia',dia());return desenha()}
   if(tem('cam')){cam.has(s.cam)?cam.delete(s.cam):cam.add(s.cam);if(s.cam==='c'){cam.delete('*p');cam.delete('*c')}ls.set('camadas',[...cam].filter(x=>x[0]!=='*'));b.setAttribute('aria-pressed',cam.has(s.cam));sub();return pinos()}
-  if(tem('so')){const x='*'+s.so,on=cam.has(x);cam.delete('*p');cam.delete('*c');if(!on)cam.add(x);if($('#cartao').hidden===false)cartao(null);sub();pinos();if(!on)Mapa.mexe();return on||Mapa.cabe(gostos(s.so).filter(g=>g.la).map(g=>Mapa.xy(g.la,g.lo)),500,[112,74,50,40])}
+  if(tem('so')){const x='*'+s.so,on=cam.has(x);cam.delete('*p');cam.delete('*c');if(!on)cam.add(x);if($('#cartao').hidden===false)cartao(null);sub();pinos();if(!on)Mapa.mexe();return on||Mapa.cabe(gostos(s.so).filter(g=>g.la).map(g=>Mapa.xy(g.la,g.lo)),500,folgaG())}
   if(tem('z')){if(s.z!=='eu'&&!(rumo?.cola&&Mapa.dedo<=rumo.cola&&s.z!=='tudo'))Mapa.mexe();if(s.z==='mais')Mapa.zoom(1.6);else if(s.z==='menos')Mapa.zoom(.625);else if(s.z==='tudo')Mapa.tudo(500,FOLGA);else{b.classList.add('on');if(await localiza()){if(dentro()){const[x,y]=Mapa.xy(eu.la,eu.lo);Mapa.voa(x,y,Math.max(1.8,Mapa.v.s),600);if(emRumo())rumo.cola=Date.now()}else toast('Você está fora deste parque agora.')}else b.classList.remove('on')}return}
   if(tem('pino'))return cartao(s.pino);if(tem('cartao')){vezC++;return cartao(null)}if(tem('rota')){mudo=performance.now()+400;return caminho(s.rota)}if(tem('para')){mudo=performance.now()+400;vezC++;fimRumo();return cartao(null)}
   const rb=diaR?plano(diaR).ks[0]:plan?.A||K,rk=()=>parqR||rb,rd=diaR||dia(),ja_=!!plan?.ja&&!diaR,grava=(r,k=rk())=>{const v=ls.get(rotK(k,rd,ja_),null)||ls.get(rotK(k,rd),null);if(!r.auto&&v?.sel&&!v.auto)for(const i in v.sel)if(!quer(i))r.sel[i]??=v.sel[i];ls.set(rotK(k,rd,ja_),r)}; // o que não querem fica guardado, com a ★, para voltar igual
