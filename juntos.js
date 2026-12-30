@@ -23,7 +23,7 @@ function une(){ // uma ficha só com os três; a "área" de cada brinquedo passa
   return UN=j}
 function leJunto(){const l=lidosJ().map(leJ);return l.length?{at:Math.min(...l.map(x=>x.at)),q:Object.assign({},...l.map(x=>x.q)),co:Object.assign({},...l.map(x=>x.co)),sh:l.flatMap(x=>x.sh)}:null}
 async function vivoJ(){
-  const r=await Promise.allSettled(GRUPO.map(async k=>{if(!DD[k]&&!await carrega(k))throw Error(k);await vivo(k);if(K==='uni'&&(!L||Date.now()-L.at>3e5))desenha()}));if(!r.some(x=>x.status==='fulfilled'))throw Error('vazio');
+  const t0=Date.now(),z=setTimeout(()=>K==='uni'&&D&&desenha(),1500),r=await Promise.allSettled(GRUPO.map(async k=>{if(!DD[k]&&!await carrega(k))throw Error(k);await vivo(k);if(K==='uni'&&(!(L&&D?.ks.includes(k))||Date.now()-t0>1500))desenha()}));clearTimeout(z);if(!r.some(x=>x.status==='fulfilled'))throw Error('vazio');
   foraJ=GRUPO.filter(k=>!DD[k]||!LL[k]||Date.now()-LL[k].at>6e5);if(K!=='uni')return L;
   for(const k of GRUPO)if(LL[k]&&Date.now()-LL[k].at<6e4){L=LL[k];guarda()}D=une();return L=leJunto()}
 const avisoJ=()=>K==='uni'&&foraJ.length?`Sem as filas do ${junta(foraJ.map(k=>PARQUES[k].curto))} por enquanto.`:'';
@@ -45,7 +45,7 @@ function sinalJ(){
   if(eu&&Date.now()-eu.at<20*6e4){const m=GRUPO.filter(k=>DD[k]).map(k=>[perto(k)-(k===K?60:0),k]).sort((a,b)=>a[0]-b[0])[0];if(m&&m[0]<350)v.push([eu.at,m[1]])}
   return v.sort((a,b)=>b[0]-a[0])[0]?.[1]||null}
 const doDiaJ=(d=dia())=>(plano(d)?.ks||[]).filter(k=>GRUPO.includes(k)),pertoJ=()=>{const s=sinalJ();if(s)return[s];const p=doDiaJ();return p.length>1&&hora(Date.now())<14.5?[p[0]]:p}; // sem sinal nenhum, vale o plano do dia: de manhã, o primeiro parque
-const ondeJ=()=>{const v=k=>DD[k]&&GRUPO.includes(k);return v(baseJ)?baseJ:rumo&&v(rumo.k)?rumo.k:sinalJ()||doDiaJ().find(v)||GRUPO.find(v)||'usf'};
+const aindaJ=k=>{const o=expediente(k);return!o||Date.now()<o[1]},ondeJ=()=>{const v=k=>DD[k]&&GRUPO.includes(k);if(v(baseJ))return baseJ;if(rumo&&v(rumo.k))return rumo.k;const s=sinalJ(),l=doDiaJ().filter(v),a=l.find(aindaJ);return s&&(!a||aindaJ(s))?s:a||l[0]||GRUPO.find(v)||'usf'}; // um parque fecha antes do outro: vale o que ainda está aberto
 const idaJ=k=>!aquiJ.length||aquiJ.includes(k)?0:k==='epic'||aquiJ.every(x=>x==='epic')?2.5:.4; // trocar de parque também custa: uns 10 min a pé entre Universal e Islands, uns 45 de ônibus ou carro até o Epic
 const fechouJ=k=>{const o=expediente(k);return K==='uni'&&!!o&&Date.now()>o[1]&&!fechado()}; // o Universal fecha antes do Islands
 const daqui=o=>K!=='uni'||idaJ(o.k)<1&&!fechouJ(o.k),emJ=()=>K==='uni'?` em ${junta(D.ks.filter(k=>idaJ(k)<1).map(k=>PARQUES[k].curto))}`:''; // as dicas falam só dos parques em que dá para ir agora

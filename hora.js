@@ -25,8 +25,8 @@ function melhorHora(k,d,de,ate,peso=()=>0){const{o}=custoComer(k,d);let b=null;f
 function almoco(k,d){if(!DD[k]||!horario(DD[k],d))return null;return lembra('a'+chaveD(k,d),()=>{
   const a=melhorHora(k,d,10.75,11.75,fome),b=melhorHora(k,d,13.75,15,fome);if(!a||!b)return null;const cedo=a[1]<=b[1]+4,h=cedo?a[0]:b[0];
   return{h,alt:cedo?b[0]:a[0],cedo,fim:h+.75+lota(h)/60+DIG}})}
-function jantares(k,d,desde=0){if(!DD[k]||!horario(DD[k],d))return[];const F=horario(DD[k],d)[1]; // antes do pico das 18h30 ou depois dele
-  return[[17.25,18.25],[19.5,20.75]].map(([a,b])=>melhorHora(k,d,Math.max(a,desde),Math.min(b,F-1.25))?.[0]).filter(Boolean)}
+function jantares(k,d,desde=0,ate=99){if(!DD[k]||!horario(DD[k],d))return[];const F=horario(DD[k],d)[1]; // antes do pico das 18h30 ou depois dele
+  return[[17.25,18.25],[19.5,20.75]].map(([a,b])=>melhorHora(k,d,Math.max(a,desde),Math.min(b,F-1.25,ate))?.[0]).filter(Boolean)}
 const penaR=al=>al.reduce((s,[t,n])=>s+(n==='Almoço'?t>13?(t-13)*.25:t<11.25?(11.25-t)*.3:0:t<18?(18-t)*.15:t>20?(t-20)*.2:0),0); // o quanto a hora de comer incomoda, na conta do dia
 
 /* bom saber de cada dia da viagem, conferido em fontes em 29/12. O que começa com ! aparece também nas dicas dos dias anteriores */
