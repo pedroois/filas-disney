@@ -1,21 +1,20 @@
-// Universal, Islands e Epic como um lugar só: as filas dos três numa lista e a troca rápida de um para o outro.
+// Universal e Islands como um lugar só: as filas dos dois numa lista e a troca rápida de um para o outro.
 'use strict';
-const GRUPO=['usf','ioa','epic'],daUni=k=>k==='uni'||GRUPO.includes(k);
-Object.defineProperty(PARQUES,'uni',{value:{nome:'Universal + Epic',curto:'Tudo',f:'Righteous',lema:'Universal, Islands e Epic numa lista só',ceu:['#150b40','#5a2f9c','#f08a5a'],c:'#5b3fb0',
+const GRUPO=['usf','ioa'],daUni=k=>k==='uni'||GRUPO.includes(k);
+Object.defineProperty(PARQUES,'uni',{value:{nome:'Universal + Islands',curto:'Tudo',f:'Righteous',lema:'Os dois parques numa lista só',ceu:['#150b40','#5a2f9c','#f08a5a'],c:'#5b3fb0',
   areas:Object.fromEntries(GRUPO.map(k=>[k,[PARQUES[k].nome,PARQUES[k].curto,PARQUES[k].c]]))}}); // não entra nas listas de parques: só existe como "Tudo"
 const LOGOJ=`<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="17" cy="28" r="11.500" stroke="#fff6e0" stroke-width="4"/><circle cx="31" cy="28" r="11.500" stroke="#ffd257" stroke-width="4"/><path d="M24 18.900a11.500 11.500 0 0 1 4.300 7.100" stroke="#fff6e0" stroke-width="4"/>${S(24,8.5,7)}</svg>`;
-SCENE.uni=`<defs><radialGradient id="jp"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#bfe6ff"/><stop offset=".72" stop-color="#4f7dff" stop-opacity=".85"/><stop offset="1" stop-color="#1b2f9c" stop-opacity=".9"/></radialGradient><linearGradient id="jo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#f3bf4e"/><stop offset="1" stop-color="#b9781c"/></linearGradient><linearGradient id="jl" x1="1" x2="0"><stop offset="0" stop-color="#fff3b8" stop-opacity=".8"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></linearGradient><linearGradient id="jb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient></defs>
+SCENE.uni=`<defs><linearGradient id="jl" x1="1" x2="0"><stop offset="0" stop-color="#fff3b8" stop-opacity=".8"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></linearGradient><linearGradient id="jb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient></defs>
 <g fill="#fff">${stars(38,8)}</g><path class="hz" fill="url(#jb)" d="M262 150 226-10h40zM300 150l58-168h36z"/>
 <path fill="#3a1c74" d="M120 150v-30h16v-16h14v24h12V92h6v-9h12v9h6v36h10V80h5V66l5-12 5 12v14h5v44h12V96h20v24h8V78h7V62h10v16h7v52h10v-26h18v20h12V90h16v36h14v-18h16v42z"/><g fill="#ffd257"><path d="M172 98h3v5h-3zM172 110h3v5h-3zM219 104h3v5h-3zM226 112h3v5h-3zM246 86h3v5h-3zM246 98h3v5h-3zM300 112h3v5h-3zM372 118h3v5h-3zM380 126h3v5h-3z"/></g>
-<path class="hz" fill="url(#jl)" d="M238 57 60 30v48z"/><path fill="#f7ead0" d="M228 122l4-52h16l4 52z"/><path fill="#d1502f" d="M230 98l1-12h18l1 12zM229 118l1-10h20l1 10z"/><path fill="#1c0b44" d="M226 70h28v-5h-28zM230 65V53h20v12z"/><path fill="#fff3b8" class="tw" d="M233 63h14v-9h-14z"/><path fill="#d1502f" d="M227 53q13-17 26 0z"/>
-<circle cx="325" cy="92" r="37" fill="url(#jp)"/><path d="M325 69c16 2 23 18 16 32s-28 14-33 0 7-25 17-21 11 18 2 21" fill="none" stroke="#fff" stroke-width="2" opacity=".85" stroke-linecap="round"/><circle cx="325" cy="92" r="40" fill="none" stroke="url(#jo)" stroke-width="7.500"/><circle cx="325" cy="92" r="46" fill="none" stroke="#ffe6a3" stroke-width="1.400"/>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return`<circle cx="${(325+Math.cos(a)*40).toFixed(1)}" cy="${(92+Math.sin(a)*40).toFixed(1)}" r="2" fill="#24398f"/>`}).join('')}${S(325,46,8)}
+<g transform="translate(88 0)"><path class="hz" fill="url(#jl)" d="M238 57 60 30v48z"/><path fill="#f7ead0" d="M228 122l4-52h16l4 52z"/><path fill="#d1502f" d="M230 98l1-12h18l1 12zM229 118l1-10h20l1 10z"/><path fill="#1c0b44" d="M226 70h28v-5h-28zM230 65V53h20v12z"/><path fill="#fff3b8" class="tw" d="M233 63h14v-9h-14z"/><path fill="#d1502f" d="M227 53q13-17 26 0z"/></g>
 <path fill="#0fa3a0" d="M0 150v-16q16-9 32 0t32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0v16z"/><path fill="#0b7a80" d="M0 150v-7q16-9 32 0t32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0v7z"/><path fill="#fff8e2" d="M276 130v-19l14 19zM273 130v-13l-9 13z"/><path fill="#7a3f1c" d="M261 132h32l-6 7h-20z"/>`;
 
 /* todos: a pessoa escolheu "Tudo". Como cada parque tem o seu mapa e o seu cronograma, essas duas abas mostram um deles por vez */
 let UN=null,todos=false,baseJ=null,aquiJ=[],foraJ=[];const LC={}; // baseJ: o parque escolhido nessas abas; aquiJ: onde a família está; foraJ: parques sem leitura recente
 const leJ=k=>LL[k]||LC[k]||null,umSo=()=>aba==='mapa'||aba==='roteiro',lidosJ=()=>GRUPO.filter(k=>DD[k]&&leJ(k)&&!foraJ.includes(k));
 Object.defineProperty(DD,'uni',{get:()=>UN||une()});
-function une(){ // uma ficha só com os três; a "área" de cada brinquedo passa a ser o parque
+function une(){ // uma ficha só com os dois; a "área" de cada brinquedo passa a ser o parque
   const ks=(lidosJ().length?lidosJ():GRUPO.filter(k=>DD[k])).sort((a,b)=>aquiJ.includes(b)-aquiJ.includes(a));if(!ks.length)return UN=null; // primeiro o parque em que a família está
   const ds=ks.map(k=>DD[k].ds).reduce((a,b)=>a.filter(d=>b.includes(d))),j={k:'uni',ks,ds,R:[],by:{},C:[],G:[],s:{},sk:{}};
   for(const k of ks){const x=DD[k];for(const r of x.R){const q={...r,a:k,a0:r.a,ps:ds.map(d=>r.ps[x.ds.indexOf(d)])};j.R.push(q);j.by[r.id]=q}
@@ -46,19 +45,19 @@ function sinalJ(){
   return v.sort((a,b)=>b[0]-a[0])[0]?.[1]||null}
 const doDiaJ=(d=dia())=>(plano(d)?.ks||[]).filter(k=>GRUPO.includes(k)),pertoJ=()=>{const s=sinalJ();if(s)return[s];const p=doDiaJ();return p.length>1&&hora(Date.now())<14.5?[p[0]]:p}; // sem sinal nenhum, vale o plano do dia: de manhã, o primeiro parque
 const aindaJ=k=>{const o=expediente(k);return!o||Date.now()<o[1]},ondeJ=()=>{const v=k=>DD[k]&&GRUPO.includes(k);if(v(baseJ))return baseJ;if(rumo&&v(rumo.k))return rumo.k;const s=sinalJ(),l=doDiaJ().filter(v),a=l.find(aindaJ);return s&&(!a||aindaJ(s))?s:a||l[0]||GRUPO.find(v)||'usf'}; // um parque fecha antes do outro: vale o que ainda está aberto
-const idaJ=k=>!aquiJ.length||aquiJ.includes(k)?0:k==='epic'||aquiJ.every(x=>x==='epic')?2.5:.4; // trocar de parque também custa: uns 10 min a pé entre Universal e Islands, uns 45 de ônibus ou carro até o Epic
+const idaJ=k=>!aquiJ.length||aquiJ.includes(k)?0:.4; // trocar de parque também custa: uns 10 min a pé
 const fechouJ=k=>{const o=expediente(k);return K==='uni'&&!!o&&Date.now()>o[1]&&!fechado()}; // o Universal fecha antes do Islands
-const daqui=o=>K!=='uni'||idaJ(o.k)<1&&!fechouJ(o.k),emJ=()=>K==='uni'?` em ${junta(D.ks.filter(k=>idaJ(k)<1).map(k=>PARQUES[k].curto))}`:''; // as dicas falam só dos parques em que dá para ir agora
+const daqui=o=>K!=='uni'||!fechouJ(o.k),emJ=()=>K==='uni'?` em ${junta(D.ks.map(k=>PARQUES[k].curto))}`:''; // as dicas falam só do parque que ainda está aberto
 const umNome=l=>l.filter((o,i)=>l.findIndex(x=>x.n===o.n)===i); // o Hogwarts Express e a Ollivanders existem nos dois parques
 const nomeJ=o=>K==='uni'&&D.R.some(r=>r.id!==o.id&&r.n===o.n)?`${o.n} do ${PARQUES[o.k].curto}`:o.n; // dois parques têm um brinquedo com esse nome
 const passaH=(a,b)=>a==='epic'||b==='epic'?.75:.25,passaT=(a,b)=>a==='epic'||b==='epic'?'uns 45 min ao todo, no ônibus grátis entre os parques ou de carro':'uns 10 min a pé, ou de Hogwarts Express';
-const donoJ=id=>id.includes('@')?id.split('@')[1]:D?.by[id]?.k||D?.C.find(c=>c.id===id)?.k||D?.sk?.[id]||ondeJ(); // de qual dos três é esse lugar
+const donoJ=id=>id.includes('@')?id.split('@')[1]:D?.by[id]?.k||D?.C.find(c=>c.id===id)?.k||D?.sk?.[id]||ondeJ(); // de qual dos dois é esse lugar
 const donoR=id=>K!=='uni'&&D?.by[id]?K:Object.keys(DD).find(k=>DD[k].by[id])||K;
 async function vaiPara(k,foram){if(foram&&GRUPO.includes(k))ls.set('onde',{k,dia:dia(),at:Date.now()});if(!todos||!GRUPO.includes(k))return abre(k,true);baseJ=k;plan=null;desenha();topoM()} // foram: a família passou para lá; sem isso, é só para espiar
 function aberturaJ(){ // por onde começar amanhã (ou daqui a pouco), no parque do dia
   const o=expediente('uni'),am=dia(Date.now()+24*HR),d=o&&Date.now()>o[1]&&expediente('uni',am)?am:dia(),p=doDiaJ(d).filter(k=>DD[k]),ks=p.length?p:d!==dia()&&plano(d)?.ks.length?[]:[ondeJ()];if(!ks.length)return[]; // amanhã é dia de outro parque
   return ks.every(k=>DD[k]&&horario(DD[k],d))?cronograma(ks,d,false).P.filter(x=>x.tp==='b'&&D.by[x.r.id]).map(x=>({...x,r:D.by[x.r.id]})):[]}
-function pintaJ(){ // a fileira do alto: Tudo, Universal, Islands e Epic
+function pintaJ(){ // a fileira do alto: Tudo, Universal e Islands
   const e=$('#juntos');e.hidden=!daUni(K);if(e.hidden)return;
   const ks=umSo()?GRUPO:['uni',...GRUPO];if(e.children.length!==ks.length)e.innerHTML=ks.map(k=>`<button data-junto="${k}">${PARQUES[k].curto}</button>`).join('');
   for(const b of e.children)b.setAttribute('aria-pressed',b.dataset.junto===K)}
