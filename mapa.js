@@ -113,7 +113,7 @@ function corta(r,[u,w]){ // o resto do caminho r a partir de onde a pessoa está
   let m=[1e9];for(let i=1;i<r.length;i++){const[x0,y0]=r[i-1],[x1,y1]=r[i],q=(x1-x0)**2+(y1-y0)**2,t=q?Math.max(0,Math.min(1,((u-x0)*(x1-x0)+(w-y0)*(y1-y0))/q)):0,X=x0+(x1-x0)*t,Y=y0+(y1-y0)*t,z=Math.hypot(X-u,Y-w);if(z<m[0]-.01)m=[z,i,[X,Y]]}
   const p=[[u,w],m[2],...r.slice(m[1])];let c=0;for(let i=1;i<p.length;i++)c+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return{d:m[0],p,m:c}}
 return{
-  monta(el,o={}){box=el;cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');pinos=document.createElement('div');pinos.className='pinos';box.append(cv,pinos);g=cv.getContext('2d');aoTocar=o.aoTocar||aoTocar;aoMover=o.aoMover||aoMover;gestos();new ResizeObserver(mede).observe(box);mede()},
+  monta(el,o={}){if(box)return;box=el;cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');pinos=document.createElement('div');pinos.className='pinos';box.append(cv,pinos);g=cv.getContext('2d');aoTocar=o.aoTocar||aoTocar;aoMover=o.aoMover||aoMover;gestos();new ResizeObserver(mede).observe(box);mede()},
   carrega(j,p,o={}){const P={};for(const k of['ilha','verde','mata','flor','areia','rocha','agua','rio','praca','ponte','via1','via2','via3','serv','trem','trk'])if(j[k])P[k]=new Path2D(j[k]);
     d={P,pred:j.pred.map(([a,h,s])=>({a,h,p:new Path2D(s)})),arv:soma(j.arv),wc:soma(j.wc),beber:soma(j.beber),nos:soma(j.nos),ar:j.ar,proj:j.proj,cx:j.cx,manchas:[]};
     pal=p;noite=!!o.noite;fonte=o.fonte||fonte;copas=(p.copas||['#4c9a4a','#3b8a4f','#6bb04f']).map((c,i)=>copa(c,(p.arvore||['bola'])[i%(p.arvore||['bola']).length]));

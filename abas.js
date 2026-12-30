@@ -6,11 +6,12 @@ let mapaK=null,cam=new Set(ls.get('camadas',['b'])),alvoM=null,PIN={},vigia=0,de
 const COMIDA={m:['Com mesa','#a33d2e'],r:['Balcão','#b8621b'],l:['Lanche','#a9731a'],d:['Doces','#b34377'],c:['Café','#7a5230'],b:['Bar','#6a4a9c']};
 async function mapa(){
   const k=K;if(!Mapa.d){Mapa.monta($('#mapa'),{aoTocar:()=>emRumo()&&alvoM===rumo.id||cartao(null)})}
-  if(mapaK!==k){let j;try{j=await busca(`mapas/${k}.json`)}catch{return toast('Não consegui abrir o mapa. Veja o sinal e tente de novo.')}if(K!==k||aba!=='mapa')return;
+  if(mapaK!==k){let j;try{j=await busca(`mapas/${k}.json`)}catch{return toast('Não consegui abrir o mapa. Veja o sinal e tente de novo.')}if(K!==k||aba!=='mapa')return;if(mapaK!==k){ // dois pedidos juntos não carregam duas vezes
     const P=PARQUES[k];Mapa.carrega(j,P.mapa,{noite:escuro(),fonte:P.f});mapaK=k;PIN={};alvoM=null;const g={};for(const r of D.R){[r.x,r.y]=Mapa.xy(r.la,r.lo);(g[r.a]||=[]).push(r)}
     const mc=D.R.filter(r=>r.a!=='con').map(r=>({x:r.x,y:r.y,r:75,c:cor(k,r.a)})),ro=Object.entries(g).filter(([a])=>a!=='con').map(([a,v])=>({t:P.areas[a][1],c:cor(k,a),x:[...v].sort((p,q)=>p.y-q.y)[0].x,y:Math.min(...v.map(q=>q.y)),dy:47,f:k==='epic'?EPICA[a][0]:undefined}));Mapa.areas(mc,ro);
     Promise.all([...new Set(ro.map(r=>r.f||P.f))].map(f=>document.fonts.load('20px '+f,'Aa'))).then(()=>mapaK===k&&Mapa.areas(mc,ro),()=>{});
-    Mapa.mede();Mapa.cabe(D.R.map(r=>[r.x,r.y]),0,[136,36,40,36]);if(emRumo()){guia();acompanha(true)}}
+    if(eu&&dentro()){const[x,y]=Mapa.xy(eu.la,eu.lo);Mapa.eu({x,y,p:Math.min(80,eu.p)})}else Mapa.eu(null);
+    Mapa.mede();Mapa.cabe(D.R.map(r=>[r.x,r.y]),0,[136,36,40,36]);if(emRumo()){guia();acompanha(true)}}}
   $('#camadas').innerHTML=[['b','Brinquedos'],['c','Comer'],['s','Shows'],['w','Banheiros'],['a','Água']].map(([v,t])=>`<button class="ch" data-cam="${v}" aria-pressed="${cam.has(v)}">${t}</button>`).join('');
   sub();pinos()}
 const soG=()=>['p','c'].filter(t=>cam.has('*'+t)&&gostos(t).length); // com um deles ligado, Comer mostra só quem vende
@@ -33,43 +34,46 @@ function item(id){const o=O.find(o=>o.id===id);if(o)return{t:'b',o,x:o,n:o.n,m:m
   const v=Mapa.d&&(id.startsWith('wc')?Mapa.d.wc:id.startsWith('ag')?Mapa.d.beber:[])[+id.slice(2)];if(v){const p=Mapa.d.proj;return{t:'w',x:{la:p[1]-v[1]/p[3],lo:p[0]+v[0]/p[2]},n:id[0]==='w'?'Banheiro':'Bebedouro',m:id[0]==='w'?'<span class="md_ wc" style="--k:#1f6fb8">WC</span>':mg('agua','#2a8fc0'),s:'',d:''}}}
 function cartao(id,rota){
   if(emRumo()&&(!id||id===rumo.id))return guia(); // quem está seguindo a linha não perde o caminho com um toque
-  alvoM=id;const el=$('#cartao'),i=id&&item(id);if(!i){el.hidden=true;Mapa.rota(null);alvoM=null;pinos();$('.md').style.bottom='';return}
+  alvoM=id;const el=$('#cartao'),i=id&&item(id);if(!i){el.hidden=true;Mapa.rota(null);alvoM=null;pinos();return}
   const p=aPe(i.x);el.hidden=false;el.innerHTML=`<div class="cb">${i.m}<div><b>${esc(i.n)}</b><span class="sub">${[i.s,i.d,p?`${p} min a pé`:''].filter(Boolean).map(esc).join(' · ')}</span>${i.e||''}</div><button class="x" data-cartao="" aria-label="Fechar">×</button></div><div class="bt"><button class="p" data-rota="${id}">Como chegar</button>${i.t==='b'?`<button data-more="${id}">Detalhes</button>`:''}</div>`;
-  pinos();$('.md').style.bottom=el.offsetHeight+18+'px';if(!rota){if(!emRumo())Mapa.rota(null);const[x,y]=Mapa.xy(i.x.la,i.x.lo);const m=$('#mapa'),s=Mapa.v.s,longe=Math.abs((x-Mapa.v.x)*s)>m.clientWidth/2-36||(y-Mapa.v.y)*s<70-m.clientHeight/2||(y-Mapa.v.y)*s>m.clientHeight/2-el.offsetHeight-24;if(s<1.1||longe)Mapa.voa(x,y+(s<1.1?40/1.5:40/s),Math.max(1.5,s),500)}}
+  pinos();if(!rota){if(!emRumo())Mapa.rota(null);const[x,y]=Mapa.xy(i.x.la,i.x.lo);const m=$('#mapa'),s=Mapa.v.s,longe=Math.abs((x-Mapa.v.x)*s)>m.clientWidth/2-36||(y-Mapa.v.y)*s<70-m.clientHeight/2||(y-Mapa.v.y)*s>m.clientHeight/2-el.offsetHeight-24;if(s<1.1||longe)Mapa.voa(x,y+(s<1.1?40/1.5:40/s),Math.max(1.5,s),500)}}
+new ResizeObserver(()=>{const h=$('#cartao').offsetHeight;$('.md').style.bottom=h&&innerWidth<760?h+18+'px':''}).observe($('#cartao')); // os botões do mapa ficam sempre acima do cartão
 /* caminho que acompanha quem anda, igual a um GPS: só acaba quando chega ou quando a pessoa manda parar */
-let rumo=null;
+let rumo=null,vezC=0; // vezC: um pedido de caminho mais novo, um "Já fui!" ou um "Não quero ir" cancela o que ainda esperava o GPS
 const emRumo=()=>rumo&&rumo.k===K?rumo:null;
 async function caminho(id){
-  const i=item(id)||(rumo?.id===id&&{x:rumo,n:rumo.n});if(!i)return;const ok=await localiza();if(!ok)return;
+  const i=item(id)||(rumo?.id===id&&{x:rumo,n:rumo.n});if(!i)return;const k=K,vz=++vezC,ok=await localiza();if(!ok||K!==k||vz!==vezC)return;
   if(!dentro()){toast('Você está fora do parque. Abrindo o caminho no Google Maps.');location.href=`https://www.google.com/maps/dir/?api=1&destination=${i.x.la},${i.x.lo}`;return}
   rumo={k:K,id,la:i.x.la,lo:i.x.lo,n:i.n,ini:Date.now()};guia();acompanha(true)}
 function fimRumo(){rumo=null;ls.set('rumo',null);if(Mapa.d)Mapa.rota(null);descansa()}
 function guia(){ // cartão pequeno: para onde vão e quanto falta
   const r=rumo,i=item(r.id),el=$('#cartao');alvoM=r.id;el.hidden=false;
   el.innerHTML=`<div class="cb">${i?.t==='b'?`<button class="gd" data-more="${r.id}" aria-label="Detalhes de ${esc(r.n)}">`:'<div class="gd">'}${i?.m||mg('garfo','#ff3d8b')}<span><b>${esc(r.n)}</b><span class="sub" id="g-s"></span></span>${i?.t==='b'?'</button>':'</div>'}${eu?'':`<button class="ch" data-rota="${r.id}">Continuar</button>`}<button class="ch" data-para="1">Parar</button></div>`;
-  dizGuia();pinos();$('.md').style.bottom=el.offsetHeight+18+'px'}
+  dizGuia();pinos()}
 function dizGuia(){const r=emRumo(),e=$('#g-s');if(!r||!e||alvoM!==r.id)return;const i=item(r.id),x=Date.now()-(r.nv||0)<7e3?'Caminho novo':i?.t==='b'?i.s:i?.d||i?.s||'';
   e.innerHTML=r.m==null?'Toque em Continuar para ver a linha.':`<b>${tm(Math.max(1,Math.round(r.m/65)))} a pé</b> (${Math.max(10,Math.round(r.m/10)*10)} m)${x?`<br>${esc(x)}`:''}`}
 function acompanha(ini){ // a cada posição nova a linha sai de onde a pessoa está; se ela pega outro caminho, a linha muda junto
   const r=emRumo();if(!r||!eu||mapaK!==K||!dentro())return;
   const a=Mapa.xy(eu.la,eu.lo),q=Mapa.xy(r.la,r.lo),n=Date.now(),H=(r.h||[]).filter(h=>n-h[2]<6e4),u=H.at(-1);if(!u||Math.hypot(a[0]-u[0],a[1]-u[1])>4)H.push([...a,n]);r.h=H;
   let c=r.p&&!ini?Mapa.corta(r.p,a):null,novo=!c;
-  if(c){const fora=eu.p<=80&&(c.d>15+Math.max(0,Math.min(50,eu.p)-10)*.7||c.d>9&&c.d-Mapa.longe(a)>7);if(!fora)r.f=0;else if(!r.f){r.f=1;r.t0=n}else r.f++;
+  if(c){const g=Math.max(0,Math.min(50,eu.p)-8),fora=eu.p<=80&&(c.d>15+g*.9||c.d>9+g*.8&&c.d-Mapa.longe(a)>7+g*.7);if(!fora)r.f=0;else if(!r.f){r.f=1;r.t0=n}else r.f++;
     novo=fora&&(c.d>45||r.f>2||r.f>1&&n-r.t0>3500)&&n-(r.nv||0)>4e3;if(novo)r.nv=n}
   if(novo){const v=[...H].reverse().find(h=>Math.hypot(a[0]-h[0],a[1]-h[1])>12),x=Mapa.acha(a,q,v&&[a[0]-v[0],a[1]-v[1]]),[y,z]=x.p.slice(-2);r.p=x.p;r.pf=Math.hypot(y[0]-z[0],y[1]-z[1]);r.f=0;c=Mapa.corta(r.p,a)}
-  r.m=c.m;const falta=c.m-r.pf;if(falta>35)r.longe=1;
-  if(r.longe&&(falta<=15||Math.hypot(a[0]-q[0],a[1]-q[1])<=20)){const id=r.id,nome=r.n;fimRumo();if(alvoM===id)cartao(id);return toast(`Vocês chegaram: ${nome}.`,6e3)}
+  r.m=c.m;const falta=c.m-r.pf;r.f0??=falta;if(falta>35||falta<r.f0-10||n-r.ini>2e4)r.longe=1;
+  r.c=r.longe&&(falta<=15||Math.hypot(a[0]-q[0],a[1]-q[1])<=20)?(r.c||0)+1:0; // uma leitura ruim do GPS não vale como chegada
+  if(r.c>=(eu.p<=30?3:15)){const id=r.id,nome=r.n;fimRumo();if(alvoM===id)cartao(id);return toast(`Vocês chegaram: ${nome}.`,6e3)}
   Mapa.rota(c.p);if($('#cartao').hidden||alvoM===r.id&&$('#cartao [data-rota]'))guia();else dizGuia();olha(c,novo);
   if(!r.sv||n-r.sv>8e3){r.sv=n;ls.set('rumo',{k:r.k,id:r.id,la:r.la,lo:r.lo,n:r.n,at:n})}}
 function olha(c,novo){ // mantém a pessoa e o resto do caminho na tela, sem brigar com o dedo
-  const r=rumo;if(aba!=='mapa'||alvoM!==r.id)return;const m=$('#mapa'),W=m.clientWidth,H=m.clientHeight,e=$('#cartao').offsetHeight,F=[$('#sub').hidden?112:152,60,e+34,40],P=c.p.map(p=>Mapa.tela(...p)),[x,y]=P[0],fora=x<34||x>W-54||y<F[0]-56||y>H-e-30;
+  const r=rumo;if(aba!=='mapa'||alvoM!==r.id)return;const m=$('#mapa'),W=m.clientWidth,H=m.clientHeight,e=$('#cartao').offsetHeight,lado=innerWidth>=760,F=[H<330?56:$('#sub').hidden?112:152,lado?H<330?515:466:60,lado?24:e+34,40],P=c.p.map(p=>Mapa.tela(...p)),[x,y]=P[0],fora=x<34||x>W-54||y<F[0]-56||y>H-e-30;
   if(r.cola&&Mapa.dedo<=r.cola){if(Math.abs(x-W/2)>W*.2||Math.abs(y-(H-e)/2)>H*.18)Mapa.voa(c.p[0][0],c.p[0][1]+e/2/Mapa.v.s,Mapa.v.s,500);return} // tocou na mira: o mapa anda junto
   if(Mapa.dedo>r.ini){if(fora&&Date.now()-Mapa.dedo>8e3)Mapa.voa(c.p[0][0],c.p[0][1]+e/2/Mapa.v.s,Mapa.v.s,500);return} // mexeu com o dedo: só volta se a pessoa sair da tela
   const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),g=Math.max((Math.max(...xs)-Math.min(...xs))/(W-100),(Math.max(...ys)-Math.min(...ys))/(H-F[0]-F[2]));
   if(novo||fora||g>1.1||g<.5&&Mapa.v.s<3)Mapa.cabe(c.p,600,F)}
 document.addEventListener('visibilitychange',()=>{ // o iPhone para o GPS com a tela apagada: ao voltar, liga de novo
-  if(document.hidden)return;if(rumo&&Date.now()-(rumo.sv||rumo.ini||0)>20*6e4){fimRumo();if(K&&mapaK===K)cartao(null)}
-  if(vigia&&(rumo||aba==='mapa')){navigator.geolocation.clearWatch(vigia);vigia=0;localiza(true)}});
+  if(document.hidden)return;if(rumo&&Date.now()-(rumo.sv||rumo.ini||0)>60*6e4){fimRumo();if(K&&mapaK===K)cartao(null)}
+  if(rumo)rumo.f=2; // andou com a tela apagada: a primeira posição fora da linha já recalcula
+  if(vigia){navigator.geolocation.clearWatch(vigia);vigia=0;if(rumo||aba==='mapa')localiza(true)}});
 function localiza(silencio){ // só pede a posição quando a pessoa toca
   if(!navigator.geolocation){if(!silencio)toast('Este navegador não informa a localização.');return Promise.resolve(false)}
   return new Promise(ok=>{let foi=0;const bom=p=>{deu=true;eu={la:p.coords.latitude,lo:p.coords.longitude,p:p.coords.accuracy,at:Date.now()};if(eu.p>500&&!dentro()){eu=null;if(!foi){foi=1;ok(false);if(!silencio)toast('O celular passou só a localização aproximada. Ligue a Localização Precisa nos ajustes.')}return}if(Mapa.d&&mapaK===K){const[x,y]=Mapa.xy(eu.la,eu.lo);Mapa.eu({x,y,p:Math.min(80,eu.p)});acompanha()}if(!foi){foi=1;ok(true);desenha()}},mau=e=>{if(!foi){foi=1;ok(false);if(!silencio)toast(e.code===1?'A localização está bloqueada. Libere nos ajustes do navegador para ver onde você está.':'Não consegui achar sua posição. Tente em um lugar mais aberto.')}};
@@ -131,7 +135,7 @@ function dicas(){
   if(at&&lo?.tr<=-10)add(b(lo),`<b>${esc(lo.n)} está caindo:</b> ${dePara(lo)} em 1&nbsp;hora.`,4);
   if(at&&hi?.tr>=10)add(b(hi),`<b>${esc(hi.n)} está subindo:</b> ${dePara(hi)} em 1&nbsp;hora.`,7);
   for(const o of at?up.filter(o=>o.volta&&quer(o.id)).slice(0,2):[])add(b(o),`<b>${esc(o.n)} reabriu perto das ${hm(o.volta)}.</b> Fila agora: ${tm(o.w)}.`,3);
-  const dn=O.filter(o=>o.q.s==='DOWN');if(at&&dn.length&&!fechado())add(b(dn[0]),`<b>${dn.length>1?'Parados':'Parado'} agora:</b> ${esc(junta(dn.slice(0,4).map(o=>o.n)))}.`,8);
+  const dn=O.filter(o=>o.q.s==='DOWN'&&quer(o.id));if(at&&dn.length&&!fechado())add(b(dn[0]),`<b>${dn.length>1?'Parados':'Parado'} agora:</b> ${esc(junta(dn.slice(0,4).map(o=>o.n)))}.`,8);
   const nt=up.filter(o=>o.kind==='later'&&!feito(o.id)&&quer(o.id)).sort((a,b)=>(b.w-b.low[0])-(a.w-a.low[0])).slice(0,2);if(at&&nt.length)add(b(nt[0]),`<b>Deixe para mais tarde:</b> ${esc(junta(nt.map(o=>`${o.n} (às ${o.low[1]}h, ${uns(o.low[0])})`)))}.`,6);
   const ex0=expediente();if(fechado()&&(ex0?Date.now()<ex0[0]||Date.now()>ex0[1]:L)){const m=abertura().slice(0,3).map(x=>x.r);if(m.length)add(b(m[0]),`<b>Na abertura, comece por ${esc(m[0].n)}</b>${m[1]?`, depois ${esc(junta(m.slice(1).map(r=>r.n)))}`:''}. É quando a fila deles mais compensa.`,1)}
   const am=dia(Date.now()+24*HR),pa=plano(am),ca=pa?.ks[0]&&(n>=17||fechado())&&chegada(pa.ks[0],am);if(pa?.ks[0]&&n>=17&&!ca&&!r0['a'+am]){r0['a'+am]=1;Promise.all([agenda(pa.ks[0]),carrega(pa.ks[0])]).then(()=>aba==='hoje'&&seg==='dicas'&&desenha())}if(ca)add(md(pa.ks[0],'_'),`<b>Amanhã, ${esc(junta(pa.ks.map(k=>PARQUES[k].curto)))}:</b> cheguem às ${hh(ca.h)}. Abre às ${hh(ca.ab)}.`,1.5);

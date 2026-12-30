@@ -128,7 +128,7 @@ const KIND={now:'Vá agora',ok:'Pode ir',later:'Melhor depois'};
 
 /* distância */
 const metros=(a,b)=>{const y=(a.la-b.la)*111320,x=(a.lo-b.lo)*111320*Math.cos(a.la*Math.PI/180);return Math.hypot(x,y)};
-const dentro=()=>eu&&D&&Math.min(...D.R.map(r=>metros(eu,r)))<350;
+const dentro=()=>eu&&D&&[...D.R,...D.C].some(r=>metros(eu,r)<350);
 const aPe=x=>dentro()?Math.max(1,Math.round(metros(eu,x)*1.35/65)):null; // minutos
 
 /* o padrão se repete? compara cada dia com a mediana dos outros */
