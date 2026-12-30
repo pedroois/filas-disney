@@ -1,3 +1,6 @@
+// iPhone com iOS 15 e Android antigo não têm estas duas funções
+if(!AbortSignal.timeout)AbortSignal.timeout=ms=>{const c=new AbortController;setTimeout(()=>c.abort(),ms);return c.signal};
+if(![].toSpliced)Object.defineProperty(Array.prototype,'toSpliced',{value(...a){const c=[...this];c.splice(...a);return c}});
 // Identidade de cada parque: cores, letra, áreas e paleta do mapa.
 const PARQUES={
 epic:{id:'12dbb85b-265f-44e6-bccf-f1faa17211fc',nome:'Epic Universe',curto:'Epic',f:'Federo',lema:'Portais entre as estrelas',ceu:['#0a1440','#1b3a96','#4a6fd8'],c:'#2a4fc0',
