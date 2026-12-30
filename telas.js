@@ -42,7 +42,7 @@ function pinta(){
 function cabeTitulo(){const h=$('.t h1');let z=innerWidth>760?34:25;h.style.fontSize=z+'px';while(z>12&&h.scrollWidth>h.clientWidth)h.style.fontSize=--z+'px'}
 function relogio(){
   const p=[],uj=K==='uni'?aquiJ.filter(k=>expediente(k)&&!fechouJ(k)).sort((a,b)=>expediente(a)[1]-expediente(b)[1])[0]:'',o=expediente(uj||K);if(L){const m=Math.floor((Date.now()-L.at)/6e4);p.push(caiu&&m>1?`Sem sinal · filas das ${hm(L.at)}`:m<2?`Filas das ${hm(L.at)}`:m<60?`Filas de ${m} min atrás`:`Filas das ${hm(L.at)}, desatualizadas`)}else p.push(caiu?'Sem sinal':'Buscando os tempos…');
-  if(o&&L&&Date.now()<o[0]&&fechado()){const c=chegada(K==='uni'?ondeJ():K,dia());if(c&&hora(Date.now())<c.h+.05)p[0]=`na catraca às ${hh(c.h)}`}
+  if(o&&L&&Date.now()<o[0]&&fechado()){const c=chegada(K==='uni'?ondeJ():K,dia()),v=vindo();if(v?.t)p[0]=`na catraca às ${hh(v.t)}`;else if(c&&hora(Date.now())<c.h+.05)p[0]=`na catraca às ${hh(c.h)}`}
   if(o){const n=Date.now();p.push(n<o[0]?`abre às ${hm(o[0])}`:n<o[1]?`${caiu?'':uj?PARQUES[uj].curto+' ':'aberto '}até ${uj?hm(o[1]).replace(':00','h'):hm(o[1])}`:'fechado agora')}
   if(!caiu&&clima&&Date.now()-clima.at<72e5)p.push(Math.round(clima.t)+'°');$('#quando').textContent=p.join(' · ')}
 

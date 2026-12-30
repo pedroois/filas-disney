@@ -20,10 +20,11 @@ function custoComer(k,d){return lembra('c'+chaveD(k,d),()=>noDia(k,d,([I,F])=>{
   for(let x=I+.25;x<F-.25;x+=.25){const v=G.map(r=>ponto(r.md,x)).filter(y=>y!==null);if(v.length)C.push([x,media(v)])}
   const m=media(C.map(c=>c[1]))||0,o={};for(let h=10.75;h<=Math.min(21.25,F-1);h+=.25){const v=C.filter(c=>c[0]>=h&&c[0]<h+.75+DIG).map(c=>c[1]);o[h]=lota(h)-2*((v.length?media(v):m)-m)}
   return{o,I,F}}))}
+// a família almoça das 12h30 em diante (ALM): na hora, com o restaurante mais cheio, ou depois do pico
 const fome=h=>h<11.25?(11.25-h)*12:h>13?(h-13)*14:0; // comer cedo ou tarde demais também custa
 function melhorHora(k,d,de,ate,peso=()=>0){const{o}=custoComer(k,d);let b=null;for(const x in o){const h=+x;if(h<de||h>ate)continue;const v=o[x]+peso(h);if(!b||v<b[1]-.01)b=[h,v]}return b}
 function almoco(k,d){if(!DD[k]||!horario(DD[k],d))return null;return lembra('a'+chaveD(k,d),()=>{
-  const a=melhorHora(k,d,10.75,11.75,fome),b=melhorHora(k,d,13.75,15,fome);if(!a||!b)return null;const cedo=a[1]<=b[1]+4,h=cedo?a[0]:b[0];
+  const a=melhorHora(k,d,ALM,13.25,fome),b=melhorHora(k,d,13.75,15,fome);if(!a||!b)return null;const cedo=a[1]<=b[1]+4,h=cedo?a[0]:b[0];
   return{h,alt:cedo?b[0]:a[0],cedo,fim:h+.75+lota(h)/60+DIG}})}
 function jantares(k,d,desde=0,ate=99){if(!DD[k]||!horario(DD[k],d))return[];const F=horario(DD[k],d)[1]; // antes do pico das 18h30 ou depois dele
   return[[17.25,18.25],[19.5,20.75]].map(([a,b])=>melhorHora(k,d,Math.max(a,desde),Math.min(b,F-1.25,ate))?.[0]).filter(Boolean)}
@@ -44,4 +45,4 @@ const friozinho=(d,k)=>{ // o que vestir: a hora da catraca é a mais fria do di
   return`Faz ${t}° na chegada e no máximo ${x[1]}° no dia: levem casaco${t<=8?', luva e gorro':''}.`};
 const boaSaber=(d,k)=>{const l=[friozinho(d,k),...bom(d,k)].filter(Boolean);return l.length?`<div class="cd bs"><b>Bom saber</b>${l.length>1?`<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(l[0])}</p>`}</div>`:''};
 // se a hora do almoço passar (ou a fome vier antes), qual é a outra hora boa?
-const outraHora=(k,d,h)=>{const m=almoco(k,d);if(!m)return'';const c=Math.min(m.h,m.alt),t=Math.max(m.h,m.alt);return h<12.5?`Se passar da hora, só depois das ${hh(t)}.`:`Se a fome vier antes, vão até as ${hh(c+.25)}.`};
+const outraHora=(k,d,h)=>{const m=almoco(k,d);if(!m)return'';const hj=d===dia();return h<13.5?`Se passar da hora, só depois das ${hh(Math.max(m.h,m.alt))}.`:hj&&vindo(k)?.i>ALM?'':hj&&hora(Date.now())>=ALM?'Se a fome vier antes, podem ir já.':`Se a fome vier antes, dá para ir a partir das ${hh(ALM)}, com mais espera.`};

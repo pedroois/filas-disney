@@ -41,7 +41,8 @@ function ajustaK(){ // roda antes de desenhar a tela
   if(mudou&&D&&(!L||Date.now()-L.at>9e4))setTimeout(()=>atualiza())}
 /* onde a família está: pelo sinal mais novo entre o GPS e o último "Já fui!" de hoje */
 function sinalJ(){
-  const v=[],u=ls.get('onde',null);if(u?.dia===dia()&&DD[u.k]&&GRUPO.includes(u.k)&&Date.now()-u.at<3*HR)v.push([u.at,u.k]);
+  const v=[],u=ls.get('onde',null),c=chegaram();if(c?.at&&!combinou(c.k)&&DD[c.k]&&GRUPO.includes(c.k)&&Date.now()<inicioDia(c.d)+(c.h-4)*HR)v.push([c.at,c.k]); // a chegada marcada também diz o parque, até 3 horas depois dela
+  if(u?.dia===dia()&&DD[u.k]&&GRUPO.includes(u.k)&&Date.now()-u.at<3*HR)v.push([u.at,u.k]);
   if(eu&&Date.now()-eu.at<20*6e4){const m=GRUPO.filter(k=>DD[k]).map(k=>[perto(k)-(k===K?60:0),k]).sort((a,b)=>a[0]-b[0])[0];if(m&&m[0]<350)v.push([eu.at,m[1]])}
   return v.sort((a,b)=>b[0]-a[0])[0]?.[1]||null}
 const doDiaJ=(d=dia())=>(plano(d)?.ks||[]).filter(k=>GRUPO.includes(k)),pertoJ=()=>{const s=sinalJ();if(s)return[s];const p=doDiaJ();return p.length>1&&hora(Date.now())<14.5?[p[0]]:p}; // sem sinal nenhum, vale o plano do dia: de manhã, o primeiro parque
@@ -54,7 +55,7 @@ const nomeJ=o=>K==='uni'&&D.R.some(r=>r.id!==o.id&&r.n===o.n)?`${o.n} do ${PARQU
 const passaH=(a,b)=>a==='epic'||b==='epic'?.75:.25,passaT=(a,b)=>a==='epic'||b==='epic'?'uns 45 min ao todo, no ônibus grátis entre os parques ou de carro':'uns 10 min a pé, ou de Hogwarts Express';
 const donoJ=id=>id.includes('@')?id.split('@')[1]:D?.by[id]?.k||D?.C.find(c=>c.id===id)?.k||D?.sk?.[id]||ondeJ(); // de qual dos dois é esse lugar
 const donoR=id=>K!=='uni'&&D?.by[id]?K:Object.keys(DD).find(k=>DD[k].by[id])||K;
-async function vaiPara(k,foram){if(foram)entraram();if(foram&&GRUPO.includes(k))ls.set('onde',{k,dia:dia(),at:Date.now()});if(!todos||!GRUPO.includes(k))return abre(k,true);baseJ=k;plan=null;desenha();topoM()} // foram: a família passou para lá; sem isso, é só para espiar
+async function vaiPara(k,foram){if(foram){entraram(0,k);cumpriu(k)}if(foram&&GRUPO.includes(k))ls.set('onde',{k,dia:dia(),at:Date.now()});if(!todos||!GRUPO.includes(k))return abre(k,true);baseJ=k;plan=null;desenha();topoM()} // foram: a família passou para lá; sem isso, é só para espiar
 function aberturaJ(){ // por onde começar amanhã (ou daqui a pouco), no parque do dia
   const o=expediente('uni'),am=dia(Date.now()+24*HR),d=o&&Date.now()>o[1]&&expediente('uni',am)?am:dia(),p=doDiaJ(d).filter(k=>DD[k]),ks=p.length?p:d!==dia()&&plano(d)?.ks.length?[]:[ondeJ()];if(!ks.length)return[]; // amanhã é dia de outro parque
   return ks.every(k=>DD[k]&&horario(DD[k],d))?cronograma(ks,d,false).P.filter(x=>x.tp==='b'&&D.by[x.r.id]).map(x=>({...x,r:D.by[x.r.id]})):[]}

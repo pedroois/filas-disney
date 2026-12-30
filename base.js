@@ -152,7 +152,7 @@ function parqueDias(Q=D.R){ // curva média do parque (ou de um grupo) em cada d
 function hojeEm(id,x,s=serie(id)){const t=(inicioDia(dia())+(x-7)*HR)/6e4;let v=null;for(const p of s){if(p[0]>t)break;v=p[1]}return v===-1?null:v}
 
 /* comer: quanto tempo a mais se perde no restaurante em cada hora de um dia cheio (minutos) */
-const DIG=1.5,LOTA=[[10.5,5],[11,8],[11.5,15],[12,25],[12.5,30],[13,30],[13.5,22],[14,14],[14.5,8],[15,5],[17,8],[17.5,15],[18,24],[18.5,28],[19,26],[19.5,18],[20,10],[21,5]];
+const DIG=1.5,ALM=12.5,LOTA=[[10.5,5],[11,8],[11.5,15],[12,25],[12.5,30],[13,30],[13.5,22],[14,14],[14.5,8],[15,5],[17,8],[17.5,15],[18,24],[18.5,28],[19,26],[19.5,18],[20,10],[21,5]];
 const lota=h=>{const n=LOTA.findIndex(x=>x[0]>h);if(n<1)return n?LOTA.at(-1)[1]:LOTA[0][1];const[a,b]=[LOTA[n-1],LOTA[n]];return a[1]+(b[1]-a[1])*(h-a[0])/(b[0]-a[0])};
 
 /* frio: sair molhado num dia de 15 graus não é passeio */
@@ -177,9 +177,11 @@ function planeja(ids,o){
   const e0={t:o.ini,u:o.de,v:0,x:0n,p:0,l:o.leve||0,f:0,z:0,q:0};
   // meia hora de folga, quando tudo está cheio
   const pausa=e=>o.prim&&!e.x||e.q>2||e.n?.livre||e.t+1.2>=o.fim||e.p<come.length&&e.t+.4>=come[e.p][0]?null:{...e,t:e.t+.75,z:e.z+(e.n?.34:.9),q:e.q+1,a:e,n:{livre:1,t:e.t,i:-1}};
+  // acabou tudo cedo: tempo livre até a hora do almoço, para o dia não terminar de manhã (espera: 1 pode, 2 está tentando)
+  const espera=e=>{const c=come[e.p],q=c?c[0]-e.t:0;return o.espera!==2||!c||c[1]!=='Almoço'||!e.x||e.q>2||e.n?.livre||q<.4||q>2.5||c[0]+1>=o.fim?null:{...e,t:c[0],z:e.z+.34+q*.1,q:e.q+1,a:e,n:{livre:1,t:e.t,i:-2}}};
   // do ponto em que se está até sair do próximo brinquedo; a refeição entra sozinha quando chega a hora
   const segue=(e,n)=>{const r=N[n],bit=1n<<BigInt(n),pr=o.prim&&!e.x;if(e.x&bit||pr&&r.id!==o.prim)return null;
-    let t=e.t,l=e.l,p=e.p,at=0,z=null;if(!pr&&p<come.length&&t>=come[p][0]-.1){z={t,nome:come[p][1]};at=Math.max(0,t-come[p][0])*.8;t+=.75+lota(t)/60;l=t+DIG;p++}
+    let t=e.t,l=e.l,p=e.p,at=0,z=null;if(!pr&&p<come.length&&t>=come[p][0]-.1){if(come[p][1]==='Almoço')t=Math.max(t,ALM);z={t,nome:come[p][1]};at=Math.max(0,t-come[p][0])*.8;t+=.75+lota(t)/60;l=t+DIG;p++}
     const m=e.u==null?(dentro()?metros(eu,r)*1.35:330):D.anda(e.u,r.i),c0=t+m/65/60,cal=calmo(r);let ch=!pr&&c0<t0+.25&&t0>=abreR(r)&&L?.q[r.id]?.s==='CLOSED'?t0+.25:c0,w=esp(r,ch); // ainda fechado logo depois da hora: conta como quem abre em uns 15 min
     if(!cal&&!pr){for(let y=0;y<2&&ch+w/60<l;y++){ch=l-w/60;w=esp(r,ch)}ch=Math.max(ch,l-w/60)} // a fila também conta como digestão
     if(o.nao&&!pr&&ch<o.nao[1]&&ch+(w+DURA[r.t])/60>o.nao[0]){ch=o.nao[1];w=esp(r,ch)} // a hora dos fogos fica livre
@@ -187,7 +189,7 @@ function planeja(ids,o){
     const emb=ch+w/60,F=pr&&o.ate||o.fim;if(ch>F-.08||emb>F+(o.folga||0)||!abertoAs(r,ch))return null;
     return{t:emb+DURA[r.t]/60+RESPIRO,u:r.i,x:e.x|bit,p,l,q:e.q,f:e.f+w,z:e.z+custo(w)+at+(ch-c0)*.5,v:e.v-Math.min(1.2,fr)+(o.antes===r.id&&!e.x?.15:0)+(pr?9:ids[r.id]===2?5:ids[r.id]===3?ch<l?(.24+VALOR[r.es]*.25)*(fui.has(r.id)||jaVai.has(r.id)?.6:1):-9:vale(r)),a:e,n:{r,i:n,t:ch,w:Math.round(w),m:Math.round(m),c:ch<l,z,emb,l}}};
   // ajuste fino: põe, tira, troca e muda de lugar (um ou dois seguidos) enquanto o dia melhora
-  const ordem=e=>{const s=[];for(;e?.n;e=e.a)s.unshift(e.n.i);return s},testa=s=>{let e=e0,b=e0;for(const n of s){e=n<0?pausa(e):segue(e,n);if(!e)return null;if(obj(e)>obj(b))b=e}return b};
+  const ordem=e=>{const s=[];for(;e?.n;e=e.a)s.unshift(e.n.i);return s},testa=s=>{let e=e0,b=e0;for(const n of s){e=n<-1?espera(e):n<0?pausa(e):segue(e,n);if(!e)return null;if(obj(e)>obj(b))b=e}return b};
   const afina=m=>{const tenta=q=>{const e=testa(q);if(e&&obj(e)>obj(m)+.01){m=e;return true}return false};
     const passo=()=>{const s=ordem(m),fora=N.map((_,n)=>n).filter(n=>!s.includes(n)),T=s.length;
       for(let i=0;i<=T;i++)for(const n of fora)if(tenta(s.toSpliced(i,0,n))||i<T&&tenta(s.toSpliced(i,1,n)))return true;
@@ -198,11 +200,11 @@ function planeja(ids,o){
   let melhor=e0;
   for(const taxa of[.015,.026,.04]){let feixe=[e0],bom=e0;
     for(let k=0;k<N.length+3&&feixe.length;k++){const nx=[];
-      for(const e of feixe){const y=pausa(e);if(y)nx.push(y);for(let n=0;n<N.length;n++){const y=segue(e,n);if(y)nx.push(y)}}
+      for(const e of feixe){for(const f of[pausa,espera]){const y=f(e);if(y)nx.push(y)}for(let n=0;n<N.length;n++){const y=segue(e,n);if(y)nx.push(y)}}
       nx.sort((a,b)=>(obj(b)-b.t*60*taxa)-(obj(a)-a.t*60*taxa));const vis=new Set;feixe=[];for(const e of nx){const c=e.u+'|'+e.x+'|'+Math.round(e.t*2)+'|'+e.p;if(vis.has(c))continue;vis.add(c);feixe.push(e);if(feixe.length>=L0)break}
       for(const e of feixe)if(obj(e)>obj(bom))bom=e}
     bom=afina(bom);if(obj(bom)>obj(melhor))melhor=bom}
-  while(melhor.n?.livre)melhor=melhor.a;const s=[];for(let e=melhor;e?.n;e=e.a){s.unshift(e.n);if(e.n.z)s.unshift({pausa:1,t:e.n.z.t,nome:e.n.z.nome,l:e.n.l})}const tem=new Set(s.map(x=>x.r?.id));
+  while(melhor.n?.livre)melhor=melhor.a;if(o.espera===1&&melhor.x&&!melhor.p&&come[0]?.[1]==='Almoço'&&melhor.t<come[0][0]-.1){const q=planeja(ids,{...o,espera:2});if(q.p&&q.v>obj(melhor))return q}const s=[];for(let e=melhor;e?.n;e=e.a){s.unshift(e.n);if(e.n.z)s.unshift({pausa:1,t:e.n.z.t,nome:e.n.z.nome,l:e.n.l})}const tem=new Set(s.map(x=>x.r?.id));
   return{s,v:obj(melhor),t:melhor.t,f:Math.round(melhor.f),p:melhor.p||0,fora:N.filter(r=>!tem.has(r.id)&&ids[r.id]!==3)}}
 
 /* calendário */
