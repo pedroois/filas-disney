@@ -17,7 +17,7 @@ const tom=(a,b,t)=>{const f=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));a=f(a
 const B62='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 
 const TIPOS={mr:['Montanha-russa','Montanha-russa'],si:['Simulador','Simulador'],dk:['Passeio','Passeio temático'],bc:['Barco','Passeio de barco'],ag:['Água','Aventura na água'],ql:['Queda livre','Queda livre'],gg:['Gira-gira','Gira-gira'],al:['Tiro ao alvo','Tiro ao alvo'],tr:['Trem','Trem'],cr:['Carros','Carros'],sh:['Show','Show'],ci:['Cinema','Cinema'],pe:['Personagens','Encontro com personagens'],an:['Safári','Safári'],tl:['Trilha','Trilha a pé'],ij:['Jogo','Jogo interativo']};
-const NIVEL=['','Conto de Fadas','Passeio Mágico','Aventura','Coração na Boca'],NIVELD=['','bem suave','leve','médio','radical'];
+const NIVEL=['','Conto de Fadas','Passeio Mágico','Aventura','Coração na Boca'],NIVELD=['','bem suave','leve','médio','radical'],NOTAS=['','1 e 2','3 e 4','5 a 7','8 a 10']; // nota de radical de cada nível
 const LEVES=new Set(['sh','ci','tl','tr','pe','ij']); // passeiam bem, mas não são o que se corre para fazer
 const DURA={mr:6,si:9,dk:9,bc:13,ag:10,ql:6,gg:5,al:9,tr:15,cr:7,sh:22,ci:16,pe:7,an:22,tl:22,ij:10};
 
@@ -30,7 +30,7 @@ const comGui=r=>r.h>=0&&r.h<=gui,calmo=r=>r.m.includes('b');
 
 /* ficha do parque */
 function prepara(j,k){
-  j.k=k;j.R=j.r.map((x,i)=>({i,k,id:x[0],n:x[1],a:x[2],t:x[3],e:x[4],h:x[5],m:x[6],d:x[7],la:x[8],lo:x[9],o:x[10],oq:x[11]||'',cr:x[12]||'',es:x[13]||3}));
+  j.k=k;j.R=j.r.map((x,i)=>({i,k,id:x[0],n:x[1],a:x[2],t:x[3],e:x[4],h:x[5],m:x[6],d:x[7],la:x[8],lo:x[9],o:x[10],oq:x[11]||'',cr:x[12]||'',es:x[13]||3,ra:x[14]||0}));
   j.by=Object.fromEntries(j.R.map(r=>[r.id,r]));j.C=j.c.map(x=>({id:x[0],n:x[1],a:x[2],t:x[3],d:x[4],la:x[5],lo:x[6]}));
   j.G=(j.g||[]).map((x,i)=>({id:'*'+x[0]+i,g:x[0],c:x[1],n:x[2],a:x[3],la:x[4],lo:x[5],d:x[6],pe:x[7],pr:x[8],ate:x[9],onde:x[10],talvez:x[11]&1,perto:x[11]&2})); // pretzel doce (p) e chocolate quente (c)
   const n=j.R.length;j.anda=(a,b)=>{if(a===b)return 0;if(a>b)[a,b]=[b,a];return j.w[a*n-a*(a+1)/2+b-a-1]*10};

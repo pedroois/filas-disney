@@ -1,152 +1,153 @@
-# id|nome|area|tipo|emocao|altura cm (0 livre, -1 sem informacao)|marcas|icone|como e|o que e, de quem e|caracteristicas|estrelas (5 imperdivel, 1 so para os pequenos)
+# id|nome|area|tipo|emocao|altura cm (0 livre, -1 sem informacao)|marcas|icone|como e|o que e, de quem e|caracteristicas|estrelas (5 imperdivel, 1 so para os pequenos)|radical de 1 a 10
+# radical: 1 parado, 2 mexe um pouco, 3 leve, 4 infantil, 5 medio, 6 medio para forte, 7 forte, 8 radical, 9 muito radical, 10 o maximo de Orlando. emocao sai daqui: 1 e 2 = 1, 3 e 4 = 2, 5 a 7 = 3, 8 a 10 = 4
 # marcas: c coberto, e a ceu aberto, m molha, s sustos/escuro, g gira, b tranquilo depois de comer (barriga cheia)
 = epic
-447033ce|Stardust Racers|cel|mr|4|122|e||Duas montanhas-russas largam juntas e se cruzam no ar, a 100 km/h.|Corrida de duas montanhas-russas|100 km/h · ponta-cabeça|5
-07143999|Constellation Carousel|cel|gg|1|0|e||Carrossel em que os bichos das constelações sobem, descem e rodopiam.|Carrossel das constelações|calmo · gira devagar|2
-eaca831d|Curse of the Werewolf|dark|mr|3|102|eg||Os carrinhos giram enquanto correm pela floresta do lobisomem.|Montanha-russa do Lobisomem|carrinho gira · arrancadas|3
-1fda5e1f|Monsters Unchained|dark|dk|3|122|cs||Um braço robótico te carrega por um laboratório cheio de monstros.|Frankenstein, Drácula e outros monstros|escuro · sustos · braço robótico|5
-76caa8d0|Dragon Racer's Rally|berk|gg|3|122|eg||Você pilota as asas: só balançar ou dar cambalhota no ar.|Dragões de Como Treinar o Seu Dragão|você pilota · pode virar no ar|2
-281bc9e6|Fyre Drill|berk|ag|1|0|emb||Batalha de canhões de água entre barcos vikings.|Barcos de Como Treinar o Seu Dragão|guerra de água · molha|2
-c6b1b8cf|Hiccup's Wing Gliders|berk|mr|3|102|e||Voo com o Banguela: arrancadas rente à água e em volta da vila.|Montanha-russa do dragão Banguela|72 km/h · voa rente à água|5
-9d47d7fe|Meet Toothless|berk|pe|1|0|cb||O Banguela é um robô em tamanho real: faça carinho no focinho e tire foto.|Foto com o Banguela, o dragão preto|dragão robô · foto e carinho|3
-0c6a9af8|Bowser Jr. Challenge|nin|ij|1|0|c||Jogo final, com o corpo todo. Só entra com pulseira paga (Power-Up Band) e 3 chaves ganhas nos joguinhos.|Jogo do Mario contra o Bowser Jr.|pulseira paga · junte 3 chaves|1
-43df71bf|Mario Kart|nin|dk|2|102|c||Corrida com visor de realidade aumentada. Anda devagar, mas o visor pode enjoar.|Corrida do Mario, do Luigi e da Peach|visor na cabeça · vale pontos|4
-dd8c015d|Mine-Cart Madness|nin|mr|3|102|e||O carrinho da mina parece saltar os buracos do trilho.|Carrinho de mina do Donkey Kong|pula os trilhos · sacode|4
-00feb57b|Yoshi's Adventure|nin|dk|1|87|eb||Volta calma nas costas do Yoshi, caçando ovos coloridos.|Passeio nas costas do Yoshi, do Mario|calmo · vista da área|2
-dbc4f0d8|Harry Potter: Ministry|hp|si|3|102|cs||Um elevador mágico foge em todas as direções no meio de um duelo.|Harry Potter no Ministério da Magia|elevador · telões · sacode|5
+447033ce|Stardust Racers|cel|mr|4|122|e||Duas montanhas-russas largam juntas e se cruzam no ar, a 100 km/h.|Corrida de duas montanhas-russas|100 km/h · ponta-cabeça|5|9
+07143999|Constellation Carousel|cel|gg|1|0|e||Carrossel em que os bichos das constelações sobem, descem e rodopiam.|Carrossel das constelações|calmo · gira devagar|2|2
+eaca831d|Curse of the Werewolf|dark|mr|3|102|eg||Os carrinhos giram enquanto correm pela floresta do lobisomem.|Montanha-russa do Lobisomem|carrinho gira · arrancadas|3|6
+1fda5e1f|Monsters Unchained|dark|dk|3|122|cs||Um braço robótico te carrega por um laboratório cheio de monstros.|Frankenstein, Drácula e outros monstros|escuro · sustos · braço robótico|5|6
+76caa8d0|Dragon Racer's Rally|berk|gg|3|122|eg||Você pilota as asas: só balançar ou dar cambalhota no ar.|Dragões de Como Treinar o Seu Dragão|você pilota · pode virar no ar|2|6
+281bc9e6|Fyre Drill|berk|ag|1|0|emb||Batalha de canhões de água entre barcos vikings.|Barcos de Como Treinar o Seu Dragão|guerra de água · molha|2|1
+c6b1b8cf|Hiccup's Wing Gliders|berk|mr|3|102|e||Voo com o Banguela: arrancadas rente à água e em volta da vila.|Montanha-russa do dragão Banguela|72 km/h · voa rente à água|5|6
+9d47d7fe|Meet Toothless|berk|pe|1|0|cb||O Banguela é um robô em tamanho real: faça carinho no focinho e tire foto.|Foto com o Banguela, o dragão preto|dragão robô · foto e carinho|3|1
+0c6a9af8|Bowser Jr. Challenge|nin|ij|1|0|c||Jogo final, com o corpo todo. Só entra com pulseira paga (Power-Up Band) e 3 chaves ganhas nos joguinhos.|Jogo do Mario contra o Bowser Jr.|pulseira paga · junte 3 chaves|1|1
+43df71bf|Mario Kart|nin|dk|2|102|c||Corrida com visor de realidade aumentada. Anda devagar, mas o visor pode enjoar.|Corrida do Mario, do Luigi e da Peach|visor na cabeça · vale pontos|4|3
+dd8c015d|Mine-Cart Madness|nin|mr|3|102|e||O carrinho da mina parece saltar os buracos do trilho.|Carrinho de mina do Donkey Kong|pula os trilhos · sacode|4|6
+00feb57b|Yoshi's Adventure|nin|dk|1|87|eb||Volta calma nas costas do Yoshi, caçando ovos coloridos.|Passeio nas costas do Yoshi, do Mario|calmo · vista da área|2|1
+dbc4f0d8|Harry Potter: Ministry|hp|si|3|102|cs||Um elevador mágico foge em todas as direções no meio de um duelo.|Harry Potter no Ministério da Magia|elevador · telões · sacode|5|5
 = usf
-1e16afdd|E.T. Adventure|hol|dk|1|87|csb||De bicicleta voadora, leve o E.T. de volta para casa.|Bicicleta voadora do filme E.T.|clássico · escuro · calmo|4
-25d47d04|Villain-Con|min|al|1|0|cb||Esteira que anda sozinha: mire e faça pontos com os Minions.|Tiro ao alvo com os vilões dos Minions|vale pontos · em pé na esteira|2
-37989fb7|Trolls Trollercoaster|dw|mr|2|92|e||Curtinha e leve, ótima para a primeira montanha-russa.|Montanha-russa infantil dos Trolls|curtinha · leve|2
-625a3cc3|Race Through New York|ny|si|2|102|c||Corrida em 3D pela cidade com o Jimmy Fallon.|Corrida com o apresentador Jimmy Fallon|3D · telão · cadeira mexe|2
-70ac72a3|Escape from Gringotts|dia|mr|3|107|cs||Metade montanha-russa, metade filme 3D, dentro dos cofres do banco.|Fuga do banco dos bruxos do Harry Potter|3D · escuro · quedinha|5
-7288f24a|Despicable Me|min|si|2|102|c||Vire um Minion em um treinamento maluco.|Meu Malvado Favorito: vire um Minion|telão · cadeira mexe|3
-750939c5|Transformers|ny|si|3|102|cg||Um carro gira e sacode entre telas 3D no meio da batalha.|Batalha dos robôs Transformers|3D · gira · sacode|4
-7e70bc9e|The Simpsons Ride|spr|si|2|102|cg||Passeio desastrado pelo parque do Krusty, em tela gigante.|Os Simpsons no parque do Krusty|telão gigante · balança muito|3
-91cae293|Men in Black|wex|al|2|107|cg||Atire nos alienígenas e dispute pontos com o outro carro.|MIB, Homens de Preto: tiro nos ETs|vale pontos · carro gira|4
-96e71193|Kang & Kodos|spr|gg|1|0|e||Discos voadores que sobem, descem e giram devagar.|Disco voador dos ETs dos Simpsons|gira · calmo|1
-e99b72a6|Ollivanders|dia|sh|1|0|cb||A varinha escolhe o bruxo: cerimônia curtinha para a família.|Loja de varinhas do Harry Potter|show curto · em inglês|3
-ec25d9a7|Revenge of the Mummy|ny|mr|4|122|cs||No escuro, com ré, arrancada e fogo no teto.|Montanha-russa do filme A Múmia|escuro · de ré · sustos|5
-f0750e5e|Hogwarts Express|dia|tr|1|0|cb||Trem até Hogsmeade. Só entra com ingresso Park-to-Park.|Trem do Harry Potter até o Islands|calmo · só com Park-to-Park|4
+1e16afdd|E.T. Adventure|hol|dk|1|87|csb||De bicicleta voadora, leve o E.T. de volta para casa.|Bicicleta voadora do filme E.T.|clássico · escuro · calmo|4|2
+25d47d04|Villain-Con|min|al|1|0|cb||Esteira que anda sozinha: mire e faça pontos com os Minions.|Tiro ao alvo com os vilões dos Minions|vale pontos · em pé na esteira|2|1
+37989fb7|Trolls Trollercoaster|dw|mr|2|92|e||Curtinha e leve, ótima para a primeira montanha-russa.|Montanha-russa infantil dos Trolls|curtinha · leve|2|4
+625a3cc3|Race Through New York|ny|si|2|102|c||Corrida em 3D pela cidade com o Jimmy Fallon.|Corrida com o apresentador Jimmy Fallon|3D · telão · cadeira mexe|2|4
+70ac72a3|Escape from Gringotts|dia|mr|3|107|cs||Metade montanha-russa, metade filme 3D, dentro dos cofres do banco.|Fuga do banco dos bruxos do Harry Potter|3D · escuro · quedinha|5|5
+7288f24a|Despicable Me|min|si|2|102|c||Vire um Minion em um treinamento maluco.|Meu Malvado Favorito: vire um Minion|telão · cadeira mexe|3|4
+750939c5|Transformers|ny|si|3|102|cg||Um carro gira e sacode entre telas 3D no meio da batalha.|Batalha dos robôs Transformers|3D · gira · sacode|4|5
+7e70bc9e|The Simpsons Ride|spr|si|3|102|cg||Passeio desastrado pelo parque do Krusty, em tela gigante.|Os Simpsons no parque do Krusty|telão gigante · balança muito|3|5
+91cae293|Men in Black|wex|al|2|107|cg||Atire nos alienígenas e dispute pontos com o outro carro.|MIB, Homens de Preto: tiro nos ETs|vale pontos · carro gira|4|4
+96e71193|Kang & Kodos|spr|gg|1|0|e||Discos voadores que sobem, descem e giram devagar.|Disco voador dos ETs dos Simpsons|gira · calmo|1|2
+e99b72a6|Ollivanders|dia|sh|1|0|cb||A varinha escolhe o bruxo: cerimônia curtinha para a família.|Loja de varinhas do Harry Potter|show curto · em inglês|3|1
+ec25d9a7|Revenge of the Mummy|ny|mr|3|122|cs||No escuro, com ré, arrancada e fogo no teto.|Montanha-russa do filme A Múmia|escuro · de ré · sustos|5|7
+f0750e5e|Hogwarts Express|dia|tr|1|0|cb||Trem até Hogsmeade. Só entra com ingresso Park-to-Park.|Trem do Harry Potter até o Islands|calmo · só com Park-to-Park|4|1
 = ioa
-144450b9|Hogwarts Express|hog|tr|1|0|cb||Trem até o Beco Diagonal. Só entra com ingresso Park-to-Park.|Trem do Harry Potter até o Universal|calmo · só com Park-to-Park|4
-2365495a|The Cat in the Hat|seu|dk|1|92|cg||Sofás giratórios atravessam a bagunça do Gatola da Cartola.|Casa do Gatola da Cartola, do Dr. Seuss|sofá gira · colorido|3
-23b613e0|Flight of the Hippogriff|hog|mr|2|92|e||Montanha-russa curta, com vista do castelo.|Montanha-russa infantil do Harry Potter|curtinha · vista do castelo|2
-2f95b213|Doctor Doom's Fearfall|mar|ql|4|133|e||Sobe disparado até 56 metros de altura e volta com frio na barriga.|Torre do Doutor Destino, vilão da Marvel|sobe de repente · 56 m de altura|3
-370ba4d1|Skull Island: Kong|kon|dk|3|92|cs||Caminhão entre insetos gigantes e dinossauros. O Kong gigante do final quebrou em setembro e pode ainda não ter voltado.|Caminhão na ilha do King Kong|telão · escuro · bichos gigantes|3
-3cb52134|Caro-Seuss-el|seu|gg|1|0|e||Carrossel com os bichos do Dr. Seuss que você faz mexer.|Carrossel dos bichos do Dr. Seuss|calmo · gira devagar|1
-3daca54f|Pteranodon Flyers|jur|mr|2|92|e||Voo leve para crianças. Quem passa de 1,42 m só entra com uma.|Voo de pterodátilo do Jurassic Park|leve · só entra com criança|1
-578bbd12|Hagrid's Motorbike|hog|mr|3|122|e||Moto com sete arrancadas, trecho de ré e uma queda surpresa.|Moto do Hagrid, do Harry Potter|7 arrancadas · de ré · queda|5
-61079a31|VelociCoaster|jur|mr|4|130|e||Quatro giros de ponta-cabeça e 113 km/h perto dos raptores.|Velociraptores de Jurassic World|113 km/h · ponta-cabeça|5
-6af80308|Forbidden Journey|hog|si|3|122|csg||Um banco voador segue o Harry por dentro do castelo.|Voo com o Harry Potter por Hogwarts|banco voador · pode enjoar|5
-6be23178|Spider-Man|mar|si|3|102|cg||Carro em 3D no meio da briga do Homem-Aranha.|Homem-Aranha contra os vilões|3D · gira · sacode|5
-905d7888|Ripsaw Falls|too|ag|3|112|em||Tronco com queda forte no final. Molha bastante.|Tronco que despenca na água|queda forte · molha muito|3
-b1e94e05|One Fish, Two Fish|seu|gg|1|0|em||Peixinhos voadores que desviam de jatos de água.|Peixinhos voadores do Dr. Seuss|gira · espirra água|1
-b4445a1c|Bilge-Rat Barges|too|ag|2|107|em||Bote redondo na corredeira do Popeye. Você sai encharcado.|Bote do Popeye na corredeira|gira · sai encharcado|3
-b694d5a5|Storm Force Accelatron|mar|gg|2|0|cg||Cápsulas que rodopiam como xícaras malucas.|Xícaras malucas da Tempestade, dos X-Men|gira muito|1
-b73e3256|Seuss Trolley Train|seu|tr|1|92|eb||Trenzinho no alto, com vista da área do Dr. Seuss.|Trenzinho do Dr. Seuss, pelo alto|calmo · vista da área|2
-d7310719|Ollivanders|hog|sh|1|0|cb||A varinha escolhe o bruxo: cerimônia curtinha para a família.|Loja de varinhas do Harry Potter|show curto · em inglês|3
-db5b2165|Jurassic River Adventure|jur|ag|3|107|ems||Em reforma até 27 de janeiro. Barco entre dinossauros, com queda de 26 metros no final.|Barco do Jurassic Park|dinossauros · queda de 26 m · molha|4
-fa743143|The Incredible Hulk|mar|mr|4|138|e||Arrancada para cima e direto de ponta-cabeça.|Montanha-russa do Hulk|108 km/h · ponta-cabeça|5
+144450b9|Hogwarts Express|hog|tr|1|0|cb||Trem até o Beco Diagonal. Só entra com ingresso Park-to-Park.|Trem do Harry Potter até o Universal|calmo · só com Park-to-Park|4|1
+2365495a|The Cat in the Hat|seu|dk|2|92|cg||Sofás giratórios atravessam a bagunça do Gatola da Cartola.|Casa do Gatola da Cartola, do Dr. Seuss|sofá gira · colorido|3|3
+23b613e0|Flight of the Hippogriff|hog|mr|2|92|e||Montanha-russa curta, com vista do castelo.|Montanha-russa infantil do Harry Potter|curtinha · vista do castelo|2|4
+2f95b213|Doctor Doom's Fearfall|mar|ql|4|133|e||Sobe disparado até 56 metros de altura e volta com frio na barriga.|Torre do Doutor Destino, vilão da Marvel|sobe de repente · 56 m de altura|3|8
+370ba4d1|Skull Island: Kong|kon|dk|2|92|cs||Caminhão entre insetos gigantes e dinossauros. O Kong gigante do final quebrou em setembro e pode ainda não ter voltado.|Caminhão na ilha do King Kong|telão · escuro · bichos gigantes|3|4
+3cb52134|Caro-Seuss-el|seu|gg|1|0|e||Carrossel com os bichos do Dr. Seuss que você faz mexer.|Carrossel dos bichos do Dr. Seuss|calmo · gira devagar|1|1
+3daca54f|Pteranodon Flyers|jur|mr|2|92|e||Voo leve para crianças. Quem passa de 1,42 m só entra com uma.|Voo de pterodátilo do Jurassic Park|leve · só entra com criança|1|3
+578bbd12|Hagrid's Motorbike|hog|mr|3|122|e||Moto com sete arrancadas, trecho de ré e uma queda surpresa.|Moto do Hagrid, do Harry Potter|7 arrancadas · de ré · queda|5|7
+61079a31|VelociCoaster|jur|mr|4|130|e||Quatro giros de ponta-cabeça e 113 km/h perto dos raptores.|Velociraptores de Jurassic World|113 km/h · ponta-cabeça|5|10
+6af80308|Forbidden Journey|hog|si|3|122|csg||Um banco voador segue o Harry por dentro do castelo.|Voo com o Harry Potter por Hogwarts|banco voador · pode enjoar|5|6
+6be23178|Spider-Man|mar|si|3|102|cg||Carro em 3D no meio da briga do Homem-Aranha.|Homem-Aranha contra os vilões|3D · gira · sacode|5|5
+905d7888|Ripsaw Falls|too|ag|3|112|em||Tronco com queda forte no final. Molha bastante.|Tronco que despenca na água|queda forte · molha muito|3|7
+b1e94e05|One Fish, Two Fish|seu|gg|1|0|em||Peixinhos voadores que desviam de jatos de água.|Peixinhos voadores do Dr. Seuss|gira · espirra água|1|2
+b4445a1c|Bilge-Rat Barges|too|ag|2|107|em||Bote redondo na corredeira do Popeye. Você sai encharcado.|Bote do Popeye na corredeira|gira · sai encharcado|3|4
+b694d5a5|Storm Force Accelatron|mar|gg|2|0|cg||Cápsulas que rodopiam como xícaras malucas.|Xícaras malucas da Tempestade, dos X-Men|gira muito|1|4
+b73e3256|Seuss Trolley Train|seu|tr|1|92|eb||Trenzinho no alto, com vista da área do Dr. Seuss.|Trenzinho do Dr. Seuss, pelo alto|calmo · vista da área|2|1
+d7310719|Ollivanders|hog|sh|1|0|cb||A varinha escolhe o bruxo: cerimônia curtinha para a família.|Loja de varinhas do Harry Potter|show curto · em inglês|3|1
+db5b2165|Jurassic River Adventure|jur|ag|3|107|ems||Em reforma até 27 de janeiro. Barco entre dinossauros, com queda de 26 metros no final.|Barco do Jurassic Park|dinossauros · queda de 26 m · molha|4|7
+fa743143|The Incredible Hulk|mar|mr|4|138|e||Arrancada para cima e direto de ponta-cabeça.|Montanha-russa do Hulk|108 km/h · ponta-cabeça|5|9
 = mk
-012a211b|Meet Ariel|fan|pe|1|0|cb||Foto com a Ariel na gruta dela.|Foto com a Ariel, a Pequena Sereia|personagem ao vivo|2
-0aae716c|Mad Tea Party|fan|gg|2|0|eg||As xícaras malucas: você controla o giro.|Xícaras de Alice no País das Maravilhas|gira muito · você controla|2
-0d94ad60|Winnie the Pooh|fan|dk|1|0|cb||Dentro de um pote de mel, pelas histórias do Ursinho Pooh.|Pote de mel do Ursinho Pooh|calmo · balança um pouco|3
-0f57cecf|Country Bear Musical|fro|sh|1|0|cb||Ursos músicos cantam clássicos da Disney. Descanso no ar gelado.|Show dos ursos cantores|sentado · ar gelado|2
-166f2985|Meet Pateta e Donald|fan|pe|1|0|cb||Os dois em versão circo.|Foto com o Pateta e o Donald de circo|personagem ao vivo|2
-2551a77d|Haunted Mansion|lib|dk|2|0|csb||Mansão mal-assombrada divertida, com 999 fantasmas.|Mansão Mal-Assombrada dos fantasmas|escuro · susto leve|5
-273ddb8d|Regal Carrousel|fan|gg|1|0|e||Carrossel clássico atrás do castelo.|Carrossel do príncipe da Cinderela|calmo · clássico|1
-2ebfb38c|Hall of Presidents|lib|sh|1|0|cb||Presidentes dos EUA em robôs. Em inglês e com ar gelado.|Robôs dos presidentes dos EUA|sentado · em inglês|1
-30fe3c64|Swiss Family Treehouse|adv|tl|1|0|e||Subida a pé por uma casa na árvore. Muitos degraus.|Casa na árvore para subir a pé|muitos degraus · vista|1
-352feb94|Pirates of the Caribbean|adv|bc|2|0|csb||Barco entre piratas, com uma quedinha no escuro.|Barco dos Piratas do Caribe|escuro · quedinha|5
-3cba0cb4|Little Mermaid|fan|dk|1|0|cb||Dentro de uma concha pelo fundo do mar da Ariel.|A Pequena Sereia no fundo do mar|calmo · coberto|3
-40737d3d|Meet Princesas|fan|pe|1|0|cb||Duas princesas visitantes no salão real.|Foto com princesas da Disney|personagem ao vivo|3
-5a43d1a7|TRON Lightcycle|tom|mr|4|122|e||Montado em uma moto de luz, debruçado para a frente. É a mais rápida do parque.|Moto de luz do filme Tron|95 km/h · arrancada · debruçado|5
-6fd1e225|Enchanted Tiki Room|adv|sh|1|0|cb||Pássaros robôs cantam em um salão tropical.|Show dos pássaros cantores|sentado · ar gelado|2
-72c7343a|Buzz Lightyear|tom|al|1|0|cb||Tiro ao alvo a laser contra o Zurg. Você gira o carrinho.|Tiro ao alvo do Buzz, de Toy Story|vale pontos · você gira|4
-73cb9445|Tiana's Bayou|fro|ag|3|102|em||Tronco pelo pântano da Tiana, com queda de 15 metros.|Tronco de A Princesa e o Sapo|queda de 15 m · molha|5
-796b0a25|Jingle Cruise|adv|bc|1|0|eb||O Jungle Cruise em versão de Natal, com piadas do capitão em inglês.|Barco da selva enfeitado de Natal|calmo · piadas em inglês|4
-7c5e1e02|PhilharMagic|fan|ci|1|0|cb||Filme 3D em que o Donald invade os musicais da Disney.|Cinema 3D do Pato Donald|sentado · ar gelado|3
-86a41273|Peter Pan's Flight|fan|dk|1|0|cb||Navio voador sobre Londres e a Terra do Nunca.|Navio voador do Peter Pan|calmo · clássico|4
-890fa430|Dumbo|fan|gg|1|0|e||Elefantinhos que sobem e descem. Tem parquinho na fila.|Elefantinhos voadores do Dumbo|gira · você sobe e desce|2
-924a3b2c|The Barnstormer|fan|mr|2|89|e||Voo do Pateta: a montanha-russa mais curta e leve do parque.|Montanha-russa infantil do Pateta|curtinha · leve|2
-96455de6|Aladdin Carpets|adv|gg|1|0|em||Tapetes voadores que sobem, descem e desviam do camelo que cospe água.|Tapetes voadores do Aladdin|gira · espirra água|1
-9d4d5229|Seven Dwarfs Mine Train|fan|mr|3|97|e||Carrinhos que balançam pela mina dos Sete Anões.|Mina da Branca de Neve e os Sete Anões|carrinho balança · família|5
-a2d92647|Meet Mickey|mai|pe|1|0|cb||O Mickey de mágico, logo na entrada.|Foto com o Mickey de mágico|personagem ao vivo|3
-b2260923|Space Mountain|tom|mr|3|112|cs||Montanha-russa quase toda no escuro, com curvas fechadas.|Montanha-russa espacial no escuro|sacode · curvas fechadas|5
-b5d6d1d1|Meet Minnie e Margarida|fan|pe|1|0|cb||As duas em versão circo.|Foto com a Minnie e a Margarida de circo|personagem ao vivo|2
-cf4b2ba4|Meet Cinderella e Tiana|fan|pe|1|0|cb||Foto com as duas princesas no salão real.|Foto com a Cinderela e a Tiana|personagem ao vivo|2
-d9d12438|Astro Orbiter|tom|gg|2|0|e||Foguetinhos que giram lá no alto, com vista do castelo.|Foguetinhos que giram lá no alto|vista do castelo|1
-de3309ca|Big Thunder Mountain|fro|mr|3|97|e||Trem desgovernado pelas montanhas do Velho Oeste.|Trem desgovernado do Velho Oeste|rápida · curvas · sacode pouco|5
-e76c93df|Tales with Belle|fan|sh|1|0|cb||As crianças ajudam a Bela a contar a história.|Teatrinho de A Bela e a Fera|crianças participam · em inglês|2
-e8f0b426|Laugh Floor|tom|sh|1|0|cb||Comédia ao vivo com os Monstros S.A. Em inglês.|Comédia ao vivo dos Monstros S.A.|sentado · em inglês|3
-f163ddcd|Tomorrowland Speedway|tom|cr|1|81|e||Carrinhos de verdade em um trilho. Com 1,37 m já dirige sozinho.|Carrinhos que a criança dirige|motor de verdade · no trilho|1
-f5aad2d4|it's a small world|fan|bc|1|0|cb||Barquinho entre bonecos do mundo todo cantando.|Barquinho dos bonecos do mundo todo|calmo · música famosa|3
-ffcfeaa2|PeopleMover|tom|tr|1|0|eb||Passeio calmo no alto, perfeito para descansar as pernas.|Trenzinho que passeia pelo alto|calmo · bom para descansar|4
-e39b831b|Trem · Main Street|mai|tr|1|0|eb||Trem a vapor até a Fantasyland. Com a obra, não dá a volta no parque.|Trem a vapor até a Fantasyland|calmo · sentado|2
-e40ac396|Trem · Fantasyland|fan|tr|1|0|eb||Trem a vapor até a Main Street. Com a obra, não dá a volta no parque.|Trem a vapor até a Main Street|calmo · sentado|2
-8183f3f2|Carousel of Progress|tom|sh|1|0|cb||Em reforma até meados de 2027. Teatro que gira com a plateia.|Teatro que gira, fechado para reforma|só reabre em meados de 2027|2
+012a211b|Meet Ariel|fan|pe|1|0|cb||Foto com a Ariel na gruta dela.|Foto com a Ariel, a Pequena Sereia|personagem ao vivo|2|1
+0aae716c|Mad Tea Party|fan|gg|2|0|eg||As xícaras malucas: você controla o giro.|Xícaras de Alice no País das Maravilhas|gira muito · você controla|2|4
+0d94ad60|Winnie the Pooh|fan|dk|1|0|cb||Dentro de um pote de mel, pelas histórias do Ursinho Pooh.|Pote de mel do Ursinho Pooh|calmo · balança um pouco|3|2
+0f57cecf|Country Bear Musical|fro|sh|1|0|cb||Ursos músicos cantam clássicos da Disney. Descanso no ar gelado.|Show dos ursos cantores|sentado · ar gelado|2|1
+166f2985|Meet Pateta e Donald|fan|pe|1|0|cb||Os dois em versão circo.|Foto com o Pateta e o Donald de circo|personagem ao vivo|2|1
+2551a77d|Haunted Mansion|lib|dk|2|0|csb||Mansão mal-assombrada divertida, com 999 fantasmas.|Mansão Mal-Assombrada dos fantasmas|escuro · susto leve|5|3
+273ddb8d|Regal Carrousel|fan|gg|1|0|e||Carrossel clássico atrás do castelo.|Carrossel do príncipe da Cinderela|calmo · clássico|1|1
+2ebfb38c|Hall of Presidents|lib|sh|1|0|cb||Presidentes dos EUA em robôs. Em inglês e com ar gelado.|Robôs dos presidentes dos EUA|sentado · em inglês|1|1
+30fe3c64|Swiss Family Treehouse|adv|tl|1|0|e||Subida a pé por uma casa na árvore. Muitos degraus.|Casa na árvore para subir a pé|muitos degraus · vista|1|1
+352feb94|Pirates of the Caribbean|adv|bc|2|0|csb||Barco entre piratas, com uma quedinha no escuro.|Barco dos Piratas do Caribe|escuro · quedinha|5|3
+3cba0cb4|Little Mermaid|fan|dk|1|0|cb||Dentro de uma concha pelo fundo do mar da Ariel.|A Pequena Sereia no fundo do mar|calmo · coberto|3|1
+40737d3d|Meet Princesas|fan|pe|1|0|cb||Duas princesas visitantes no salão real.|Foto com princesas da Disney|personagem ao vivo|3|1
+5a43d1a7|TRON Lightcycle|tom|mr|4|122|e||Montado em uma moto de luz, debruçado para a frente. É a mais rápida do parque.|Moto de luz do filme Tron|95 km/h · arrancada · debruçado|5|8
+6fd1e225|Enchanted Tiki Room|adv|sh|1|0|cb||Pássaros robôs cantam em um salão tropical.|Show dos pássaros cantores|sentado · ar gelado|2|1
+72c7343a|Buzz Lightyear|tom|al|1|0|cb||Tiro ao alvo a laser contra o Zurg. Você gira o carrinho.|Tiro ao alvo do Buzz, de Toy Story|vale pontos · você gira|4|2
+73cb9445|Tiana's Bayou|fro|ag|3|102|em||Tronco pelo pântano da Tiana, com queda de 15 metros.|Tronco de A Princesa e o Sapo|queda de 15 m · molha|5|6
+796b0a25|Jingle Cruise|adv|bc|1|0|eb||O Jungle Cruise em versão de Natal, com piadas do capitão em inglês.|Barco da selva enfeitado de Natal|calmo · piadas em inglês|4|1
+7c5e1e02|PhilharMagic|fan|ci|1|0|cb||Filme 3D em que o Donald invade os musicais da Disney.|Cinema 3D do Pato Donald|sentado · ar gelado|3|1
+86a41273|Peter Pan's Flight|fan|dk|1|0|cb||Navio voador sobre Londres e a Terra do Nunca.|Navio voador do Peter Pan|calmo · clássico|4|2
+890fa430|Dumbo|fan|gg|1|0|e||Elefantinhos que sobem e descem. Tem parquinho na fila.|Elefantinhos voadores do Dumbo|gira · você sobe e desce|2|2
+924a3b2c|The Barnstormer|fan|mr|2|89|e||Voo do Pateta: a montanha-russa mais curta e leve do parque.|Montanha-russa infantil do Pateta|curtinha · leve|2|4
+96455de6|Aladdin Carpets|adv|gg|1|0|em||Tapetes voadores que sobem, descem e desviam do camelo que cospe água.|Tapetes voadores do Aladdin|gira · espirra água|1|2
+9d4d5229|Seven Dwarfs Mine Train|fan|mr|3|97|e||Carrinhos que balançam pela mina dos Sete Anões.|Mina da Branca de Neve e os Sete Anões|carrinho balança · família|5|5
+a2d92647|Meet Mickey|mai|pe|1|0|cb||O Mickey de mágico, logo na entrada.|Foto com o Mickey de mágico|personagem ao vivo|3|1
+b2260923|Space Mountain|tom|mr|3|112|cs||Montanha-russa quase toda no escuro, com curvas fechadas.|Montanha-russa espacial no escuro|sacode · curvas fechadas|5|7
+b5d6d1d1|Meet Minnie e Margarida|fan|pe|1|0|cb||As duas em versão circo.|Foto com a Minnie e a Margarida de circo|personagem ao vivo|2|1
+cf4b2ba4|Meet Cinderella e Tiana|fan|pe|1|0|cb||Foto com as duas princesas no salão real.|Foto com a Cinderela e a Tiana|personagem ao vivo|2|1
+d9d12438|Astro Orbiter|tom|gg|2|0|e||Foguetinhos que giram lá no alto, com vista do castelo.|Foguetinhos que giram lá no alto|vista do castelo|1|3
+de3309ca|Big Thunder Mountain|fro|mr|3|97|e||Trem desgovernado pelas montanhas do Velho Oeste.|Trem desgovernado do Velho Oeste|rápida · curvas · sacode pouco|5|6
+e76c93df|Tales with Belle|fan|sh|1|0|cb||As crianças ajudam a Bela a contar a história.|Teatrinho de A Bela e a Fera|crianças participam · em inglês|2|1
+e8f0b426|Laugh Floor|tom|sh|1|0|cb||Comédia ao vivo com os Monstros S.A. Em inglês.|Comédia ao vivo dos Monstros S.A.|sentado · em inglês|3|1
+f163ddcd|Tomorrowland Speedway|tom|cr|1|81|e||Carrinhos de verdade em um trilho. Com 1,37 m já dirige sozinho.|Carrinhos que a criança dirige|motor de verdade · no trilho|1|2
+f5aad2d4|it's a small world|fan|bc|1|0|cb||Barquinho entre bonecos do mundo todo cantando.|Barquinho dos bonecos do mundo todo|calmo · música famosa|3|1
+ffcfeaa2|PeopleMover|tom|tr|1|0|eb||Passeio calmo no alto, perfeito para descansar as pernas.|Trenzinho que passeia pelo alto|calmo · bom para descansar|4|1
+e39b831b|Trem · Main Street|mai|tr|1|0|eb||Trem a vapor até a Fantasyland. Com a obra, não dá a volta no parque.|Trem a vapor até a Fantasyland|calmo · sentado|2|1
+e40ac396|Trem · Fantasyland|fan|tr|1|0|eb||Trem a vapor até a Main Street. Com a obra, não dá a volta no parque.|Trem a vapor até a Main Street|calmo · sentado|2|1
+8183f3f2|Carousel of Progress|tom|sh|1|0|cb||Em reforma até meados de 2027. Teatro que gira com a plateia.|Teatro que gira, fechado para reforma|só reabre em meados de 2027|2|1
 = ep
-1e735ffb|Remy's Ratatouille|sho|dk|2|0|c||Você encolhe ao tamanho de um rato e foge pela cozinha.|Ratinho Remy, do filme Ratatouille|cozinha gigante · telões|4
-22f48b73|Gran Fiesta Tour|sho|bc|1|0|cb||Barquinho pelo México com o Pato Donald. Fila quase sempre curta.|Barco do Pato Donald pelo México|calmo · fila curta|2
-33bd3bad|Meet Anna e Elsa|sho|pe|1|0|cb||Foto com as irmãs de Frozen, na Noruega.|Foto com a Anna e a Elsa, de Frozen|personagem ao vivo|3
-37ae57c5|Test Track|dis|cr|3|102|e||Carro de testes que chega a 105 km/h na pista externa.|Carro de testes em alta velocidade|105 km/h · pista externa|5
-480fde8f|Spaceship Earth|cen|dk|1|0|cb||A viagem pela história da comunicação dentro da esfera.|Dentro da bola gigante do Epcot|calmo · história|4
-57acb522|Turtle Talk With Crush|nat|sh|1|0|cb||A tartaruga do Nemo conversa ao vivo com as crianças. Em inglês.|Papo com a tartaruga do Nemo|ao vivo · em inglês|3
-5b6475ad|Mission: SPACE|dis|si|3|102|csg||Duas versões: a verde é leve, a laranja usa centrífuga e é forte.|Foguete para Marte ou em volta da Terra|verde é leve · laranja é forte|3
-61fb49f8|Canada Far and Wide|sho|ci|1|0|c||Filme em 360 graus, assistido em pé.|Filme do Canadá em tela de 360 graus|em pé|2
-67612787|Meet Mickey e amigos|cen|pe|1|0|cb||Encontro com o Mickey e a turma perto da entrada.|Foto com o Mickey e a turma|personagem ao vivo|3
-75449e85|Figment|cen|dk|1|0|cb||Passeio com o dragãozinho roxo da imaginação.|Passeio do dragãozinho roxo Figment|calmo · coberto|2
-81b15dfd|Soarin' Across America|nat|si|2|102|c||Asa-delta em frente a uma tela gigante, voando sobre os EUA.|Voo de asa-delta na tela gigante|alto · vento e cheiros|5
-8c8cd77d|Beauty and the Beast|sho|ci|1|0|cb||Filme para cantar junto, na França.|Filme para cantar com A Bela e a Fera|sentado · ar gelado|2
-8d7ccdb1|Frozen Ever After|sho|bc|2|0|cb||Barco por Arendelle, com trecho de ré e uma quedinha.|Barco de Frozen, com a Elsa e o Olaf|de ré · quedinha|4
-8f353879|Living with the Land|nat|bc|1|0|cb||Barco por estufas de verdade, iluminadas para o Natal.|Barco pelas estufas de plantas|calmo · luzes de Natal|3
-e3549451|Cosmic Rewind|dis|mr|4|107|csg||Guardiões da Galáxia: larga de ré e o carro gira ao som de música.|Guardiões da Galáxia, com música|de ré · gira · rápida|5
-ee070d46|Reflections of China|sho|ci|1|0|c||Filme em 360 graus sobre a China, assistido em pé.|Filme da China em tela de 360 graus|em pé|2
-fb076275|Nemo & Friends|nat|dk|1|0|cb||Dentro de uma concha até o aquário gigante.|Procurando Nemo, até o aquário|calmo · peixes de verdade|2
-00666fe9|Impressions de France|sho|ci|1|0|cb||Filme com paisagens da França, sentado e no ar gelado.|Filme com as paisagens da França|sentado · ar gelado|2
+1e735ffb|Remy's Ratatouille|sho|dk|2|0|c||Você encolhe ao tamanho de um rato e foge pela cozinha.|Ratinho Remy, do filme Ratatouille|cozinha gigante · telões|4|3
+22f48b73|Gran Fiesta Tour|sho|bc|1|0|cb||Barquinho pelo México com o Pato Donald. Fila quase sempre curta.|Barco do Pato Donald pelo México|calmo · fila curta|2|1
+33bd3bad|Meet Anna e Elsa|sho|pe|1|0|cb||Foto com as irmãs de Frozen, na Noruega.|Foto com a Anna e a Elsa, de Frozen|personagem ao vivo|3|1
+37ae57c5|Test Track|dis|cr|3|102|e||Carro de testes que chega a 105 km/h na pista externa.|Carro de testes em alta velocidade|105 km/h · pista externa|5|6
+480fde8f|Spaceship Earth|cen|dk|1|0|cb||A viagem pela história da comunicação dentro da esfera.|Dentro da bola gigante do Epcot|calmo · história|4|1
+57acb522|Turtle Talk With Crush|nat|sh|1|0|cb||A tartaruga do Nemo conversa ao vivo com as crianças. Em inglês.|Papo com a tartaruga do Nemo|ao vivo · em inglês|3|1
+5b6475ad|Mission: SPACE|dis|si|3|102|csg||Duas versões: a verde é leve, a laranja usa centrífuga e é forte.|Foguete para Marte ou em volta da Terra|verde é leve · laranja é forte|3|6
+61fb49f8|Canada Far and Wide|sho|ci|1|0|c||Filme em 360 graus, assistido em pé.|Filme do Canadá em tela de 360 graus|em pé|2|1
+67612787|Meet Mickey e amigos|cen|pe|1|0|cb||Encontro com o Mickey e a turma perto da entrada.|Foto com o Mickey e a turma|personagem ao vivo|3|1
+75449e85|Figment|cen|dk|1|0|cb||Passeio com o dragãozinho roxo da imaginação.|Passeio do dragãozinho roxo Figment|calmo · coberto|2|2
+81b15dfd|Soarin' Across America|nat|si|2|102|c||Asa-delta em frente a uma tela gigante, voando sobre os EUA.|Voo de asa-delta na tela gigante|alto · vento e cheiros|5|4
+8c8cd77d|Beauty and the Beast|sho|ci|1|0|cb||Filme para cantar junto, na França.|Filme para cantar com A Bela e a Fera|sentado · ar gelado|2|1
+8d7ccdb1|Frozen Ever After|sho|bc|2|0|cb||Barco por Arendelle, com trecho de ré e uma quedinha.|Barco de Frozen, com a Elsa e o Olaf|de ré · quedinha|4|3
+8f353879|Living with the Land|nat|bc|1|0|cb||Barco por estufas de verdade, iluminadas para o Natal.|Barco pelas estufas de plantas|calmo · luzes de Natal|3|1
+e3549451|Cosmic Rewind|dis|mr|4|107|csg||Guardiões da Galáxia: larga de ré e o carro gira ao som de música.|Guardiões da Galáxia, com música|de ré · gira · rápida|5|8
+ee070d46|Reflections of China|sho|ci|1|0|c||Filme em 360 graus sobre a China, assistido em pé.|Filme da China em tela de 360 graus|em pé|2|1
+fb076275|Nemo & Friends|nat|dk|1|0|cb||Dentro de uma concha até o aquário gigante.|Procurando Nemo, até o aquário|calmo · peixes de verdade|2|1
+00666fe9|Impressions de France|sho|ci|1|0|cb||Filme com paisagens da França, sentado e no ar gelado.|Filme com as paisagens da França|sentado · ar gelado|2|1
 = hs
-02861a9b|Meet Mickey e Minnie|com|pe|1|0|cb||As estrelas no tapete vermelho.|Foto: Mickey feiticeiro e Minnie de gala|personagem ao vivo|3
-1a2e70d9|Rise of the Resistance|gal|dk|3|102|cs||Você é capturado pela Primeira Ordem e foge em uma aventura longa.|Star Wars: fuga da nave do Kylo Ren|longa · escuro · quedinha|5
-20b5daa8|Toy Story Mania!|toy|al|1|0|c||Jogos de parque em 3D: puxe a cordinha e faça pontos.|Jogos de parque do Toy Story|3D · vale pontos|4
-27f9fc86|Meet Olaf|ech|pe|1|0|cb||Abraço quentinho no boneco de neve.|Foto com o Olaf, de Frozen|personagem ao vivo|2
-34c4916b|Smugglers Run|gal|si|2|97|c||Pilote a Millennium Falcon: cada um tem uma função na cabine.|Star Wars: pilote a nave com o Baby Yoda|você pilota · telão|4
-399aa0a1|Slinky Dog Dash|toy|mr|3|97|e||O cachorro-mola do Toy Story dá duas arrancadas pelo quintal.|Cachorro-mola do Toy Story|2 arrancadas · família|5
-3b290419|Star Tours|ech|si|2|102|c||Viagem espacial em 3D com um destino diferente a cada vez.|Star Wars: viagem espacial em 3D|cadeira mexe · muda a cada vez|3
-6e118e37|Runaway Railway|hlb|dk|2|0|cb||Você entra no desenho do Mickey em um trem maluco.|Trem maluco do Mickey e da Minnie|calmo · dentro do desenho|4
-6f6998e8|Tower of Terror|sun|ql|4|102|cs||Elevador de hotel assombrado que despenca várias vezes.|Elevador do hotel mal-assombrado|despenca · escuro|5
-79860074|Meet Edna Mode|pix|pe|1|0|cb||Foto com a estilista dos Incríveis.|Foto com a Edna, de Os Incríveis|personagem ao vivo|2
-9211adc9|Vacation Fun|ech|ci|1|0|cb||Desenho do Mickey no cinema. Bom para fugir do calor.|Cineminha com desenho do Mickey|sentado · ar gelado|2
-d56506e2|Alien Swirling Saucers|toy|gg|2|81|eg||Os alienígenas do Toy Story puxam seu foguetinho em curvas.|ETs verdes do Toy Story|gira · puxa para o lado|2
-e516f303|Rock 'n' Roller Coaster|sun|mr|4|122|cs||Arrancada forte e três voltas de ponta-cabeça com os Muppets.|Montanha-russa dos Muppets no escuro|92 km/h · ponta-cabeça|5
+02861a9b|Meet Mickey e Minnie|com|pe|1|0|cb||As estrelas no tapete vermelho.|Foto: Mickey feiticeiro e Minnie de gala|personagem ao vivo|3|1
+1a2e70d9|Rise of the Resistance|gal|dk|2|102|cs||Você é capturado pela Primeira Ordem e foge em uma aventura longa.|Star Wars: fuga da nave do Kylo Ren|longa · escuro · quedinha|5|4
+20b5daa8|Toy Story Mania!|toy|al|1|0|c||Jogos de parque em 3D: puxe a cordinha e faça pontos.|Jogos de parque do Toy Story|3D · vale pontos|4|2
+27f9fc86|Meet Olaf|ech|pe|1|0|cb||Abraço quentinho no boneco de neve.|Foto com o Olaf, de Frozen|personagem ao vivo|2|1
+34c4916b|Smugglers Run|gal|si|2|97|c||Pilote a Millennium Falcon: cada um tem uma função na cabine.|Star Wars: pilote a nave com o Baby Yoda|você pilota · telão|4|4
+399aa0a1|Slinky Dog Dash|toy|mr|3|97|e||O cachorro-mola do Toy Story dá duas arrancadas pelo quintal.|Cachorro-mola do Toy Story|2 arrancadas · família|5|6
+3b290419|Star Tours|ech|si|3|102|c||Viagem espacial em 3D com um destino diferente a cada vez.|Star Wars: viagem espacial em 3D|cadeira mexe · muda a cada vez|3|5
+6e118e37|Runaway Railway|hlb|dk|2|0|cb||Você entra no desenho do Mickey em um trem maluco.|Trem maluco do Mickey e da Minnie|calmo · dentro do desenho|4|3
+6f6998e8|Tower of Terror|sun|ql|4|102|cs||Elevador de hotel assombrado que despenca várias vezes.|Elevador do hotel mal-assombrado|despenca · escuro|5|8
+79860074|Meet Edna Mode|pix|pe|1|0|cb||Foto com a estilista dos Incríveis.|Foto com a Edna, de Os Incríveis|personagem ao vivo|2|1
+9211adc9|Vacation Fun|ech|ci|1|0|cb||Desenho do Mickey no cinema. Bom para fugir do calor.|Cineminha com desenho do Mickey|sentado · ar gelado|2|1
+d56506e2|Alien Swirling Saucers|toy|gg|2|81|eg||Os alienígenas do Toy Story puxam seu foguetinho em curvas.|ETs verdes do Toy Story|gira · puxa para o lado|2|3
+e516f303|Rock 'n' Roller Coaster|sun|mr|4|122|cs||Arrancada forte e três voltas de ponta-cabeça com os Muppets.|Montanha-russa dos Muppets no escuro|92 km/h · ponta-cabeça|5|9
 = ak
-13d7c9d1|Meet Mickey aventureiro|isl|pe|1|0|cb||O Mickey e a Minnie juntos, em roupa de explorador.|Foto com Mickey e Minnie de exploradores|personagem ao vivo|3
-1a8ea967|Maharajah Jungle Trek|asi|tl|1|0|eb||Trilha a pé para ver tigres e aves.|Trilha dos tigres|a pé · bichos de verdade|3
-1b15c77b|Zootopia|isl|ci|1|0|csb||Show 4D dentro da Árvore da Vida.|Show 4D do filme Zootopia|3D · efeitos no banco|3
-24cf863c|Flight of Passage|pan|si|3|112|cs||Voo nas costas de uma criatura de Avatar. O queridinho do parque.|Voo nas criaturas do filme Avatar|3D · tela gigante · alto|5
-32e01181|Kilimanjaro Safaris|afr|an|1|0|e||Caminhão aberto entre leões, elefantes e girafas. Sacoleja um pouco.|Safári com bichos de verdade|caminhão aberto · sacoleja|5
-1ab682a3|Safári ao entardecer|afr|an|1|0|e||No escuro, com lendas africanas contadas ao vivo. Toda noite até 3/1; depois, só sexta e sábado.|Safári à noite com lendas africanas|escuro · menos bichos que de dia|3
-4f391f0e|Wildlife Express|afr|tr|1|0|eb||Trem até a área de cuidados dos animais e da Bluey.|Trem até a área da Bluey|calmo · sentado|1
-64a6915f|Expedition Everest|asi|mr|4|112|es||Trem pela montanha, com ré no escuro e o Yeti no caminho.|Trem na montanha do Yeti|de ré · escuro · queda|5
-7a5af3b7|Na'vi River Journey|pan|bc|1|0|cb||Barco calmo por uma floresta que brilha no escuro.|Barco na floresta do filme Avatar|calmo · brilha no escuro|3
-d58d9262|Kali River Rapids|asi|ag|2|97|em||Bote redondo na corredeira. Molha de verdade.|Bote na corredeira da selva|gira · sai encharcado|3
-d5dfc051|Bluey's Wild World|con|pe|1|0|cb||Brincadeiras com a Bluey e a Bingo. Só dá para ir de trem.|Brincadeiras com a Bluey e a Bingo|ao vivo · acesso só de trem|2
-e7976e25|Gorilla Falls|afr|tl|1|0|eb||Trilha a pé para ver gorilas de perto.|Trilha dos gorilas|a pé · bichos de verdade|3
+13d7c9d1|Meet Mickey aventureiro|isl|pe|1|0|cb||O Mickey e a Minnie juntos, em roupa de explorador.|Foto com Mickey e Minnie de exploradores|personagem ao vivo|3|1
+1a8ea967|Maharajah Jungle Trek|asi|tl|1|0|eb||Trilha a pé para ver tigres e aves.|Trilha dos tigres|a pé · bichos de verdade|3|1
+1b15c77b|Zootopia|isl|ci|1|0|csb||Show 4D dentro da Árvore da Vida.|Show 4D do filme Zootopia|3D · efeitos no banco|3|2
+24cf863c|Flight of Passage|pan|si|3|112|cs||Voo nas costas de uma criatura de Avatar. O queridinho do parque.|Voo nas criaturas do filme Avatar|3D · tela gigante · alto|5|5
+32e01181|Kilimanjaro Safaris|afr|an|1|0|e||Caminhão aberto entre leões, elefantes e girafas. Sacoleja um pouco.|Safári com bichos de verdade|caminhão aberto · sacoleja|5|2
+1ab682a3|Safári ao entardecer|afr|an|1|0|e||No escuro, com lendas africanas contadas ao vivo. Toda noite até 3/1; depois, só sexta e sábado.|Safári à noite com lendas africanas|escuro · menos bichos que de dia|3|2
+4f391f0e|Wildlife Express|afr|tr|1|0|eb||Trem até a área de cuidados dos animais e da Bluey.|Trem até a área da Bluey|calmo · sentado|1|1
+64a6915f|Expedition Everest|asi|mr|4|112|es||Trem pela montanha, com ré no escuro e o Yeti no caminho.|Trem na montanha do Yeti|de ré · escuro · queda|5|8
+7a5af3b7|Na'vi River Journey|pan|bc|1|0|cb||Barco calmo por uma floresta que brilha no escuro.|Barco na floresta do filme Avatar|calmo · brilha no escuro|3|1
+d58d9262|Kali River Rapids|asi|ag|2|97|em||Bote redondo na corredeira. Molha de verdade.|Bote na corredeira da selva|gira · sai encharcado|3|4
+d5dfc051|Bluey's Wild World|con|pe|1|0|cb||Brincadeiras com a Bluey e a Bingo. Só dá para ir de trem.|Brincadeiras com a Bluey e a Bingo|ao vivo · acesso só de trem|2|1
+e7976e25|Gorilla Falls|afr|tl|1|0|eb||Trilha a pé para ver gorilas de perto.|Trilha dos gorilas|a pé · bichos de verdade|3|1
 = sw
-0c03077c|Journey to Atlantis|leg|ag|3|107|em||Barco que vira montanha-russa e molha na queda.|Barco que vira montanha-russa|queda · molha muito|3
-2590c5e5|Manta|ent|mr|4|137|e||Você voa deitado, de barriga para baixo, como uma raia.|Montanha-russa da raia-manta|voa deitado · ponta-cabeça|5
-471452db|Kraken|leg|mr|4|137|e||Sem chão sob os pés e sete vezes de ponta-cabeça.|Montanha-russa do monstro marinho|sem chão · ponta-cabeça|4
-5937e6c0|Super Grover's Derby|ses|mr|2|97|e||Montanha-russa curtinha para crianças.|Montanha-russa do Grover, da Vila Sésamo|infantil · curtinha|2
-82608ab8|Elmo's Choo Choo|ses|tr|1|91|eb||Trenzinho do Elmo com sino e buzina.|Trenzinho do Elmo, da Vila Sésamo|calmo · para os pequenos|1
-95cbadb6|Penguin Trek|leg|mr|3|107|e||Moto de neve com arrancadas. Termina entre pinguins de verdade.|Moto de neve até os pinguins|69 km/h · arrancadas|4
-ac87a612|Mako|lag|mr|4|137|e||A mais alta e rápida de Orlando: 61 metros e 117 km/h.|Montanha-russa do tubarão-mako|117 km/h · 61 m de altura|5
-aeebb24f|Ice Breaker|art|mr|4|122|e||Quatro arrancadas, de frente e de ré, e uma descida mais que vertical.|Montanha-russa do Ártico|de ré · 4 arrancadas|4
-b22de3c6|Pipeline|ent|mr|4|137|e||Em pé na prancha: o assento sobe e desce nas ondas.|Montanha-russa de surfe, em pé|96 km/h · ponta-cabeça|5
-b305abf2|Sunny Day Carousel|ses|gg|1|-1|e||Carrossel colorido da Vila Sésamo.|Carrossel da Vila Sésamo|calmo · gira devagar|1
-d68f5257|Slimey's Slider|ses|gg|1|-1|eg||Barquinho que balança para lá e para cá e gira devagar, entre maçãs roídas gigantes.|Minhoca Slimey, da Vila Sésamo|gira · balança|1
-e3b5dbf4|Expedition Odyssey|art|si|2|99|c||Voo sobre o Ártico em tela gigante, com animais de verdade na saída.|Voo pelo Ártico em tela gigante|animais de verdade na saída|4
-edf2f6f8|Abby's Flower Tower|ses|gg|1|-1|e||Vasos de flor que sobem e giram devagar.|Vasos de flor da Abby, da Vila Sésamo|sobe · gira devagar|1
-ee569e12|Infinity Falls|lag|ag|3|107|em||Bote na corredeira com queda de 12 metros. Molha muito.|Bote na corredeira com queda de 12 m|molha muito|4
-2d362520|Cookie Drop|ses|ql|2|-1|e||Mini torre que sobe e desce aos pulinhos.|Mini torre do Come-Come, da Vila Sésamo|sobe e desce aos pulinhos|1
-0f9aa0e7|Flamingo Paddle Boats|lag|bc|1|-1|e||Pedalinhos no lago. Cobrados à parte.|Pedalinhos de flamingo no lago|pago à parte|1
-90dafba8|Sky Tower|lag|tr|1|122|eb||Mirante giratório de 120 metros. Cobrado à parte.|Mirante que gira em uma torre de 120 m|calmo · pago à parte|2
+0c03077c|Journey to Atlantis|leg|ag|3|107|em||Barco que vira montanha-russa e molha na queda.|Barco que vira montanha-russa|queda · molha muito|3|6
+2590c5e5|Manta|ent|mr|4|137|e||Você voa deitado, de barriga para baixo, como uma raia.|Montanha-russa da raia-manta|voa deitado · ponta-cabeça|5|9
+471452db|Kraken|leg|mr|4|137|e||Sem chão sob os pés e sete vezes de ponta-cabeça.|Montanha-russa do monstro marinho|sem chão · ponta-cabeça|4|9
+5937e6c0|Super Grover's Derby|ses|mr|2|97|e||Montanha-russa curtinha para crianças.|Montanha-russa do Grover, da Vila Sésamo|infantil · curtinha|2|4
+82608ab8|Elmo's Choo Choo|ses|tr|1|91|eb||Trenzinho do Elmo com sino e buzina.|Trenzinho do Elmo, da Vila Sésamo|calmo · para os pequenos|1|1
+95cbadb6|Penguin Trek|leg|mr|3|107|e||Moto de neve com arrancadas. Termina entre pinguins de verdade.|Moto de neve até os pinguins|69 km/h · arrancadas|4|6
+ac87a612|Mako|lag|mr|4|137|e||A mais alta e rápida de Orlando: 61 metros e 117 km/h.|Montanha-russa do tubarão-mako|117 km/h · 61 m de altura|5|9
+aeebb24f|Ice Breaker|art|mr|4|122|e||Quatro arrancadas, de frente e de ré, e uma descida mais que vertical.|Montanha-russa do Ártico|de ré · 4 arrancadas|4|8
+b22de3c6|Pipeline|ent|mr|4|137|e||Em pé na prancha: o assento sobe e desce nas ondas.|Montanha-russa de surfe, em pé|96 km/h · ponta-cabeça|5|9
+b305abf2|Sunny Day Carousel|ses|gg|1|-1|e||Carrossel colorido da Vila Sésamo.|Carrossel da Vila Sésamo|calmo · gira devagar|1|1
+d68f5257|Slimey's Slider|ses|gg|1|-1|eg||Barquinho que balança para lá e para cá e gira devagar, entre maçãs roídas gigantes.|Minhoca Slimey, da Vila Sésamo|gira · balança|1|2
+e3b5dbf4|Expedition Odyssey|art|si|2|99|c||Voo sobre o Ártico em tela gigante, com animais de verdade na saída.|Voo pelo Ártico em tela gigante|animais de verdade na saída|4|4
+edf2f6f8|Abby's Flower Tower|ses|gg|1|-1|e||Vasos de flor que sobem e giram devagar.|Vasos de flor da Abby, da Vila Sésamo|sobe · gira devagar|1|2
+ee569e12|Infinity Falls|lag|ag|3|107|em||Bote na corredeira com queda de 12 metros. Molha muito.|Bote na corredeira com queda de 12 m|molha muito|4|5
+2d362520|Cookie Drop|ses|ql|2|-1|e||Mini torre que sobe e desce aos pulinhos.|Mini torre do Come-Come, da Vila Sésamo|sobe e desce aos pulinhos|1|3
+0f9aa0e7|Flamingo Paddle Boats|lag|bc|1|-1|e||Pedalinhos no lago. Cobrados à parte.|Pedalinhos de flamingo no lago|pago à parte|1|1
+90dafba8|Sky Tower|lag|tr|1|122|eb||Mirante giratório de 120 metros. Cobrado à parte.|Mirante que gira em uma torre de 120 m|calmo · pago à parte|2|1

@@ -2,7 +2,7 @@
 'use strict';
 /* mapa */
 const FOLGA=[92,18,20,18];
-let mapaK=null,cam=new Set(ls.get('camadas',['b'])),alvoM=null,PIN={},vigia=0;
+let mapaK=null,cam=new Set(ls.get('camadas',['b'])),alvoM=null,PIN={},vigia=0,deu=false; // deu: a pessoa já liberou a localização desde que abriu o app
 const COMIDA={m:['Com mesa','#a33d2e'],r:['Balcão','#b8621b'],l:['Lanche','#a9731a'],d:['Doces','#b34377'],c:['Café','#7a5230'],b:['Bar','#6a4a9c']};
 async function mapa(){
   const k=K;if(!Mapa.d){Mapa.monta($('#mapa'),{aoTocar:()=>emRumo()&&alvoM===rumo.id||cartao(null)})}
@@ -43,7 +43,7 @@ async function caminho(id){
   const i=item(id)||(rumo?.id===id&&{x:rumo,n:rumo.n});if(!i)return;const ok=await localiza();if(!ok)return;
   if(!dentro()){toast('Você está fora do parque. Abrindo o caminho no Google Maps.');location.href=`https://www.google.com/maps/dir/?api=1&destination=${i.x.la},${i.x.lo}`;return}
   rumo={k:K,id,la:i.x.la,lo:i.x.lo,n:i.n,ini:Date.now()};guia();acompanha(true)}
-function fimRumo(){rumo=null;ls.set('rumo',null);if(Mapa.d)Mapa.rota(null)}
+function fimRumo(){rumo=null;ls.set('rumo',null);if(Mapa.d)Mapa.rota(null);descansa()}
 function guia(){ // cartão pequeno: para onde vão e quanto falta
   const r=rumo,i=item(r.id),el=$('#cartao');alvoM=r.id;el.hidden=false;
   el.innerHTML=`<div class="cb">${i?.t==='b'?`<button class="gd" data-more="${r.id}" aria-label="Detalhes de ${esc(r.n)}">`:'<div class="gd">'}${i?.m||mg('garfo','#ff3d8b')}<span><b>${esc(r.n)}</b><span class="sub" id="g-s"></span></span>${i?.t==='b'?'</button>':'</div>'}${eu?'':`<button class="ch" data-rota="${r.id}">Continuar</button>`}<button class="ch" data-para="1">Parar</button></div>`;
@@ -72,9 +72,11 @@ document.addEventListener('visibilitychange',()=>{ // o iPhone para o GPS com a 
   if(vigia&&(rumo||aba==='mapa')){navigator.geolocation.clearWatch(vigia);vigia=0;localiza(true)}});
 function localiza(silencio){ // só pede a posição quando a pessoa toca
   if(!navigator.geolocation){if(!silencio)toast('Este navegador não informa a localização.');return Promise.resolve(false)}
-  return new Promise(ok=>{let foi=0;const bom=p=>{eu={la:p.coords.latitude,lo:p.coords.longitude,p:p.coords.accuracy,at:Date.now()};if(eu.p>500&&!dentro()){eu=null;if(!foi){foi=1;ok(false);if(!silencio)toast('O celular passou só a localização aproximada. Ligue a Localização Precisa nos ajustes.')}return}if(Mapa.d&&mapaK===K){const[x,y]=Mapa.xy(eu.la,eu.lo);Mapa.eu({x,y,p:Math.min(80,eu.p)});acompanha()}if(!foi){foi=1;ok(true);desenha()}},mau=e=>{if(!foi){foi=1;ok(false);if(!silencio)toast(e.code===1?'A localização está bloqueada. Libere nos ajustes do navegador para ver onde você está.':'Não consegui achar sua posição. Tente em um lugar mais aberto.')}};
-    navigator.geolocation.getCurrentPosition(bom,mau,{enableHighAccuracy:true,timeout:12e3,maximumAge:3e4});if(!vigia)vigia=navigator.geolocation.watchPosition(p=>foi&&bom(p),()=>{},{enableHighAccuracy:true,maximumAge:1e4})})}
-const posso=async()=>{try{return(await navigator.permissions.query({name:'geolocation'})).state==='granted'}catch{return false}};
+  return new Promise(ok=>{let foi=0;const bom=p=>{deu=true;eu={la:p.coords.latitude,lo:p.coords.longitude,p:p.coords.accuracy,at:Date.now()};if(eu.p>500&&!dentro()){eu=null;if(!foi){foi=1;ok(false);if(!silencio)toast('O celular passou só a localização aproximada. Ligue a Localização Precisa nos ajustes.')}return}if(Mapa.d&&mapaK===K){const[x,y]=Mapa.xy(eu.la,eu.lo);Mapa.eu({x,y,p:Math.min(80,eu.p)});acompanha()}if(!foi){foi=1;ok(true);desenha()}},mau=e=>{if(!foi){foi=1;ok(false);if(!silencio)toast(e.code===1?'A localização está bloqueada. Libere nos ajustes do navegador para ver onde você está.':'Não consegui achar sua posição. Tente em um lugar mais aberto.')}};
+    navigator.geolocation.getCurrentPosition(bom,mau,{enableHighAccuracy:true,timeout:12e3,maximumAge:3e4});if(!vigia&&(aba==='mapa'||rumo))vigia=navigator.geolocation.watchPosition(p=>foi&&bom(p),()=>{},{enableHighAccuracy:true,maximumAge:1e4})})}
+function descansa(){if(vigia&&aba!=='mapa'&&!rumo){navigator.geolocation.clearWatch(vigia);vigia=0}} // GPS ligado gasta bateria: só fica no mapa ou com um caminho em andamento
+const velho=()=>!eu||Date.now()-eu.at>6e4;
+const posso=async()=>{if(deu)return true;try{return(await navigator.permissions.query({name:'geolocation'})).state==='granted'}catch{return false}};
 
 /* comer */
 let fcom='',comT=false,comido=0;
@@ -130,7 +132,7 @@ function dicas(){
   if(at&&hi?.tr>=10)add(b(hi),`<b>${esc(hi.n)} está subindo:</b> ${dePara(hi)} em 1&nbsp;hora.`,7);
   for(const o of at?up.filter(o=>o.volta&&quer(o.id)).slice(0,2):[])add(b(o),`<b>${esc(o.n)} reabriu perto das ${hm(o.volta)}.</b> Fila agora: ${tm(o.w)}.`,3);
   const dn=O.filter(o=>o.q.s==='DOWN');if(at&&dn.length&&!fechado())add(b(dn[0]),`<b>${dn.length>1?'Parados':'Parado'} agora:</b> ${esc(junta(dn.slice(0,4).map(o=>o.n)))}.`,8);
-  const nt=up.filter(o=>o.kind==='later'&&!feito(o.id)&&quer(o.id)).sort((a,b)=>(b.w-b.low[0])-(a.w-a.low[0])).slice(0,2);if(at&&nt.length)add(b(nt[0]),`<b>Deixe para mais tarde:</b> ${esc(junta(nt.map(o=>`${o.n} (${uns(o.low[0])} às ${o.low[1]}h)`)))}.`,6);
+  const nt=up.filter(o=>o.kind==='later'&&!feito(o.id)&&quer(o.id)).sort((a,b)=>(b.w-b.low[0])-(a.w-a.low[0])).slice(0,2);if(at&&nt.length)add(b(nt[0]),`<b>Deixe para mais tarde:</b> ${esc(junta(nt.map(o=>`${o.n} (às ${o.low[1]}h, ${uns(o.low[0])})`)))}.`,6);
   const ex0=expediente();if(fechado()&&(ex0?Date.now()<ex0[0]||Date.now()>ex0[1]:L)){const m=abertura().slice(0,3).map(x=>x.r);if(m.length)add(b(m[0]),`<b>Na abertura, comece por ${esc(m[0].n)}</b>${m[1]?`, depois ${esc(junta(m.slice(1).map(r=>r.n)))}`:''}. É quando a fila deles mais compensa.`,1)}
   const am=dia(Date.now()+24*HR),pa=plano(am),ca=pa?.ks[0]&&(n>=17||fechado())&&chegada(pa.ks[0],am);if(pa?.ks[0]&&n>=17&&!ca&&!r0['a'+am]){r0['a'+am]=1;Promise.all([agenda(pa.ks[0]),carrega(pa.ks[0])]).then(()=>aba==='hoje'&&seg==='dicas'&&desenha())}if(ca)add(md(pa.ks[0],'_'),`<b>Amanhã, ${esc(junta(pa.ks.map(k=>PARQUES[k].curto)))}:</b> cheguem às ${hh(ca.h)}. Abre às ${hh(ca.ab)}.`,1.5);
   for(const[d,k,x]of alertaBom())add(mg('bilhete','#a9731a'),`<b>${PARQUES[k].nome}, dia ${+d.slice(8)}.</b> ${esc(x)}`,1.2);
@@ -163,7 +165,7 @@ function carimbos(){const n=D.R.filter(r=>fui.has(r.id)).length,T=D.R.length,tit
   return`<div class="cd"><h3>${tit}</h3><p class="sub">${n} de ${T} carimbos no ${PARQUES[K].nome}. ${fui.size>n?`${fui.size} em todos os parques. `:''}Toque para carimbar.</p><div class="barra"><i style="width:${n/T*100}%"></i></div><div class="pp">${[...D.R].sort((a,b)=>fui.has(b.id)-fui.has(a.id)).map((r,i)=>`<button class="${fui.has(r.id)?'s':'n'}" style="--r:${(i*37%17)-8}deg" data-did="${r.id}" aria-pressed="${fui.has(r.id)}">${md(K,r.id,r.a)}${esc(r.n)}${fui.has(r.id)&&fuiDia[r.id]?`<br><b>${+fuiDia[r.id].slice(8)}/${fuiDia[r.id].slice(5,7)}</b>`:''}</button>`).join('')}</div></div>`}
 function hojeT(){$('#t-hoje').innerHTML=`<div class="seg">${[['dicas','Dicas'],['viagem','Viagem'],['lota','Lotação'],['pass','Carimbos']].map(([v,t])=>`<button data-seg="${v}" aria-pressed="${v===seg}">${t}</button>`).join('')}</div>`+({dicas,viagem,lota:lotacao,pass:carimbos}[seg]||dicas)();if(seg==='viagem')setTimeout(poeAlmoco,60)}
 function sobre(){$('#dlg').innerHTML=`<div class="dh">${cena(K)}<h2 tabindex="-1" autofocus>Ajustes</h2></div><div class="av"><button data-gui="-1" aria-label="Diminuir">−</button><button data-gui="1" aria-label="Aumentar">+</button><span>Altura do Gui: <b id="g-h">${NF(gui/100)} m</b></span></div><p class="sub">O selo "Com o Gui" aparece quando a altura mínima do brinquedo cabe nessa medida. Quem decide é a régua na entrada.</p>
-<p class="dp"><b>Emoção</b></p><div class="tags">${[1,2,3,4].map(n=>`<span class="tg">${barras(n)}${NIVEL[n]}: ${NIVELD[n]}</span>`).join('')}</div><p class="sub" style="margin-top:7px">A classificação é nossa. "Pós-almoço" deixa de fora tudo que gira, despenca, sacode ou é simulador.</p>
+<p class="dp"><b>Radical de 1 a 10</b></p><div class="tags">${[1,2,3,4].map(n=>`<span class="tg rd n${n}"><b>${NOTAS[n]}</b> ${NIVEL[n]}, ${NIVELD[n]}</span>`).join('')}</div><p class="sub" style="margin-top:7px">A nota é nossa e conta velocidade, queda, arrancada, giro e susto. A régua é a mesma nos 8 parques. "Pós-almoço" deixa de fora tudo que gira, despenca, sacode ou é simulador.</p>
 <p class="dp"><b>De onde vem</b></p><p class="sub">Tempos ao vivo e dos dias anteriores: <a href="https://themeparks.wiki" target="_blank" rel="noopener">ThemeParks.wiki</a>, que lê os apps oficiais. Alturas: Universal, Disney e SeaWorld. Mapa: © OpenStreetMap e Overture Maps. Clima: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Parte dos ícones: <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> (CC BY 3.0). O resto dos desenhos foi feito para este app.</p><p class="sub" style="margin-top:7px">Feito por fãs, sem ligação com a Universal, a Disney ou o SeaWorld. O que você marca fica só neste celular.</p><div class="bt"><button class="p" data-app="1">Mandar o app para alguém</button><button data-close>Fechar</button></div>`;$('#dlg').dataset.id=''}
 
 /* escolha do parque */

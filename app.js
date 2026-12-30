@@ -4,7 +4,7 @@ let hojeAberto=dia(),ocupado=false,tToast=0;
 if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)$('meta[name=viewport]').content+=',maximum-scale=1'; // só no iPhone, onde o zoom com os dedos continua funcionando
 function toast(m,ms=4200){const a=$('#aviso');a.textContent=m;a.hidden=false;if(a.showPopover){a.popover='manual';if(a.matches(':popover-open'))a.hidePopover();a.showPopover()}a.style.animation='none';a.offsetWidth;a.style.animation='';clearTimeout(tToast);tToast=setTimeout(()=>{if(a.popover&&a.matches(':popover-open'))a.hidePopover();a.hidden=true},ms)}
 function desenha(){
-  if(!K)return;document.body.className=aba;$$('main>section').forEach(s=>s.classList.toggle('on',s.id==='t-'+aba));
+  if(!K)return;descansa();document.body.className=aba;$$('main>section').forEach(s=>s.classList.toggle('on',s.id==='t-'+aba));
   $('#tabs').innerHTML=[['filas','Filas'],['mapa','Mapa'],['roteiro','Cronograma'],['comer','Comer'],['hoje','Hoje']].map(([v,t])=>`<button data-tab="${v}" aria-pressed="${v===aba}">${sv({roteiro:'rota',comer:'garfo'}[v]||v,'')}${t}</button>`).join('');
   pinta();relogio();if(!D)return;O=D.R.map(estuda);filas();
   if(aba==='mapa'){if(mapaK!==K)mapa();else if(emRumo()&&$('#cartao').hidden)guia();else{pinos();dizGuia()}}else if(aba==='roteiro'){if(document.activeElement?.tagName!=='SELECT')roteiro()}else if(aba==='comer')comer();else if(aba==='hoje'){const a=$('#t-hoje details')?.open;hojeT();if(a&&$('#t-hoje details'))$('#t-hoje details').open=true}
@@ -18,11 +18,12 @@ async function abre(k,meu){
 async function atualiza(tap){
   if(tap&&novaVersao)return renova();
   if(ocupado&&!tap)return;const k=K;if(!DD[k])return abre(k);ocupado=true;$('#go').classList.add('gira');agenda(k).then(()=>K===k&&desenha());
+  if(deu&&!vigia&&velho())localiza(true);
   try{await vivo(k);if(K!==k)return;caiu=false;$('#msg').textContent='';desenha();alertas();const ou=Object.keys(DD).find(x=>x!==k&&Object.keys(avisos).some(i=>DD[x].by[i]));if(ou)vivo(ou).then(alertas,()=>{});if(tap)toast('Tempos atualizados.',1800);historico(k).then(x=>x&&K===k&&desenha());tempo().then(x=>x&&desenha());setTimeout(()=>diasQueFaltam(k).then(n=>n&&K===k&&desenha()),2500)}
   catch{caiu=true;if(K===k)relogio();if(K===k)$('#msg').textContent=tap||!L?'Não consegui buscar os tempos. Veja o sinal e tente de novo.':''}
   finally{ocupado=false;if(K===k)$('#go').classList.remove('gira');else if(DD[K])atualiza()}}
 const achaR=id=>{const o=O.find(o=>o.id===id);if(o)return o;for(const x in DD)if(x!==K&&DD[x].by[id]&&LL[x]){const q=LL[x].q[id];return q&&{...DD[x].by[id],w:q.w,on:q.s==='OPERATING'}}};
-function alertas(){for(const id in avisos){const o=achaR(id);if(!o||!o.on||o.w===null)continue;const v=avisos[id];if(v===0||o.w<=v){delete avisos[id];ls.set('avisos',avisos);toast(v===0?`${o.n} reabriu! Fila de ${tm(o.w)}.`:`${o.n} chegou a ${tm(o.w)}. Corre!`,12e3);navigator.vibrate?.([200,100,200]);desenha();break}}}
+function alertas(){for(const id in avisos){const o=achaR(id);if(!o||!o.on)continue;const v=avisos[id];if(o.w===null&&v!==0)continue;if(v===0||o.w<=v){delete avisos[id];ls.set('avisos',avisos);toast(v===0?`${o.n} reabriu! ${o.w===null?'Ainda sem tempo de fila.':`Fila de ${tm(o.w)}.`}`:`${o.n} chegou a ${tm(o.w)}. Corre!`,12e3);navigator.vibrate?.([200,100,200]);desenha();break}}}
 function brilha(b){const q=b.getBoundingClientRect();if(!q.width||matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<10;i++){const s=document.createElement('span'),a=i*Math.PI/5;s.className='sp';s.textContent='★';s.style.cssText=`left:${q.x+q.width/2-8}px;top:${q.y+q.height/2-12}px;--x:${Math.cos(a)*56}px;--y:${Math.sin(a)*56}px`;document.body.append(s);setTimeout(()=>s.remove(),750)}}
 function carimba(id,b){if(feito(id)){fui.delete(id);delete fuiDia[id];if(ls.get('ult:'+K,{})?.id===id)ls.set('ult:'+K,null)}else{if(b)brilha(b);if(agoraR?.id===id)agoraR=null;if(rumo?.id===id){fimRumo();if(mapaK===K)cartao(null)}if(!quer(id))naoQuero(id,false);fui.add(id);fuiDia[id]=dia();if(b)ls.set('ult:'+K,{id,dia:dia()});if(avisos[id]!=null){delete avisos[id];ls.set('avisos',avisos)}}ls.set('jafui',[...fui]);ls.set('fuidia',fuiDia)}
 function naoQuero(id,nao,volta){ // tira do cronograma (ou devolve) e desfaz o que estava combinado com esse brinquedo
@@ -30,7 +31,7 @@ function naoQuero(id,nao,volta){ // tira do cronograma (ou devolve) e desfaz o q
   if(volta)for(const c of Object.keys(localStorage))if(c.startsWith('rot:')&&DD[c.slice(4).split('@')[0]]?.by[id]){const r=ls.get(c,null);if(r?.sel&&!r.auto&&!r.sel[id]){r.sel[id]=1;ls.set(c,r)}}}
 async function manda(t){try{if(navigator.share)return await navigator.share({text:t})}catch(e){if(e?.name==='AbortError')return}try{await navigator.clipboard.writeText(t);toast('Copiado! Agora é só colar no grupo da família.')}catch{open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')}}
 const topoM=()=>{$('main').scrollTop=0};
-function vai(a){if(a==='roteiro'){diaR=modoR=parteR=parqR='';marcando=null;montando=comendo=false}if(a!==aba){aba=a;tudo=comT=lotT=montando=false;comido=0;desenha();topoM()}else{topoM();if(a==='roteiro')roteiro()}if(a==='mapa')posso().then(s=>s&&localiza(true));if(a==='comer'||a==='roteiro')posso().then(s=>s&&!eu&&localiza(true));if(a==='hoje'&&seg==='viagem')horarios()}
+function vai(a){if(a==='roteiro'){diaR=modoR=parteR=parqR='';marcando=null;montando=comendo=false}if(a!==aba){aba=a;tudo=comT=lotT=montando=false;comido=0;desenha();topoM()}else{topoM();if(a==='roteiro')roteiro()}if(a==='mapa')posso().then(s=>s&&localiza(true));if(a==='comer'||a==='roteiro')posso().then(s=>s&&velho()&&localiza(true));if(a==='hoje'&&seg==='viagem')horarios()}
 async function horarios(){const ks=[...new Set(Object.keys({...VIAGEM,...ls.get('plano',{})}).filter(d=>d>=dia()).flatMap(d=>plano(d).ks))].filter(k=>!SS[k]||!DD[k]);if(ks.length){await Promise.all(ks.flatMap(k=>[agenda(k),carrega(k)]));if(aba==='hoje'&&seg==='viagem')desenha();if(K)reescolhe()}}
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(e.target.id==='dlg')return $('#dlg').close();if(!b)return;const s=b.dataset,tem=x=>x in s,dlg=$('#dlg');
