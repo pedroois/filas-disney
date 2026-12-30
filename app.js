@@ -79,6 +79,7 @@ let tSel=0;document.addEventListener('focusin',e=>{if(e.target.tagName==='SELECT
 document.addEventListener('change',e=>{const t=e.target,rk=diaR?plano(diaR).ks[0]:plan?.A||K,rd=diaR||dia(),ja=!!plan?.ja&&!diaR;
   if(t.id==='s-o'){ordem=t.value;ls.set('aba',ordem)}else if(t.id==='s-t')fil.t=t.value;else if(t.id==='s-e')fil.e=+t.value;else if(t.id==='r-i'||t.id==='r-f'){const x=rotDados(rk,rd,ja);x[t.id==='r-i'?'ini':'fim']=t.id==='r-i'?t.value:+t.value;ls.set(rotK(rk,rd,ja),x)}
   else if(t.id==='r-c'){const v=t.value;if(v==='ja')entraram();else poeChegada(v===''||v==='x'?null:+v);modoR='adapta';parteR='';marcando=null;montando=false;t.blur();desenha();topoM();if(vindo())toast('Combinado! O plano começa na chegada.',2500);return}
+  else if(t.id==='r-e'){const v=t.value;ls.set('segundo',v===''?null:{d:dia(),k:t.dataset.k,h:+v});if(v){const x=rotDados(rk,rd,true);if(!x.troca){x.troca=1;ls.set(rotK(rk,rd,true),x)}}t.blur();desenha();toast(v?'Combinado! O plano se ajustou.':plan?.B?'Certo, o app escolhe a melhor hora.':'Certo, sem hora marcada.',2500);return}
   else if(t.id==='p-d'){const p=ls.get('plano',{}),d=t.dataset.d;if(!t.value)delete p[d];else p[d]=t.value==='livre'?[]:t.value.split(',');ls.set('plano',p);if(d===dia())ls.set('parque',null);fichaDia(d);desenha();horarios();return}else return;
   tudo=false;t.blur();desenha()});
 document.addEventListener('pointerdown',mira);document.addEventListener('pointermove',e=>e.target.closest?.('.gr')&&mira(e));
