@@ -6,7 +6,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,x=>`&#${x.charCodeAt(0)};`);
 const tn=m=>{m=Math.round(m);return m<60?`${m}`:`${Math.floor(m/60)}h${m%60?String(m%60).padStart(2,'0'):''}`},tm=m=>tn(m)+(Math.round(m)<60?' min':''),tg=m=>tn(m)+(Math.round(m)<60?' <small>min</small>':''),uns=m=>Math.round(m)<60?`uns ${tm(m)}`:`cerca de ${tn(m)}`;
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const fmt=(o,l='pt-BR')=>{const f=new Intl.DateTimeFormat(l,{timeZone:TZ,...o});return d=>f.format(d)};
-const hm=fmt({hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),iso=fmt({year:'numeric',month:'2-digit',day:'2-digit'},'sv-SE');
+const hm0=fmt({hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),hm=t=>hm0(t).replace(/^0(?=\d:)/,''),iso=fmt({year:'numeric',month:'2-digit',day:'2-digit'},'sv-SE');
 const HR=36e5,dia=(t=Date.now())=>iso(t-4*HR); // o dia do parque só vira às 4h da manhã
 const hora=t=>{const[a,b]=hm(t).split(':'),h=+a+b/60;return h<4?h+24:h};
 const hh=x=>{const m=Math.round(x*60);return`${Math.floor(m/60)%24}:${String(m%60).padStart(2,'0')}`};
@@ -171,7 +171,8 @@ function planeja(ids,o){
   const segue=(e,n)=>{const r=N[n],bit=1n<<BigInt(n),pr=o.prim&&!e.x;if(e.x&bit||pr&&r.id!==o.prim)return null;
     let t=e.t,l=e.l,p=e.p,at=0,z=null;if(!pr&&p<come.length&&t>=come[p][0]-.1){z={t,nome:come[p][1]};at=Math.max(0,t-come[p][0])*.8;t+=.75+lota(t)/60;l=t+DIG;p++}
     const m=e.u==null?(dentro()?metros(eu,r)*1.35:330):D.anda(e.u,r.i),c0=t+m/65/60,cal=calmo(r);let ch=c0,w=esp(r,ch);if(!cal&&!pr){for(let y=0;y<2&&ch+w/60<l;y++){ch=l-w/60;w=esp(r,ch)}ch=Math.max(ch,l-w/60)} // a fila também conta como digestão
-    const emb=ch+w/60;if(ch>o.fim-.08||emb>o.fim+(o.folga||0)||!abertoAs(r,ch))return null;
+    if(o.nao&&!pr&&ch<o.nao[1]&&ch+(w+DURA[r.t])/60>o.nao[0]){ch=o.nao[1];w=esp(r,ch)} // a hora dos fogos fica livre
+    const emb=ch+w/60,F=pr&&o.ate||o.fim;if(ch>F-.08||emb>F+(o.folga||0)||!abertoAs(r,ch))return null;
     return{t:emb+DURA[r.t]/60+RESPIRO,u:r.i,x:e.x|bit,p,l,q:e.q,f:e.f+w,z:e.z+custo(w)+at+(ch-c0)*.5,v:e.v+(o.antes===r.id&&!e.x?.15:0)+(pr?9:ids[r.id]===2?5:ids[r.id]===3?ch<l?(.24+VALOR[r.es]*.25)*(fui.has(r.id)||jaVai.has(r.id)?.6:1):-9:vale(r)),a:e,n:{r,i:n,t:ch,w:Math.round(w),m:Math.round(m),c:ch<l,z,emb,l}}};
   // ajuste fino: põe, tira, troca e muda de lugar (um ou dois seguidos) enquanto o dia melhora
   const ordem=e=>{const s=[];for(;e?.n;e=e.a)s.unshift(e.n.i);return s},testa=s=>{let e=e0,b=e0;for(const n of s){e=n<0?pausa(e):segue(e,n);if(!e)return null;if(obj(e)>obj(b))b=e}return b};

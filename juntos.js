@@ -47,7 +47,9 @@ function sinalJ(){
 const doDiaJ=(d=dia())=>(plano(d)?.ks||[]).filter(k=>GRUPO.includes(k)),pertoJ=()=>{const s=sinalJ();if(s)return[s];const p=doDiaJ();return p.length>1&&hora(Date.now())<14.5?[p[0]]:p}; // sem sinal nenhum, vale o plano do dia: de manhã, o primeiro parque
 const ondeJ=()=>{const v=k=>DD[k]&&GRUPO.includes(k);return v(baseJ)?baseJ:rumo&&v(rumo.k)?rumo.k:sinalJ()||doDiaJ().find(v)||GRUPO.find(v)||'usf'};
 const idaJ=k=>!aquiJ.length||aquiJ.includes(k)?0:k==='epic'||aquiJ.every(x=>x==='epic')?1.8:.4; // trocar de parque também custa: uns 10 min a pé entre Universal e Islands, uns 45 de ônibus ou carro até o Epic
-const daqui=o=>K!=='uni'||idaJ(o.k)<1,emJ=()=>K==='uni'?` em ${junta(D.ks.filter(k=>idaJ(k)<1).map(k=>PARQUES[k].curto))}`:''; // as dicas falam só dos parques em que dá para ir agora
+const fechouJ=k=>{const o=expediente(k);return K==='uni'&&!!o&&Date.now()>o[1]&&!fechado()}; // o Universal fecha antes do Islands
+const daqui=o=>K!=='uni'||idaJ(o.k)<1&&!fechouJ(o.k),emJ=()=>K==='uni'?` em ${junta(D.ks.filter(k=>idaJ(k)<1).map(k=>PARQUES[k].curto))}`:''; // as dicas falam só dos parques em que dá para ir agora
+const umNome=l=>l.filter((o,i)=>l.findIndex(x=>x.n===o.n)===i); // o Hogwarts Express e a Ollivanders existem nos dois parques
 const passaH=(a,b)=>a==='epic'||b==='epic'?.75:.25,passaT=(a,b)=>a==='epic'||b==='epic'?'uns 45 min ao todo, no ônibus grátis entre os parques ou de carro':'uns 10 min a pé, ou de Hogwarts Express';
 const donoJ=id=>id.includes('@')?id.split('@')[1]:D?.by[id]?.k||D?.C.find(c=>c.id===id)?.k||D?.sk?.[id]||ondeJ(); // de qual dos três é esse lugar
 const donoR=id=>K!=='uni'&&D?.by[id]?K:Object.keys(DD).find(k=>DD[k].by[id])||K;

@@ -42,7 +42,7 @@ function pinta(){
 function cabeTitulo(){const h=$('.t h1');let z=innerWidth>760?34:25;h.style.fontSize=z+'px';while(z>12&&h.scrollWidth>h.clientWidth)h.style.fontSize=--z+'px'}
 function relogio(){
   const p=[],o=expediente();if(L){const m=Math.floor((Date.now()-L.at)/6e4);p.push(caiu&&m>1?`Sem sinal · filas das ${hm(L.at)}`:m<2?`Filas das ${hm(L.at)}`:m<60?`Filas de ${m} min atrás`:`Filas das ${hm(L.at)}, desatualizadas`)}else p.push(caiu?'Sem sinal':'Buscando os tempos…');
-  if(o&&L&&Date.now()<o[0]&&fechado()){const c=chegada(K==='uni'?ondeJ():K,dia());if(c&&hora(Date.now())<c.h+.05)p[0]=`chegue às ${hh(c.h)}`}
+  if(o&&L&&Date.now()<o[0]&&fechado()){const c=chegada(K==='uni'?ondeJ():K,dia());if(c&&hora(Date.now())<c.h+.05)p[0]=`na catraca às ${hh(c.h)}`}
   if(o){const n=Date.now();p.push(n<o[0]?`abre às ${hm(o[0])}`:n<o[1]?`${caiu?'':'aberto '}até ${hm(o[1])}`:'fechado agora')}
   if(!caiu&&clima&&Date.now()-clima.at<72e5)p.push(Math.round(clima.t)+'°');$('#quando').textContent=p.join(' · ')}
 
@@ -79,7 +79,7 @@ function filas(){
   $('#areas').innerHTML=['_',...Object.keys(P.areas)].map(a=>`<button data-area="${a}" aria-pressed="${a===area}">${md(K,a,a,a===boa?'boa':'')}${a==='_'?'Tudo':P.areas[a][1]}</button>`).join('');$('#areas').dataset.boa=boa||'';
   // as três que mais valem a pena; com o parque fechado, por onde começar
   const fe=fechado(),V=O.filter(visivel),pk=$('#pick'),dig=!fe&&comeu&&Date.now()-comeu<DIG*HR&&hh(h5(hora(comeu+DIG*HR))),velha=L&&Date.now()-L.at>9e5,pos=o=>o.t==='ij'?3:o.w>90?2:o.kind==='later'?1:0;
-  const c=V.filter(o=>o.on&&o.w!==null&&!feito(o.id)&&quer(o.id)&&(!dig||calmo(o))).sort((a,b)=>pos(a)-pos(b)||a.nota-b.nota).slice(0,3),n1=c.length>1,cel=(o,z)=>`<button data-more="${o.id}">${md(K,o.id,o.a)}<span><strong>${z}</strong><b>${junto(o.n)}</b>${K==='uni'?`<i>${PARQUES[o.k].curto}</i>`:''}</span></button>`,vazia=area!=='_'&&!O.some(o=>o.a===area);pk.hidden=!L;
+  const c=(fe?[]:V).filter(o=>o.on&&o.w!==null&&!fechouJ(o.k)&&!feito(o.id)&&quer(o.id)&&(!dig||calmo(o))).sort((a,b)=>pos(a)-pos(b)||a.nota-b.nota).slice(0,3),n1=c.length>1,cel=(o,z)=>`<button data-more="${o.id}">${md(K,o.id,o.a)}<span><strong>${z}</strong><b>${junto(o.n)}</b>${K==='uni'?`<i>${PARQUES[o.k].curto}</i>`:''}</span></button>`,vazia=area!=='_'&&!O.some(o=>o.a===area);pk.hidden=!L;
   if(c.length&&!fe)pk.innerHTML=`<em>${dig?`Tranquilos até as ${dig}`:velha?`Melhores às ${hm(L.at)}`:c.some(o=>pos(o)||o.g>=1.5&&o.w>30)?n1?'As melhores opções de agora':'A melhor opção de agora':fil.alm?n1?'Tranquilos que valem a pena':'Tranquilo que vale a pena':n1?'Valem mais a pena agora':'Vale a pena agora'}</em>`+c.map(o=>cel(o,tg(o.w))).join('');
   else{const m=fe?abertura().filter(x=>visivel(x.r)).slice(0,3):[];pk.innerHTML=m.length?`<em>${Date.now()<(expediente()?.[0]||0)?'Na abertura, comece por':'Fechado. Na abertura, comece por'}</em>${soHospede()?'<button class="ent" data-entrou="1">Já entramos</button>':''}`+m.map(x=>cel(x.r,hh(h5(x.t)))).join(''):`<p>${md(K,area)}${vazia?'Aqui só tem lojas, comida e shows':fe?K==='uni'?'Parques fechados agora':'Parque fechado agora':dig?`Barriga cheia: radicais só às ${dig}`:V.some(o=>o.on&&!feito(o.id)&&quer(o.id))?'Aberto, mas sem tempo de fila':V.some(o=>o.on&&!feito(o.id))?'Só sobraram os que vocês não querem':V.some(o=>o.on)?'Você já foi em tudo que dá!':O.some(o=>o.on)?'Nada aberto com esse filtro':'Nenhum brinquedo aberto agora'}</p>`}
   // lista
