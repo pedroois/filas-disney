@@ -60,8 +60,8 @@ function acompanha(ini){ // a cada posição nova a linha sai de onde a pessoa e
     novo=fora&&(c.d>45||r.f>2||r.f>1&&n-r.t0>3500||n-(r.vt||0)<1e4)&&n-(r.nv||0)>4e3;if(novo){r.nv=n;r.vt=0}}
   if(novo){const v=[...H].reverse().find(h=>Math.hypot(a[0]-h[0],a[1]-h[1])>12),x=Mapa.acha(a,q,v&&[a[0]-v[0],a[1]-v[1]]),[y,z]=x.p.slice(-2);r.p=x.p;r.pf=Math.hypot(y[0]-z[0],y[1]-z[1]);r.f=0;c=Mapa.corta(r.p,a)}
   r.m=c.m;const falta=c.m-r.pf;r.f0??=falta;if(falta>35||falta<r.f0-10||n-r.ini>2e4)r.longe=1;
-  r.c=r.longe&&(falta<=15||Math.hypot(a[0]-q[0],a[1]-q[1])<=20)?(r.c||0)+1:0; // uma leitura ruim do GPS não vale como chegada
-  if(r.c>=(eu.p<=30?3:15)){const id=r.id,nome=r.n;fimRumo();if(alvoM===id)cartao(id);return toast(`Vocês chegaram: ${nome}.`,6e3)}
+  r.c=r.longe&&(falta<=15||Math.hypot(a[0]-q[0],a[1]-q[1])<=20)?(r.c||0)+1:Math.max(0,(r.c||0)-1); // uma leitura ruim do GPS não vale como chegada, nem apaga as boas
+  if(r.c>=(eu.p<=15?3:eu.p<=40?10:15)){const id=r.id,nome=r.n;fimRumo();if(alvoM===id)cartao(id);return toast(`Vocês chegaram: ${nome}.`,6e3)}
   Mapa.rota(c.p);if($('#cartao').hidden||alvoM===r.id&&$('#cartao [data-rota]'))guia();else dizGuia();olha(c,novo);
   if(!r.sv||n-r.sv>8e3){r.sv=n;ls.set('rumo',{k:r.k,id:r.id,la:r.la,lo:r.lo,n:r.n,at:n})}}
 const folgaG=()=>[innerHeight<480?56:112,74,50+(innerWidth<760?Math.max($('#cartao').offsetHeight,emRumo()?75:0):0),40]; // deixa livre o lugar do cartão, também o do caminho, que volta logo
