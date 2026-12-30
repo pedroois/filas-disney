@@ -3,6 +3,7 @@
 const GRUPO=['usf','ioa'],daUni=k=>k==='uni'||GRUPO.includes(k);
 Object.defineProperty(PARQUES,'uni',{value:{nome:'Universal + Islands',curto:'Tudo',f:'Righteous',lema:'Os dois parques numa lista só',ceu:['#150b40','#5a2f9c','#f08a5a'],c:'#5b3fb0',
   areas:Object.fromEntries(GRUPO.map(k=>[k,[PARQUES[k].nome,PARQUES[k].curto,PARQUES[k].c]]))}}); // não entra nas listas de parques: só existe como "Tudo"
+{const m=ls.get('plano',{}),v=Object.keys(m).filter(d=>m[d]?.[1]&&m[d].includes?.('epic'));if(v.length){for(const d of v)delete m[d];ls.set('plano',m)}} // o app deixou de juntar o Epic a outro parque: esses dias voltam ao calendário da família
 const LOGOJ=`<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="17" cy="28" r="11.500" stroke="#fff6e0" stroke-width="4"/><circle cx="31" cy="28" r="11.500" stroke="#ffd257" stroke-width="4"/><path d="M24 18.900a11.500 11.500 0 0 1 4.300 7.100" stroke="#fff6e0" stroke-width="4"/>${S(24,8.5,7)}</svg>`;
 SCENE.uni=`<defs><linearGradient id="jl" x1="1" x2="0"><stop offset="0" stop-color="#fff3b8" stop-opacity=".8"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></linearGradient><linearGradient id="jb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient></defs>
 <g fill="#fff">${stars(38,8)}</g><path class="hz" fill="url(#jb)" d="M262 150 226-10h40zM300 150l58-168h36z"/>
@@ -23,7 +24,7 @@ function une(){ // uma ficha só com os dois; a "área" de cada brinquedo passa 
 function leJunto(){const l=lidosJ().map(leJ);return l.length?{at:Math.min(...l.map(x=>x.at)),q:Object.assign({},...l.map(x=>x.q)),co:Object.assign({},...l.map(x=>x.co)),sh:l.flatMap(x=>x.sh)}:null}
 async function vivoJ(){
   const t0=Date.now(),z=setTimeout(()=>K==='uni'&&D&&desenha(),1500),r=await Promise.allSettled(GRUPO.map(async k=>{if(!DD[k]&&!await carrega(k))throw Error(k);await vivo(k);if(K==='uni'&&(!(L&&D?.ks.includes(k))||Date.now()-t0>1500))desenha()}));clearTimeout(z);if(!r.some(x=>x.status==='fulfilled'))throw Error('vazio');
-  foraJ=GRUPO.filter(k=>!DD[k]||!LL[k]||Date.now()-LL[k].at>6e5);if(K!=='uni')return L;
+  const v=GRUPO.filter(k=>!DD[k]||!LL[k]||Date.now()-LL[k].at>6e5);if(v.length===GRUPO.length)throw Error('velho');foraJ=v;if(K!=='uni')return L; // nenhuma é de agora: o celular dormiu no meio do pedido
   for(const k of GRUPO)if(LL[k]&&Date.now()-LL[k].at<6e4){L=LL[k];guarda()}D=une();return L=leJunto()}
 const avisoJ=()=>K==='uni'&&foraJ.length?`Sem as filas do ${junta(foraJ.map(k=>PARQUES[k].curto))} por enquanto.`:'';
 const emCada=async f=>{let n=0;for(const k of GRUPO)if(DD[k]&&await f(k))n++;return n>0}; // um de cada vez, sem afogar o sinal
