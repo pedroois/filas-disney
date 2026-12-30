@@ -1,5 +1,7 @@
 // Liga tudo: abre no parque do dia, atualiza sozinho e responde aos toques.
 'use strict';
+let toque2=[-1e4,0,0],fecha2=false; // hora e lugar do toque que fechou a ficha (ou tirou um brinquedo): o segundo toque de um toque duplo não aperta o que apareceu embaixo do dedo
+document.addEventListener('click',e=>{if(e.isTrusted&&quando(e)-toque2[0]<500&&Math.hypot(e.clientX-toque2[1],e.clientY-toque2[2])<40)return e.stopImmediatePropagation();fecha2=$('#dlg').open||!!e.target.closest?.('[data-naoq]')},true);
 const quando=e=>Math.abs(e.timeStamp-performance.now())<3e3?e.timeStamp:performance.now(); // a hora do toque de verdade, não a hora em que o celular conseguiu atender
 let hojeAberto=dia(),ocupado=false,tToast=0,mudo=-1e9; // até a hora "mudo", o segundo toque de um toque duplo não faz nada
 if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)$('meta[name=viewport]').content+=',maximum-scale=1'; // só no iPhone, onde o zoom com os dedos continua funcionando
@@ -44,7 +46,7 @@ document.addEventListener('click',async e=>{
   if(tem('tab'))return vai(s.tab);if(tem('seg')){seg=s.seg;ls.set('seg',seg);desenha();topoM();if(seg==='viagem')horarios();return}
   if(tem('fil')){fil[s.fil]=!fil[s.fil];if(s.fil==='gui')ls.set('fgui',fil.gui);tudo=false;return desenha()}if(tem('tudo')){tudo=true;return filas()}if(tem('comt')){comT=true;return comer()}if(tem('lot')){lotT=true;return hojeT()}
   if(tem('did')){const dentroDlg=dlg.contains(b);carimba(s.did,b);if(dentroDlg)dlg.close();desenha();if(s.rot&&feito(s.did))toast('Boa! O resto do dia se ajustou.',2500);else if(!dentroDlg&&aba==='filas')$(`.ck[data-did="${s.did}"]`)?.focus({preventScroll:true});return}
-  if(tem('naoq')){const id=s.naoq,nao=quer(id),n=Object.values(DD).map(j=>j.by[id]).find(Boolean)?.n||'O brinquedo';naoQuero(id,nao,!nao);if(dlg.open)dlg.close();desenha();mudo=performance.now()+350;setTimeout(()=>{mudo=performance.now()+350});return toast(nao?`${n} fica fora do cronograma.`:`${n} pode entrar no cronograma de novo.`,3e3)}
+  if(tem('naoq')){const id=s.naoq,nao=quer(id),n=Object.values(DD).map(j=>j.by[id]).find(Boolean)?.n||'O brinquedo';naoQuero(id,nao,!nao);if(dlg.open)dlg.close();desenha();return toast(nao?`${n} fica fora do cronograma.`:`${n} pode entrar no cronograma de novo.`,3e3)}
   if(tem('nomapa')){dlg.close();const c=D.C.find(c=>c.id===s.nomapa);cam=new Set(s.nomapa[0]==='*'?['c',s.nomapa.slice(0,2)]:[...cam,c?'c':D.by[s.nomapa]?'b':'s']);if(aba!=='mapa'){aba='mapa';desenha();await mapa()}else mapa();return cartao(s.nomapa)}
   if(tem('semlugar'))return toast('Não achamos o ponto exato deste quiosque. Procure o nome no mapa oficial do parque.');
   if(tem('gmapa')){cam=new Set(['c','*'+s.gmapa]);aba='mapa';desenha();await mapa();Mapa.mexe();return Mapa.cabe(gostos(s.gmapa).filter(g=>g.la).map(g=>Mapa.xy(g.la,g.lo)),500,folgaG())}
@@ -57,7 +59,7 @@ document.addEventListener('click',async e=>{
   if(tem('so')){const x='*'+s.so,on=cam.has(x);cam.delete('*p');cam.delete('*c');if(!on)cam.add(x);if($('#cartao').hidden===false)cartao(null);sub();pinos();if(!on)Mapa.mexe();return on||Mapa.cabe(gostos(s.so).filter(g=>g.la).map(g=>Mapa.xy(g.la,g.lo)),500,folgaG())}
   if(tem('z')){if(s.z!=='eu'&&!(rumo?.cola&&Mapa.dedo<=rumo.cola&&s.z!=='tudo'))Mapa.mexe();if(s.z==='mais')Mapa.zoom(1.6);else if(s.z==='menos')Mapa.zoom(.625);else if(s.z==='tudo')Mapa.tudo(500,FOLGA);else{b.classList.add('on');if(await localiza()){if(dentro()){const[x,y]=Mapa.xy(eu.la,eu.lo);Mapa.voa(x,y,Math.max(1.8,Mapa.v.s),600);if(emRumo())rumo.cola=Date.now()}else toast('Você está fora deste parque agora.')}else b.classList.remove('on')}return}
   if(tem('pino'))return cartao(s.pino);if(tem('cartao')){vezC++;return cartao(null)}if(tem('rota')){mudo=performance.now()+400;return caminho(s.rota)}if(tem('para')){mudo=performance.now()+400;vezC++;fimRumo();return cartao(null)}
-  const rb=diaR?plano(diaR).ks[0]:plan?.A||K,rk=()=>parqR||rb,rd=diaR||dia(),ja_=!!plan?.ja&&!diaR,grava=(r,k=rk())=>{const v=ls.get(rotK(k,rd,ja_),null)||ls.get(rotK(k,rd),null);if(!r.auto&&v?.sel&&!v.auto)for(const i in v.sel)if(!quer(i))r.sel[i]??=v.sel[i];ls.set(rotK(k,rd,ja_),r)}; // o que não querem fica guardado, com a ★, para voltar igual
+  const rb=diaR?plano(diaR).ks[0]:plan?.A||K,rk=()=>parqR||rb,rd=diaR||dia(),ja_=!!plan?.ja&&!diaR,grava=(r,k=rk())=>ls.set(rotK(k,rd,ja_),r);
   if(tem('sel')){const nq=!quer(s.sel);if(nq)naoQuero(s.sel,false);const r=rotDados(rk(),rd,ja_),v=nq?0:r.sel[s.sel]||0;if(v===2)delete r.sel[s.sel];else r.sel[s.sel]=v+1;delete r.auto;grava(r);montando=true;return roteiro()}
   if(tem('limpa')){const r=rotDados(rk(),rd,ja_);r.sel={};delete r.auto;grava(r);montando=true;return roteiro()}if(tem('monta')){montando=false;parqR='';roteiro();return topoM()}if(tem('escolhe')){montando=true;parqR='';roteiro();return topoM()}
   if(tem('qual')){parqR=s.qual;return roteiro()}if(tem('op')){const r=rotDados(rb,rd,ja_);r[s.op]=r[s.op]?0:1;grava(r,rb);return roteiro()}if(tem('comendo')){comendo=!comendo;return roteiro()}if(tem('comi')){comeu=s.comi==='x'?0:Date.now()-s.comi*6e4;ls.set('comeu',comeu);comendo=false;return desenha()}
@@ -91,3 +93,4 @@ if('serviceWorker'in navigator&&/^https:|\/\/localhost/.test(location.origin)){c
   sw.addEventListener('controllerchange',()=>{if(!tinha||novaVersao)return;novaVersao=true;if(!mexeu&&performance.now()<15e3)renova()});
   sw.register('sw.js',{updateViaCache:'none'}).then(r=>{vigiaSW=r}).catch(()=>{});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(novaVersao&&!$('#dlg').open&&!rumo)return renova();if(vigiaSW&&Date.now()-viSW>5*6e4){viSW=Date.now();vigiaSW.update().catch(()=>{})}})}
+document.addEventListener('click',e=>{if(fecha2&&!$('#dlg').open)toque2=[performance.now(),e.clientX,e.clientY];fecha2=false});

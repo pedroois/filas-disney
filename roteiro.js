@@ -6,8 +6,8 @@ const carrega=async k=>{if(DD[k])return DD[k];try{const j=prepara(await busca(`d
 const outro=(D,r)=>/^Hogwarts Express/.test(r.n)||r.t==='an'&&D.R.some(q=>q!==r&&q.t==='an'&&q.pop>r.pop); // o trem leva para o outro parque, e o safári da noite é o mesmo passeio
 const serve=(k,r)=>{const q=LL[k]?.q[r.id];return!q||q.s==='OPERATING'||q.s==='CLOSED'&&hora(Date.now())<abreR(r)}; // ainda dá para ir hoje?
 function rotDados(k=K,d=dia(),ja=false){ // enquanto a pessoa não escolhe, entram os mais procurados
-  const v=ls.get('rot:'+k,null),g=ja&&ls.get(rotK(k,d,true),null)||ls.get(rotK(k,d),null)||(v?.dia===d?{sel:v.sel,fim:v.fim,auto:v.auto}:null),s={ini:'agora',fim:0,almo:1,jant:1,ante:0,troca:1,...(g||{auto:1})};if(!s.auto&&s.sel){for(const id in s.sel)if(!quer(id))delete s.sel[id];return s}
-    s.sel=Object.fromEntries(DD[k].R.filter(r=>!LEVES.has(r.t)&&r.pop>0&&quer(r.id)&&!outro(DD[k],r)&&(!fil.gui||comGui(r))&&(!ja||!feito(r.id)&&serve(k,r))).sort((a,b)=>VALE0(b)-VALE0(a)).slice(0,14).map(r=>[r.id,1]));return s}
+  const v=ls.get('rot:'+k,null),g=ja&&ls.get(rotK(k,d,true),null)||ls.get(rotK(k,d),null)||(v?.dia===d?{sel:v.sel,fim:v.fim,auto:v.auto}:null),s={ini:'agora',fim:0,almo:1,jant:1,ante:0,troca:1,...(g||{auto:1})};if(!s.auto&&s.sel){const t={...s.nq,...s.sel};s.sel={};s.nq={};for(const id in t)(quer(id)?s.sel:s.nq)[id]=t[id];return s} // nq: a escolha de quem saiu com "Não quero ir", com a ★, para voltar igual
+    const l=DD[k].R.filter(r=>!LEVES.has(r.t)&&r.pop>0&&!outro(DD[k],r)&&(!fil.gui||comGui(r))&&(!ja||!feito(r.id)&&serve(k,r))).sort((a,b)=>VALE0(b)-VALE0(a)),um=l=>Object.fromEntries(l.map(r=>[r.id,1]));s.sel=um(l.filter(r=>quer(r.id)).slice(0,14));s.nq=um(l.filter(r=>!quer(r.id)));return s}
 const soma=k=>DD[k].R.filter(r=>!LEVES.has(r.t)&&r.pop>0&&quer(r.id)&&(!fil.gui||comGui(r))).reduce((s,r)=>s+VALE(r),0);
 const comCalmos=(k,ids,ja)=>{const o={...ids};DD[k].R.filter(r=>calmo(r)&&!(r.id in o)&&r.pop>0&&quer(r.id)&&!outro(DD[k],r)&&(!ja||!feito(r.id)&&serve(k,r))).sort((a,b)=>VALE(b)-b.pop*.012-VALE(a)+a.pop*.012).slice(0,5).forEach(r=>o[r.id]=3);return o};
 function refeicoes(k,d,ini,fim,s,ja,ult=0){ // o que ainda falta comer nesse dia, em uma ou mais combinações de hora
@@ -41,7 +41,7 @@ function doDia(ks,d,ja){
     const am=al.filter(x=>x[1]==='Almoço'),tarde=am.find(x=>x[0]>troca-1.6),m=tarde?Math.max(ini,Math.min(tarde[0],14,troca-.5)):0;
     const p=roda(A,d,{ini,fim:m||troca,folga:m?0:.25,vivo:ja,come:tarde?[]:am,leve,de,prim},comCalmos(A,ids,ja));sobe(A,p);
     // acabou cedo o que queriam no primeiro parque: passam logo para o segundo, e o almoço vai junto
-    const comeuA=p.s.some(x=>x.pausa),cedo=p.t<(m||troca)-.75,la=cedo&&!comeuA;let t=cedo?p.t:Math.max(p.t,m||troca-.25),l=0;if(m&&!cedo){l=t+.75+lota(t)/60+DIG;Q.push({tp:'come',t,nome:'Almoço',l,k:A});t=l-DIG}
+    const comeuA=p.s.some(x=>x.pausa),cedo=p.t<(m||troca)-.75,la=cedo&&!comeuA;let t=cedo?p.t:Math.max(p.t,m||troca-.25),l=p.s.find(x=>x.pausa)?.l||0;if(m&&!cedo){l=t+.75+lota(t)/60+DIG;Q.push({tp:'come',t,nome:'Almoço',l,k:A});t=l-DIG}
     Q.push({tp:'troca',t,k:B});t+=.25;const sb=rotDados(B,d,ja),ib={};for(const id in sb.sel){const r=DD[B].by[id];if(r&&!(ja&&feito(id))&&!semVez(B,r))ib[id]=sb.sel[id]}
     const nm=new Set(p.s.filter(x=>x.r).map(x=>x.r.n)),c=comCalmos(B,ib,ja);for(const i in c)if(c[i]!==2&&nm.has(DD[B].by[i].n))delete c[i];const q=refeicoes(B,d,t,FF,{...s,almo:la?s.almo:0},ja,la?0:m||am[0]?.[0]||0).map(j=>{const q=roda(B,d,{ini:t,fim:Math.min(FF,FB),folga:sai?0:.7,vivo:false,come:j,leve:l||leve,de:null},c);return{...q,v:q.v-penaR(j)}}).reduce((x,y)=>y.v>x.v?y:x);
     sobe(B,q);return{Q,f:p.f+q.f,fora:[...p.fora,...q.fora],t:q.t,v:p.v+q.v-penaR(la?[]:m?[[m,'Almoço']]:am)+bonus,al}};
