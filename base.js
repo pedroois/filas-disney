@@ -43,7 +43,7 @@ const casa=(x,a,b)=>x<a[0]?b[0]+x-a[0]:x<14?14-(14-x)*(14-b[0])/(14-a[0]):x>17&&
 const le=(p,x)=>{const i=x-7.5,a=Math.floor(i),t=i-a,u=p[a]??null,v=p[a+1]??null;return u!==null&&v!==null?u+(v-u)*t:t<.5?u:v};
 function passado(j,alvo=dia()){ // junta os dias que vêm no app com os que este celular já buscou
   const T={},x=ls.get('dias:'+j.k,{}),h=dia();j.dias.forEach((d,i)=>T[d]=id=>j.h[id]?.[i]);for(const d in x)T[d]=id=>x[d][id];
-  j.ds=Object.keys(T).filter(d=>d<h).sort().slice(-7);const al=horario(j,alvo),hs=j.ds.map(d=>{const b=horario(j,d);return al&&b&&(Math.abs(al[0]-b[0])>.1||Math.abs(al[1]-b[1])>.6)?b:null});
+  j.ds=Object.keys(T).filter(d=>d<h||d===h&&alvo>h).sort().slice(-7);const al=horario(j,alvo),hs=j.ds.map(d=>{const b=horario(j,d);return al&&b&&(Math.abs(al[0]-b[0])>.1||Math.abs(al[1]-b[1])>.6)?b:null});
   for(const r of j.R){r.ps=j.ds.map((d,n)=>{const s=T[d](r.id);if(!s)return Array(17).fill(null);const p=[...s].map(c=>c==='-'?null:B62.indexOf(c)*5);return hs[n]?p.map((_,i)=>le(p,casa(i+7.5,al,hs[n]))):p});
     r.md=Array.from({length:17},(_,i)=>{const v=r.ps.map(p=>p[i]).filter(x=>x!==null);return v.length>=Math.min(3,j.ds.length)?med(v):null});r.pop=Math.max(0,...r.md);r.rp=undefined;
     const a=r.md.findIndex(v=>v!==null),z=r.md.findLastIndex(v=>v!==null),I=al?al[0]:9,F=al?al[1]:22;r.de=a<0?0:a+7<=I+.6?Math.min(a+7,I):a+7;r.ate=z<0||z+8>=F-.9?99:z+7.7}}
@@ -86,9 +86,10 @@ async function agenda(k){ // horários de abrir e fechar
     ls.set('hor:'+k,{dia:dia(),d:o});SS[k]=o;if(DD[k])passado(DD[k]);return o}catch{if(g?.d)SS[k]=g.d;return g?.d||{}}}
 const espDias={};
 async function diasQueFaltam(k){if(Date.now()-(espDias[k]||0)<18e5)return 0; // dias novos, um por vez, até uma semana atrás
-  const j=DD[k],x=ls.get('dias:'+k,{}),tem=new Set([...j.dias,...Object.keys(x)]);let novo=0;
+  const j=DD[k],x=ls.get('dias:'+k,{}),tem=new Set([...j.dias,...Object.keys(x)]);let novo=0,mal=0;espDias[k]=Date.now();
   for(let i=1;i<=6;i++){const d=dia(Date.now()-i*24*HR);if(tem.has(d))continue;
-    try{const r=await busca(`${API}${PARQUES[k].id}/history?date=${d}`,4e4);x[d]=compacta(r.entities||[],d);novo++}catch{espDias[k]=Date.now();break}}
+    try{const r=await busca(`${API}${PARQUES[k].id}/history?date=${d}`,4e4);x[d]=compacta(r.entities||[],d);novo++}catch{mal=1;break}}
+  if(!mal)espDias[k]=0;
   if(novo){for(const d of Object.keys(x).sort().slice(0,-7))delete x[d];ls.set('dias:'+k,x);passado(j)}return novo}
 async function tempo(){
   if(clima&&Date.now()-clima.at<18e5)return;
@@ -98,7 +99,7 @@ async function tempo(){
 
 /* horário e previsão */
 const expediente=(k=K,d=dia())=>k==='uni'?horasJ(d):SS[k]?.[d]?.o||null;
-const fecha=(k=K)=>{const o=expediente(k);return o?hora(o[1]-6e4)+1/60:22},abreH=()=>{const o=expediente();return o?hora(o[0]):9};
+const fecha=(k=K)=>{const o=expediente(k);return o?hora(o[1]-6e4)+1/60:22},abreH=(k=K)=>{const o=expediente(k);return o?hora(o[0]):9};
 function ponto(v,x){const i=x-7.5,a=Math.floor(i),t=i-a,p=v[a]??null,q=v[a+1]??null;if(p!==null&&q!==null)return p+(q-p)*t;if(p!==null)return p;if(q!==null)return q;for(let d=1;d<18;d++){const m=v[a-d]??v[a+1+d];if(m!=null)return m}return null}
 const costume=r=>L?.q[r.id]?.f||r.md; // previsão do próprio parque quando existe; senão, os dias anteriores
 function previsto(r,x,t){ // mistura a fila de agora com o costume do horário (testado com os dias 23 a 28/12)

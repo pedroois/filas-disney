@@ -23,8 +23,8 @@ function une(){ // uma ficha só com os três; a "área" de cada brinquedo passa
   return UN=j}
 function leJunto(){const l=lidosJ().map(leJ);return l.length?{at:Math.min(...l.map(x=>x.at)),q:Object.assign({},...l.map(x=>x.q)),co:Object.assign({},...l.map(x=>x.co)),sh:l.flatMap(x=>x.sh)}:null}
 async function vivoJ(){
-  const r=await Promise.allSettled(GRUPO.filter(k=>DD[k]).map(k=>vivo(k)));if(!r.some(x=>x.status==='fulfilled'))throw Error('vazio');
-  foraJ=GRUPO.filter(k=>DD[k]&&(!LL[k]||Date.now()-LL[k].at>6e5));if(K!=='uni')return L;
+  const r=await Promise.allSettled(GRUPO.map(async k=>{if(!DD[k]&&!await carrega(k))throw Error(k);await vivo(k);if(K==='uni'&&(!L||Date.now()-L.at>3e5))desenha()}));if(!r.some(x=>x.status==='fulfilled'))throw Error('vazio');
+  foraJ=GRUPO.filter(k=>!DD[k]||!LL[k]||Date.now()-LL[k].at>6e5);if(K!=='uni')return L;
   for(const k of GRUPO)if(LL[k]&&Date.now()-LL[k].at<6e4){L=LL[k];guarda()}D=une();return L=leJunto()}
 const avisoJ=()=>K==='uni'&&foraJ.length?`Sem as filas do ${junta(foraJ.map(k=>PARQUES[k].curto))} por enquanto.`:'';
 const emCada=async f=>{let n=0;for(const k of GRUPO)if(DD[k]&&await f(k))n++;return n>0}; // um de cada vez, sem afogar o sinal
@@ -46,20 +46,22 @@ function sinalJ(){
   return v.sort((a,b)=>b[0]-a[0])[0]?.[1]||null}
 const doDiaJ=(d=dia())=>(plano(d)?.ks||[]).filter(k=>GRUPO.includes(k)),pertoJ=()=>{const s=sinalJ();if(s)return[s];const p=doDiaJ();return p.length>1&&hora(Date.now())<14.5?[p[0]]:p}; // sem sinal nenhum, vale o plano do dia: de manhã, o primeiro parque
 const ondeJ=()=>{const v=k=>DD[k]&&GRUPO.includes(k);return v(baseJ)?baseJ:rumo&&v(rumo.k)?rumo.k:sinalJ()||doDiaJ().find(v)||GRUPO.find(v)||'usf'};
-const idaJ=k=>!aquiJ.length||aquiJ.includes(k)?0:k==='epic'||aquiJ.every(x=>x==='epic')?1.8:.4; // trocar de parque também custa: uns 10 min a pé entre Universal e Islands, uns 45 de ônibus ou carro até o Epic
+const idaJ=k=>!aquiJ.length||aquiJ.includes(k)?0:k==='epic'||aquiJ.every(x=>x==='epic')?2.5:.4; // trocar de parque também custa: uns 10 min a pé entre Universal e Islands, uns 45 de ônibus ou carro até o Epic
 const fechouJ=k=>{const o=expediente(k);return K==='uni'&&!!o&&Date.now()>o[1]&&!fechado()}; // o Universal fecha antes do Islands
 const daqui=o=>K!=='uni'||idaJ(o.k)<1&&!fechouJ(o.k),emJ=()=>K==='uni'?` em ${junta(D.ks.filter(k=>idaJ(k)<1).map(k=>PARQUES[k].curto))}`:''; // as dicas falam só dos parques em que dá para ir agora
 const umNome=l=>l.filter((o,i)=>l.findIndex(x=>x.n===o.n)===i); // o Hogwarts Express e a Ollivanders existem nos dois parques
+const nomeJ=o=>K==='uni'&&D.R.some(r=>r.id!==o.id&&r.n===o.n)?`${o.n} do ${PARQUES[o.k].curto}`:o.n; // dois parques têm um brinquedo com esse nome
 const passaH=(a,b)=>a==='epic'||b==='epic'?.75:.25,passaT=(a,b)=>a==='epic'||b==='epic'?'uns 45 min ao todo, no ônibus grátis entre os parques ou de carro':'uns 10 min a pé, ou de Hogwarts Express';
 const donoJ=id=>id.includes('@')?id.split('@')[1]:D?.by[id]?.k||D?.C.find(c=>c.id===id)?.k||D?.sk?.[id]||ondeJ(); // de qual dos três é esse lugar
 const donoR=id=>K!=='uni'&&D?.by[id]?K:Object.keys(DD).find(k=>DD[k].by[id])||K;
 async function vaiPara(k,foram){if(foram&&GRUPO.includes(k))ls.set('onde',{k,dia:dia(),at:Date.now()});if(!todos||!GRUPO.includes(k))return abre(k,true);baseJ=k;plan=null;desenha();topoM()} // foram: a família passou para lá; sem isso, é só para espiar
 function aberturaJ(){ // por onde começar amanhã (ou daqui a pouco), no parque do dia
-  const o=expediente('uni'),am=dia(Date.now()+24*HR),d=o&&Date.now()>o[1]&&expediente('uni',am)?am:dia(),p=doDiaJ(d).filter(k=>DD[k]),ks=p.length?p:[ondeJ()];
+  const o=expediente('uni'),am=dia(Date.now()+24*HR),d=o&&Date.now()>o[1]&&expediente('uni',am)?am:dia(),p=doDiaJ(d).filter(k=>DD[k]),ks=p.length?p:d!==dia()&&plano(d)?.ks.length?[]:[ondeJ()];if(!ks.length)return[]; // amanhã é dia de outro parque
   return ks.every(k=>DD[k]&&horario(DD[k],d))?cronograma(ks,d,false).P.filter(x=>x.tp==='b'&&D.by[x.r.id]).map(x=>({...x,r:D.by[x.r.id]})):[]}
 function pintaJ(){ // a fileira do alto: Tudo, Universal, Islands e Epic
   const e=$('#juntos');e.hidden=!daUni(K);if(e.hidden)return;
-  e.innerHTML=[...(umSo()?[]:['uni']),...GRUPO].map(k=>`<button data-junto="${k}" aria-pressed="${k===K}">${PARQUES[k].curto}</button>`).join('')}
+  const ks=umSo()?GRUPO:['uni',...GRUPO];if(e.children.length!==ks.length)e.innerHTML=ks.map(k=>`<button data-junto="${k}">${PARQUES[k].curto}</button>`).join('');
+  for(const b of e.children)b.setAttribute('aria-pressed',b.dataset.junto===K)}
 const horasJ=d=>{const o=GRUPO.map(k=>SS[k]?.[d]?.o).filter(Boolean);return o.length?[Math.min(...o.map(x=>x[0])),Math.max(...o.map(x=>x[1]))]:null}; // do primeiro que abre ao último que fecha
 const placaJ=o=>{const P=PARQUES[o.k];return`<span class="fa" style="--k:${placaCor(o.k,'_')}">${ic(o.k,o.a0)}<span data-c="${esc(P.curto)}">${esc(P.curto)} · ${esc(P.areas[o.a0][1])}</span></span>`}; // parque e parte do parque, no alto do cartão
 const cartaoJ=(h,v,am)=>{const P=PARQUES.uni,tem=p=>p?.ks.some(k=>GRUPO.includes(k)),o=horasJ(h),n=Date.now();return`<button data-parque="uni" class="lg3 ${todos?'at':''}" style="background:linear-gradient(${P.ceu.join(',')})">${cena('uni','xMaxYMax slice')}${tem(v)?'<em>Hoje</em>':tem(am)?'<em class="am">Amanhã</em>':''}<span><b style="font-family:${ff(P.f)}">${P.nome}</b>${P.lema}</span></button>`};
