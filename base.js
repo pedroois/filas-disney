@@ -73,7 +73,8 @@ function guarda(){ // anota as leituras de hoje neste celular
   for(const i in L.q){const q=L.q[i],w=q.s==='OPERATING'?q.w:-1;if(w===null)continue;const a=s.r[i]||=[],u=a.at(-1);if(!u||u[1]!==w||t-u[0]>=10)a.push([t,w])}
   lei=s;ls.set('leituras',s)}
 async function vivo(k){
-  const d=DD[k],x=leLive(await busca(API+PARQUES[k].id+'/live'),d);if(!Object.keys(x.q).length)throw Error('vazio');
+  const d=DD[k],t0=Date.now(),j=await busca(API+PARQUES[k].id+'/live');if(Date.now()-t0>3e4)throw Error('velho'); // o celular dormiu no meio do pedido: estas filas são de antes
+  const x=leLive(j,d);if(!Object.keys(x.q).length)throw Error('vazio');
   LL[k]=x;ls.set('vivo:'+k,x);if(k===K){L=x;guarda()}return x}
 async function historico(k){ // o que aconteceu hoje, desde cedo
   if(Date.now()-(hAt[k]||0)<18e5)return;hAt[k]=Date.now();

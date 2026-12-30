@@ -24,7 +24,8 @@ async function atualiza(tap){
   if(ocupado&&!tap)return;const k=K,j=k==='uni';if(!DD[k])return abre(k);ocupado=true;$('#go').classList.add('gira');(j?Promise.all(GRUPO.map(agenda)):agenda(k)).then(()=>K===k&&desenha());
   if(deu&&!vigia&&velho())localiza(true);
   try{await(j?vivoJ():vivo(k));if(K!==k)return;caiu=false;$('#msg').textContent=avisoJ();desenha();alertas();for(const ou of Object.keys(DD).filter(x=>x!==k&&!(j&&GRUPO.includes(x))&&Object.keys(avisos).some(i=>DD[x].by[i])))vivo(ou).then(alertas,()=>{});if(tap)toast('Tempos atualizados.',1800);(j?emCada(historico):historico(k)).then(x=>x&&K===k&&desenha());tempo().then(x=>x&&desenha());const pd=x=>plano(x)?.ks||[],hj=pd(dia());emDia([...new Set([...(j?GRUPO:[k]),...(hj.includes(k)?hj:[]),...(fechado()?pd(dia(Date.now()+24*HR)):[])])])}
-  catch{caiu=true;if(K===k)relogio();if(K===k)$('#msg').textContent=tap||!L?'Não consegui buscar os tempos. Veja o sinal e tente de novo.':''}
+  catch{if(!tap&&L&&Date.now()-L.at<3e4)return; // o pedido antigo desistiu, mas o novo já chegou
+    caiu=true;if(K===k)relogio();if(K===k)$('#msg').textContent=tap||!L?'Não consegui buscar os tempos. Veja o sinal e tente de novo.':''}
   finally{ocupado=false;if(K===k)$('#go').classList.remove('gira');else if(DD[K])atualiza()}}
 const achaR=id=>{const o=O.find(o=>o.id===id);if(o)return o;for(const x in DD)if(x!==K&&DD[x].by[id]&&LL[x]){const q=LL[x].q[id];return q&&{...DD[x].by[id],w:q.w,on:q.s==='OPERATING'}}};
 function alertas(){for(const id in avisos){const o=achaR(id);if(!o||!o.on)continue;const v=avisos[id];if(o.w===null&&v!==0)continue;if(v===0||o.w<=v){delete avisos[id];ls.set('avisos',avisos);toast(v===0?`${o.n} reabriu! ${o.w===null?'Ainda sem tempo de fila.':`Fila de ${tm(o.w)}.`}`:`${o.n} chegou a ${tm(o.w)}. Corre!`,12e3);navigator.vibrate?.([200,100,200]);desenha();break}}}
@@ -83,7 +84,7 @@ $('#dlg').addEventListener('close',()=>{$('#dlg').dataset.id=''});
 function comeca(){hojeAberto=dia();try{const v=sessionStorage.getItem('volta');sessionStorage.removeItem('volta');if(['mapa','roteiro','comer','hoje'].includes(v))aba=v}catch{}const rg=ls.get('rumo',null);if(rg&&Date.now()-rg.at<30*6e4&&!PARQUES[location.hash.slice(1)]&&(parqueDeHoje()===rg.k||parqueDeHoje()==='uni'&&GRUPO.includes(rg.k))){rumo={...rg,ini:Date.now()};aba='mapa';posso().then(s=>s&&localiza(true))}const h=location.hash.slice(1);if(PARQUES[h]){history.replaceState(null,'',location.pathname+location.search);return abre(h,true)}const k=parqueDeHoje();if(k)return abre(k);escolha(true);tempo();Promise.all(Object.keys(PARQUES).map(agenda)).then(()=>!K&&escolha(true))}
 const passou=()=>{if(dia()!==hojeAberto){aba='filas';if($('#dlg').open)$('#dlg').close();avisos={};ls.set('avisos',avisos);for(const k in LL)delete LL[k];for(const k in HH)delete HH[k];for(const k in SS)delete SS[k];for(const k in DD)passado(DD[k]);K=null;comeca();return true}};
 setInterval(()=>{if(document.hidden||passou()||!K)return;relogio();if(!L||Date.now()-L.at>9e4)atualiza()},15e3);
-document.addEventListener('visibilitychange',()=>{if(document.hidden||passou())return;if(!K)reescolhe(true);else if(!L||Date.now()-L.at>45e3)atualiza()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden||passou())return;if(!K)reescolhe(true);else if(!L||Date.now()-L.at>45e3){ocupado=false;atualiza()}}); // um pedido que ficou pendurado antes de bloquear o celular não segura o novo
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{Mapa.d&&Mapa.noite(escuro());desenha()});
 let tR=0;addEventListener('resize',()=>{clearTimeout(tR);tR=setTimeout(desenha,150)});document.fonts?.ready.then(()=>desenha());
 comeca();

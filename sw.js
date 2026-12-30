@@ -1,5 +1,5 @@
 // Guarda o app no celular: abre na hora, mesmo com sinal ruim, e troca de versão sozinho e por inteiro.
-const V='47',C='filas-orlando-'+V,LETRAS='filas-letras-1',
+const V='48',C='filas-orlando-'+V,LETRAS='filas-letras-1',
   CASCA=['./','app.css','parques.js','arte.js','icones.js','mapa.js','base.js','telas.js','dirce.js','hora.js','roteiro.js','juntos.js','abas.js','app.js'],
   RESTO=['epic','usf','ioa','mk','ep','hs','ak','sw'].flatMap(k=>[`dados/${k}.json`,`mapas/${k}.json`]),
   FONTES=['figtree','berkshire','caesar','comfortaa','federo','grenze','lilita','limelight','macondo','metamorphous','righteous','sansita'].map(f=>`letras/${f}.woff2`);
@@ -19,6 +19,6 @@ addEventListener('fetch',e=>{
   if(/\.(js|css)$/.test(p))return e.respondWith(acha(C).then(r=>r||fetch(q)));
   if(/\/letras\//.test(p))return e.respondWith(acha(LETRAS).then(r=>r||fetch(q).then(guarda(LETRAS))));
   const velho=()=>caches.match(u.origin+p,{ignoreSearch:true}); // o da versão anterior, se o sinal caiu no meio da troca
-  if(/\/mapas\//.test(p))return e.respondWith(acha(C).then(r=>r||fetch(q).then(guarda(C)).catch(x=>velho().then(r=>{if(r)return r;throw x}))));
-  const rede=fetch(q,{cache:'no-cache'}).then(guarda(C));
-  e.respondWith(Promise.race([rede,new Promise((_,n)=>setTimeout(n,3000))]).catch(()=>acha(C).then(r=>r||rede)).catch(x=>velho().then(r=>{if(r)return r;throw x})))});
+  const logo=r=>Promise.race([r,new Promise((_,n)=>setTimeout(n,3000))]).catch(()=>acha(C).then(x=>x||velho()).then(x=>x||r)); // 3 s sem resposta: vale o que está guardado, nem que seja o da versão anterior
+  if(/\/mapas\//.test(p))return e.respondWith(acha(C).then(r=>r||logo(fetch(q).then(guarda(C)))));
+  e.respondWith(logo(fetch(q,{cache:'no-cache'}).then(guarda(C))))});
