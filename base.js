@@ -66,10 +66,11 @@ function leLive(j,d){
     else if(e.entityType==='SHOW'&&st.length)sh.push({id:e.id,n:e.name.replace(/[™®]/g,''),t:st.filter(s=>s[2]!=='Operating').map(s=>s[0]).sort((a,b)=>a-b),o:op[0]?[op[0][0],op.at(-1)[1]]:null});
     else if(e.entityType==='RESTAURANT'){const m=(e.diningAvailability||[]).map(x=>n(x.waitTime)).filter(x=>x!==null);co[e.id]=[e.status||'',m.length?Math.min(...m):null]}}
   return{at:Date.now(),q,sh,co}}
-function guarda(id){ // anota as leituras de hoje neste celular
-  const t=Math.round(L.at/6e4),h=dia();let s=ls.get('leituras',{});if(s.day!==h)s={day:h,r:{}};
+let lei=null;const leituras=()=>lei??=ls.get('leituras',{});
+function guarda(){ // anota as leituras de hoje neste celular
+  const t=Math.round(L.at/6e4),h=dia();let s=leituras();if(s.day!==h)s={day:h,r:{}};
   for(const i in L.q){const q=L.q[i],w=q.s==='OPERATING'?q.w:-1;if(w===null)continue;const a=s.r[i]||=[],u=a.at(-1);if(!u||u[1]!==w||t-u[0]>=10)a.push([t,w])}
-  ls.set('leituras',s)}
+  lei=s;ls.set('leituras',s)}
 async function vivo(k){
   const d=DD[k],x=leLive(await busca(API+PARQUES[k].id+'/live'),d);if(!Object.keys(x.q).length)throw Error('vazio');
   LL[k]=x;ls.set('vivo:'+k,x);if(k===K){L=x;guarda()}return x}
@@ -95,15 +96,15 @@ async function tempo(){
     const h=j.hourly,d=j.daily;h.time.slice(0,48).forEach((t,i)=>clima.h[t.slice(0,13)]=[Math.round(h.temperature_2m[i]),h.precipitation_probability[i],h.weather_code[i]]);d.time.forEach((t,i)=>clima.d[t]=[d.weather_code[i],Math.round(d.temperature_2m_max[i]),Math.round(d.temperature_2m_min[i]),d.precipitation_probability_max[i]]);ls.set('clima',clima);return true}catch{}}
 
 /* horário e previsão */
-const expediente=(k=K,d=dia())=>SS[k]?.[d]?.o||null;
-const fecha=()=>{const o=expediente();return o?hora(o[1]-6e4)+1/60:22},abreH=()=>{const o=expediente();return o?hora(o[0]):9};
+const expediente=(k=K,d=dia())=>k==='uni'?horasJ(d):SS[k]?.[d]?.o||null;
+const fecha=(k=K)=>{const o=expediente(k);return o?hora(o[1]-6e4)+1/60:22},abreH=()=>{const o=expediente();return o?hora(o[0]):9};
 function ponto(v,x){const i=x-7.5,a=Math.floor(i),t=i-a,p=v[a]??null,q=v[a+1]??null;if(p!==null&&q!==null)return p+(q-p)*t;if(p!==null)return p;if(q!==null)return q;for(let d=1;d<18;d++){const m=v[a-d]??v[a+1+d];if(m!=null)return m}return null}
 const costume=r=>L?.q[r.id]?.f||r.md; // previsão do próprio parque quando existe; senão, os dias anteriores
 function previsto(r,x,t){ // mistura a fila de agora com o costume do horário (testado com os dias 23 a 28/12)
   const q=L?.q[r.id],v=costume(r),b=ponto(v,x);if(!q||q.w===null||t==null)return b;if(b===null)return q.w;
   const d=Math.max(0,x-t);let l=d<=1?1-.4*d:d<=2?.6-.2*(d-1):d<=3?.4-.2*(d-2):.2;if(r.k==='ak')l=Math.max(l,.5);
   const b0=ponto(v,t),f=b0===null?1:1+(lim(q.w/Math.max(5,b0),.5,2)-1)*.75;return Math.max(0,l*q.w+(1-l)*b*f)}
-function serie(id){const s=ls.get('leituras',{}),m=s.day===dia()?s.r?.[id]||[]:[],z=(inicioDia(dia())-2*HR)/6e4;return[...(HH[K]?.[id]||[]),...m.map(x=>[...x,1])].filter(x=>x[0]>=z).sort((a,b)=>a[0]-b[0])}
+function serie(id){const s=leituras(),m=s.day===dia()?s.r?.[id]||[]:[],z=(inicioDia(dia())-2*HR)/6e4;return[...(HH[D?.by[id]?.k||K]?.[id]||[]),...m.map(x=>[...x,1])].filter(x=>x[0]>=z).sort((a,b)=>a[0]-b[0])}
 // O histórico pode vir até 1h atrasado: mudança vista só neste celular só vale com leitura anterior recente.
 const certo=(s,i)=>!s[i][2]||(i>0&&s[i-1][2]===1&&s[i][0]-s[i-1][0]<=20);
 function estuda(r){
@@ -113,7 +114,7 @@ function estuda(r){
   if(o.w===0&&!r.pop)o.w=null;if(o.w===null){o.kind='ok';o.nota=5;return o}
   const a=s.filter(x=>x[0]<=t-60).at(-1);if(a&&a[1]>=0&&(!a[2]||t-a[0]<=90))o.tr=o.w-a[1];
   const ref=ponto(costume(r),h);o.ref=ref===null?null:r5(ref);if(ref)o.g=o.w/Math.max(5,ref);
-  const F=Math.min(fecha(),fechaR(r));let b=null;for(let x=Math.floor(h)+1.5;x<=F-.75;x++){const p=previsto(r,x,h);if(p!==null&&(b===null||p<b[0]-3))b=[p,x]}
+  const F=Math.min(fecha(r.k),fechaR(r));let b=null;for(let x=Math.floor(h)+1.5;x<=F-.75;x++){const p=previsto(r,x,h);if(p!==null&&(b===null||p<b[0]-3))b=[p,x]}
   if(b){o.low=[r5(b[0]),Math.floor(b[1])]}
   const ec=b?o.w-b[0]:0;
   const com=q.f?`previsto para este horário (${tm(o.ref)})`:`normal deste horário (${tm(o.ref)})`;
@@ -123,13 +124,16 @@ function estuda(r){
   else if(ec>=20&&b[0]<=o.w*.65){o.kind='later';o.tip=`Perto das ${o.low[1]}h deve cair para ${uns(o.low[0])}.`}
   else{o.kind='ok';o.tip=o.g>=1.25?`Acima do ${com}.`:q.f?`Dentro do ${com}.`:`Normal para este horário (${tm(o.ref)}).`}
   // vale a pena: o quanto é imperdível, menos o tempo de fila e o que se ganha esperando; shows e personagens vêm depois
-  const p=aPe(r);o.nota=o.w*.02+Math.max(0,o.w-60)*.005+(o.low?Math.max(0,o.w-o.low[0])*.014:0)+lim(o.tr/200,-.1,.1)-MERITO(r)+(LEVES.has(r.t)?.8:0)+(p===null?0:Math.min(.5,p/30));return o}
+  const p=aPe(r);o.nota=o.w*.02+Math.max(0,o.w-60)*.005+(o.low?Math.max(0,o.w-o.low[0])*.014:0)+lim(o.tr/200,-.1,.1)-MERITO(r)+(LEVES.has(r.t)?.8:0)+(p===null?0:Math.min(.5,p/30))+(K==='uni'?idaJ(r.k):0);return o}
 const KIND={now:'Vá agora',ok:'Pode ir',later:'Melhor depois'};
 
 /* distância */
 const metros=(a,b)=>{const y=(a.la-b.la)*111320,x=(a.lo-b.lo)*111320*Math.cos(a.la*Math.PI/180);return Math.hypot(x,y)};
 const dentro=()=>eu&&D&&[...D.R,...D.C].some(r=>metros(eu,r)<350);
-const aPe=x=>dentro()?Math.max(1,Math.round(metros(eu,x)*1.35/65)):null; // minutos
+const MEIO={epic:[28.4405,-81.4478],usf:[28.4779,-81.4682],ioa:[28.4713,-81.4712],mk:[28.4189,-81.5815],ep:[28.3715,-81.55],hs:[28.3568,-81.5606],ak:[28.3574,-81.5899],sw:[28.4099,-81.4614]}; // o meio de cada parque
+const perto=k=>DD[k]?Math.min(...[...DD[k].R,...DD[k].C].filter(r=>r.la).map(r=>metros(eu,r))):1/0;
+async function parqueDaqui(){const c=Object.keys(MEIO).filter(k=>metros(eu,{la:MEIO[k][0],lo:MEIO[k][1]})<900);if(!c.some(k=>k!==K))return null;await Promise.all(c.map(carrega));const m=c.map(k=>[perto(k),k]).sort((a,b)=>a[0]-b[0])[0];return m&&m[1]!==K&&m[0]<350&&m[0]+Math.max(40,Math.min(150,eu.p))<perto(K)?m[1]:null} // em qual dos parques a pessoa está
+const aPe=x=>{const m=dentro()?metros(eu,x):1/0;return m<2e3?Math.max(1,Math.round(m*1.35/65)):null}; // minutos; do outro lado da cidade não é a pé
 
 /* o padrão se repete? compara cada dia com a mediana dos outros */
 function repete(ps,md){
@@ -190,7 +194,7 @@ function planeja(ids,o){
 
 /* calendário */
 const plano=d=>{const m=ls.get('plano',{});if(m[d])return{n:m[d].length?junta(m[d].map(k=>PARQUES[k].nome)):'Dia livre',ks:m[d].filter(k=>PARQUES[k]),meu:1};const v=VIAGEM[d];return v?{n:v[0],ks:v.slice(1)}:null};
-const parqueDeHoje=()=>{const p=ls.get('parque',null),h=dia();if(p?.dia===h&&PARQUES[p.k])return p.k;const v=plano(h);if(v)return v.ks[0]||null;return PARQUES[p?.k]?p.k:null};
+const parqueDeHoje=()=>{const p=ls.get('parque',null),h=dia();if(p?.dia===h&&PARQUES[p.k])return p.k;const v=plano(h);if(v)return v.ks.filter(k=>GRUPO.includes(k)).length>1?'uni':v.ks[0]||null;return PARQUES[p?.k]?p.k:null};
 function movimento(Q){ // a média de hoje, a previsão até fechar e os dias anteriores, prontos para o gráfico
   const {R,b,ps}=parqueDias(Q),F=fecha(),I=abreH(),h=hora(Date.now()),fe=fechado(),S=Object.fromEntries(R.map(r=>[r.id,serie(r.id)])),hoje=[],prev=[];
   const j=(f,x)=>{const m0=ponto(b,x);if(m0===null)return null;let a=0,c=0,n=0;for(const r of R){const w=f(r),m=ponto(r.md,x);if(w!=null&&m!==null){a+=w;c+=m;n++}}return c&&n>=R.length*.5?m0*a/c:null};
