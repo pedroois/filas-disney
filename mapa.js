@@ -1,10 +1,11 @@
 // Mapa ilustrado: desenha o terreno em canvas e deixa os marcadores por cima, em HTML.
 const Mapa=(()=>{
 const U=5; // 1 m = 5 unidades no arquivo
+const PERTO=.52; // zoom a partir do qual todos os brinquedos dos dois parques juntos aparecem com o número
 const hex=c=>{c=c.replace('#','');if(c.length===3)c=[...c].map(x=>x+x).join('');return[0,2,4].map(i=>parseInt(c.slice(i,i+2),16))};
 const mix=(a,b,t)=>{a=hex(a);b=hex(b);return'#'+a.map((x,i)=>Math.round(x+(b[i]-x)*t).toString(16).padStart(2,'0')).join('')};
 const soma=a=>{const o=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push([x/U,y/U])}return o};
-let cv,g,box,pinos,W=0,H=0,R=2,d=null,pal=null,v={x:0,y:0,s:1},v0=null,base=null,raf=0,ocioso=0,lim=[.3,7],marcas=[],eu=null,rota=null,rotulos=[],aoTocar=()=>{},aoMover=()=>{},copas=[],noite=false,fonte='serif',dedo=0;
+let cv,g,box,pinos,W=0,H=0,R=2,d=null,pal=null,v={x:0,y:0,s:1},v0=null,base=null,raf=0,ocioso=0,lim=[.3,7],marcas=[],eu=null,rota=null,rotulos=[],aoTocar=()=>{},aoMover=()=>{},noite=false,fonte='serif',dedo=0;
 
 function copa(c,tipo){ // árvore pré-desenhada
   const k=document.createElement('canvas');k.width=k.height=48;const x=k.getContext('2d');
@@ -14,22 +15,30 @@ function copa(c,tipo){ // árvore pré-desenhada
   x.fillStyle=mix(c,'#000000',.26);x.beginPath();x.arc(24,27,15,0,7);x.fill();x.fillStyle=c;x.beginPath();x.arc(23,23,14,0,7);x.fill();x.fillStyle=mix(c,'#ffffff',.24);x.beginPath();x.arc(19,18,7,0,7);x.fill();return k}
 
 function terreno(x,q,w,h){ // desenha tudo no contexto x, vista q
-  const P=d.P,s=q.s;
+  const s=q.s;
   x.setTransform(1,0,0,1,0,0);x.fillStyle=pal.mar;x.fillRect(0,0,w,h);
-  const T=(dx=0,dy=0)=>x.setTransform(s*R/U,0,0,s*R/U,w/2-q.x*s*R+dx*R,h/2-q.y*s*R+dy*R);
   // fundo: ondas, estrelas ou nuvens
   x.setTransform(s*R,0,0,s*R,w/2-q.x*s*R,h/2-q.y*s*R);
   const a0=q.x-w/2/R/s,b0=q.y-h/2/R/s,a1=q.x+w/2/R/s,b1=q.y+h/2/R/s,ps=s<.9?46:s<2.2?26:14;x.strokeStyle=x.fillStyle=pal.mar2;x.lineWidth=1.3/s;x.lineCap='round';
   for(let j=Math.floor(b0/ps);j<b1/ps+1;j++)for(let i=Math.floor(a0/ps);i<a1/ps+1;i++){const r=Math.abs(Math.sin(i*127.1+j*311.7)*43758.5)%1,X=(i+r*.8)*ps,Y=(j+(r*7%1)*.8)*ps;
     if(pal.fundo==='estrela'){x.globalAlpha=.35+r*.6;const z=(r>.86?2.6:1.1)/s;x.beginPath();if(r>.86){x.moveTo(X,Y-z*1.7);x.quadraticCurveTo(X,Y,X+z*1.7,Y);x.quadraticCurveTo(X,Y,X,Y+z*1.7);x.quadraticCurveTo(X,Y,X-z*1.7,Y);x.quadraticCurveTo(X,Y,X,Y-z*1.7)}else x.arc(X,Y,z*.8,0,7);x.fill();x.globalAlpha=1}
     else if((i+j)%2===0){const z=7/s;x.beginPath();x.moveTo(X-z,Y);x.quadraticCurveTo(X-z/2,Y-z*.6,X,Y);x.quadraticCurveTo(X+z/2,Y+z*.6,X+z,Y);x.stroke()}}
-  // ilha em relevo
+  // cada mapa é uma camada; primeiro o relevo de todas, depois o que há em cima, para as bordas se juntarem
+  const V=d.C.filter(c=>c.cx[0]+c.ox<a1+40&&c.cx[2]+c.ox>a0-40&&c.cx[1]+c.oy<b1+40&&c.cx[3]+c.oy>b0-40),T=c=>(dx=0,dy=0)=>x.setTransform(s*R/U,0,0,s*R/U,w/2-(q.x-c.ox)*s*R+dx*R,h/2-(q.y-c.oy)*s*R+dy*R);
+  for(const c of V)if(c.P.trilho){const t=T(c),k=n=>Math.max(n,2.2/s)*U;x.lineJoin=x.lineCap='round';t(0,Math.max(3,5*s));x.strokeStyle='rgba(0,0,0,.26)';x.lineWidth=k(8);x.stroke(c.P.trilho);t();for(const[z,l]of[['#c9ab7c',8],['#5b4636',3.6]]){x.strokeStyle=z;x.lineWidth=k(l);x.stroke(c.P.trilho)}x.setLineDash([1.4*U,2.6*U]);x.strokeStyle='#e9d3a8';x.lineWidth=k(2);x.stroke(c.P.trilho);x.setLineDash([])} // o trem entre os dois parques
+  for(const c of V)relevo(x,s,c,T(c));
+  for(const c of V)camada(x,{...q,x:q.x-c.ox,y:q.y-c.oy},w,h,c,T(c),[a0-c.ox,b0-c.oy,a1-c.ox,b1-c.oy]);
+  if(noite){x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='multiply';x.fillStyle='#6f74b8';x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over'}
+}
+function relevo(x,s,{P,pal},T){ // ilha em relevo
   const al=Math.max(5,Math.min(16,9*s));T(0,al+5);x.fillStyle='rgba(0,0,0,.28)';x.fill(P.ilha);
   for(let i=al;i>0;i-=2){T(0,i);x.fillStyle=mix(pal.borda,'#000000',.18+.3*i/al);x.fill(P.ilha)}
-  T();x.lineJoin=x.lineCap='round';x.strokeStyle=pal.borda;x.lineWidth=7*U/Math.max(.6,s);x.stroke(P.ilha);x.fillStyle=pal.chao;x.fill(P.ilha);
+  T();x.lineJoin=x.lineCap='round';x.strokeStyle=pal.borda;x.lineWidth=7*U/Math.max(.6,s);x.stroke(P.ilha)}
+function camada(x,q,w,h,c,T,[a0,b0,a1,b1]){
+  const{P,pal,pred,arv,copas}=c,s=q.s;T();x.fillStyle=pal.chao;x.fill(P.ilha);
   x.save();x.clip(P.ilha);
   // mancha de cor de cada área
-  for(const m of d.manchas){const r=m.r*U,G=x.createRadialGradient(m.x*U,m.y*U,0,m.x*U,m.y*U,r);G.addColorStop(0,m.c+'5e');G.addColorStop(.55,m.c+'34');G.addColorStop(1,m.c+'00');x.fillStyle=G;x.fillRect(m.x*U-r,m.y*U-r,2*r,2*r)}
+  for(const z of d.manchas){if(z.k&&z.k!==c.k)continue;const m={...z,x:z.x-c.ox,y:z.y-c.oy},r=m.r*U,G=x.createRadialGradient(m.x*U,m.y*U,0,m.x*U,m.y*U,r);G.addColorStop(0,m.c+'5e');G.addColorStop(.55,m.c+'34');G.addColorStop(1,m.c+'00');x.fillStyle=G;x.fillRect(m.x*U-r,m.y*U-r,2*r,2*r)}
   const F=(p,c)=>{if(P[p]){x.fillStyle=c;x.fill(P[p])}},L=(p,c,l)=>{if(P[p]){x.strokeStyle=c;x.lineWidth=l*U;x.stroke(P[p])}},m=k=>Math.max(k,1.1/s);
   F('verde',pal.verde);F('mata',pal.mata);F('areia',pal.areia||'#f3deb0');F('rocha',pal.rocha||'#c9b8a0');
   L('serv',pal.serv,m(3.4));
@@ -42,16 +51,15 @@ function terreno(x,q,w,h){ // desenha tudo no contexto x, vista q
   F('flor',pal.flor);
   if(P.trem){L('trem','#5b4636',m(2.6));x.setLineDash([1.4*U,2.4*U]);L('trem','#e9d3a8',m(1.5));x.setLineDash([])}
   // prédios com altura
-  x.fillStyle='rgba(20,16,40,.24)';for(const p of d.pred){const e=Math.min(9,p.h*.34)*s;T(e*.7,e*.45);x.fill(p.p)}
-  for(const p of d.pred){const e=Math.min(30,p.h*.46*s),n=Math.max(1,Math.ceil(e/1.6)),c=pal.tel[p.a]||pal.tel._||'#c9b9a4';
+  x.fillStyle='rgba(20,16,40,.24)';for(const p of pred){const e=Math.min(9,p.h*.34)*s;T(e*.7,e*.45);x.fill(p.p)}
+  for(const p of pred){const e=Math.min(30,p.h*.46*s),n=Math.max(1,Math.ceil(e/1.6)),c=pal.tel[p.a]||pal.tel._||'#c9b9a4';
     for(let i=0;i<n;i++){T(0,-e*i/n);x.fillStyle=mix(c,'#1a1333',.46-.16*i/n);x.fill(p.p)}
     T(0,-e);x.fillStyle=c;x.fill(p.p);x.strokeStyle=mix(c,'#ffffff',.5);x.lineWidth=Math.max(.5,.9/s)*U*.8;x.stroke(p.p)}
   x.restore();T();
   // trilhos das montanhas-russas
   if(P.trk){T(1.5*s+1,3.5*s+1);x.strokeStyle='rgba(20,16,40,.26)';x.lineWidth=m(2.2)*U;x.stroke(P.trk);T(0,-2.2*s);x.strokeStyle=mix(pal.trk,'#160f30',.5);x.lineWidth=m(3)*U;x.stroke(P.trk);x.strokeStyle=pal.trk;x.lineWidth=m(1.6)*U;x.stroke(P.trk)}
   // árvores
-  x.setTransform(R,0,0,R,w/2-q.x*s*R,h/2-q.y*s*R);const z=Math.max(5,8.6*s);for(let i=0;i<d.arv.length;i++){const[a,b]=d.arv[i];if(a<a0-9||a>a1+9||b<b0-9||b>b1+9)continue;const k=z*(.82+(i*37%10)/24);x.drawImage(copas[i*7%copas.length],a*s-k/2,b*s-k*.8,k,k)}
-  if(noite){x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='multiply';x.fillStyle='#6f74b8';x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over'}
+  x.setTransform(R,0,0,R,w/2-q.x*s*R,h/2-q.y*s*R);const z=Math.max(5,8.6*s);for(let i=0;i<arv.length;i++){const[a,b]=arv[i];if(a<a0-9||a>a1+9||b<b0-9||b>b1+9)continue;const k=z*(.82+(i*37%10)/24);x.drawImage(copas[i*7%copas.length],a*s-k/2,b*s-k*.8,k,k)}
 }
 function refaz(){ // guarda uma imagem maior que a tela para arrastar liso
   if(!d||!W)return;const m=1.5;base||=document.createElement('canvas');const w=Math.round(W*m*R),h=Math.round(H*m*R);if(base.width!==w||base.height!==h){base.width=w;base.height=h}
@@ -65,14 +73,14 @@ function quadro(){raf=0;if(!d||!W)return;
   // caminho até o destino
   if(rota?.length>1){g.lineJoin=g.lineCap='round';for(const[c,l,t]of[['#ffffff',9,0],[pal.rota||'#ff3d8b',5.5,1]]){g.strokeStyle=c;g.lineWidth=l;g.setLineDash(t?[1,9]:[]);g.beginPath();rota.forEach((p,i)=>{const[a,b]=px(...p);i?g.lineTo(a,b):g.moveTo(a,b)});g.stroke()}g.setLineDash([]);const[a,b]=px(...rota.at(-1));for(const[c,r]of[['#ffffff',9],[pal.rota||'#ff3d8b',6]]){g.fillStyle=c;g.beginPath();g.arc(a,b,r,0,7);g.fill()}}
   // nomes das áreas
-  if(v.s<2.6){const ja=[];g.textAlign='center';g.textBaseline='middle';for(const r of rotulos){let[a,b]=px(r.x,r.y);b-=r.dy||0;g.font=`${Math.max(14,Math.min(22,17*Math.sqrt(v.s/.7)))}px ${r.f||fonte}`;const lg=g.measureText(r.t).width;b+=[0,19,-19,38].find(z=>!ja.some(q=>Math.abs(q[0]-a)<(q[2]+lg)/2+4&&Math.abs(q[1]-b-z)<18))||0;ja.push([a,b,lg]);g.lineWidth=4.5;g.lineJoin='round';g.strokeStyle=noite?'#0c0a24d9':'#fffffff0';g.strokeText(r.t,a,b);g.fillStyle=noite?'#fff':r.c;g.fillText(r.t,a,b);r.b=[a,b+17,g.measureText(r.t).width,16]}}
+  if(v.s<2.6){const ja=[];g.textAlign='center';g.textBaseline='middle';for(const r of rotulos){if(v.s<(r.de||0)||v.s>=(r.ate||9)){r.b=null;continue}let[a,b]=px(r.x,r.y);b-=r.dy||0;g.font=`${(r.ate?1.35:1)*Math.max(14,Math.min(22,17*Math.sqrt(v.s/.7)))}px ${r.f||fonte}`;const lg=g.measureText(r.t).width;b+=[0,19,-19,38].find(z=>!ja.some(q=>Math.abs(q[0]-a)<(q[2]+lg)/2+4&&Math.abs(q[1]-b-z)<18))||0;ja.push([a,b,lg]);g.lineWidth=4.5;g.lineJoin='round';g.strokeStyle=noite?'#0c0a24d9':'#fffffff0';g.strokeText(r.t,a,b);g.fillStyle=noite?'#fff':r.c;g.fillText(r.t,a,b);r.b=[a,b+17,g.measureText(r.t).width,16]}}
   if(eu){const[a,b]=px(eu.x,eu.y),r=Math.min(120,(eu.p||0)*v.s);g.fillStyle='#1f7bff2e';g.beginPath();g.arc(a,b,Math.max(16,r),0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(a,b,10,0,7);g.fill();g.fillStyle='#1f7bff';g.beginPath();g.arc(a,b,7,0,7);g.fill()}
   arruma(px);clearTimeout(ocioso);if(v0.s!==v.s||Math.hypot((v0.x-v.x)*v.s,(v0.y-v.y)*v.s)>40)ocioso=setTimeout(()=>{refaz();pede()},140);aoMover(v)}
 const pede=()=>{raf||=requestAnimationFrame(quadro)};
 const VOLTAS=[[0,0],...[30,44,58].flatMap(r=>[1,5,0,6,2,4,11,7,3,9,10,8].map(k=>[Math.round(Math.cos(k*Math.PI/6)*r*1.3),Math.round(Math.sin(k*Math.PI/6)*r)]))];
 function arruma(px){ // quem ficaria em cima de outro vai para o lado, com um fio até o lugar certo; sem espaço, vira ponto
   const fios=[],ok=[[W-32,H-100,64,200],...(v.s<2.6?rotulos.map(r=>r.b).filter(Boolean):[])];for(const m of marcas){const[a,b]=px(m.x,m.y),fora=a<-40||b<-20||a>W+40||b>H+60,w=m.w||40,h=m.h||34,c=m.el.classList;m.el.hidden=fora;if(fora)continue;
-    const cabe=([x,y])=>a<0||a>W||b<50||b>H||(a+x-w/2>1&&a+x+w/2<W-1&&b+y-h>44&&b+y<H+2),livre=q=>{const[x,y]=q;return cabe(q)&&!ok.some(o=>Math.abs(o[0]-a-x)<(o[2]+w)/2-2&&Math.abs(o[1]-b-y)<(o[3]+h)/2-2)},p=m.fixo?[0,0]:(m.p&&livre([0,0])?[0,0]:m.p&&livre(m.p)?m.p:VOLTAS.find(livre))||null,solta=!!p&&!!(p[0]||p[1]);
+    const cabe=([x,y])=>a<0||a>W||b<50||b>H||(a+x-w/2>1&&a+x+w/2<W-1&&b+y-h>44&&b+y<H+2),livre=q=>{const[x,y]=q;return cabe(q)&&!ok.some(o=>Math.abs(o[0]-a-x)<(o[2]+w)/2-2&&Math.abs(o[1]-b-y)<(o[3]+h)/2-2)},p=m.fixo?[0,0]:m.leve&&v.s<PERTO?null:(m.p&&livre([0,0])?[0,0]:m.p&&livre(m.p)?m.p:VOLTAS.find(livre))||null,solta=!!p&&!!(p[0]||p[1]);
     m.p=p;if(p)ok.push([a+p[0],b+p[1],w,h]);c.toggle('ponto',!p);c.toggle('solta',solta);
     if(solta){const s=m.el.style;s.setProperty('--dx',p[0]+'px');s.setProperty('--dy',p[1]+'px');fios.push([a,b,a+p[0],b+p[1]-20,m.cor])}
     m.el.style.transform=`translate(${a.toFixed(1)}px,${b.toFixed(1)}px)`}
@@ -105,7 +113,7 @@ function rede(){ // caminhos a pé: menor trajeto entre dois pontos do mapa
     const[x0,y0]=a[6][a[7]-1],[x1,y1]=a[6][a[7]],cs=w?(w[0]*(x1-x0)+w[1]*(y1-y0))/(Math.hypot(...w)*Math.hypot(x1-x0,y1-y0)||1):0,ta=cs>.35?80:0,tb=cs<-.35?80:0;
     const D=N.map(()=>1e9),V=N.map(()=>null),Q=new Set;D[a[1]]=a[3]+ta;D[a[2]]=Math.max(0,a[4]-a[3])+tb;Q.add(a[1]).add(a[2]);
     while(Q.size){let u=-1;for(const n of Q)if(u<0||D[n]<D[u])u=n;Q.delete(u);for(const[w,l,s,e]of A[u])if(e!==a[8]&&D[u]+l<D[w]){D[w]=D[u]+l;V[w]=[u,s];Q.add(w)}}
-    const f1=D[b[1]]+b[3],f2=D[b[2]]+Math.max(0,b[4]-b[3]);let n=f1<f2?b[1]:b[2];const t=[];const fim=n;while(V[n]){t.unshift(...V[n][1].slice(1));n=V[n][0]}
+    const f1=D[b[1]]+b[3],f2=D[b[2]]+Math.max(0,b[4]-b[3]);if(Math.min(f1,f2)>1e8)return{m:Math.round(Math.hypot(p[0]-q[0],p[1]-q[1])*1.35),p:[p,q]};let n=f1<f2?b[1]:b[2];const t=[];const fim=n;while(V[n]){t.unshift(...V[n][1].slice(1));n=V[n][0]}
     const ini=n===a[1]?a[6].slice(0,a[7]).reverse():a[6].slice(a[7]),ult=fim===b[1]?b[6].slice(0,b[7]):b[6].slice(b[7]).reverse();
     return{m:Math.round(a[0]+b[0]+Math.min(f1,f2)-(n===a[1]?ta:tb)),p:[p,a[5],...ini,...t,...ult.slice(1),b[5],q]}};
   acha.perto=perto;return acha}
@@ -114,9 +122,15 @@ function corta(r,[u,w]){ // o resto do caminho r a partir de onde a pessoa está
   const p=[[u,w],m[2],...r.slice(m[1])];let c=0;for(let i=1;i<p.length;i++)c+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return{d:m[0],p,m:c}}
 return{
   monta(el,o={}){if(box)return;box=el;cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');pinos=document.createElement('div');pinos.className='pinos';box.append(cv,pinos);g=cv.getContext('2d');aoTocar=o.aoTocar||aoTocar;aoMover=o.aoMover||aoMover;gestos();new ResizeObserver(mede).observe(box);mede()},
-  carrega(j,p,o={}){const P={};for(const k of['ilha','verde','mata','flor','areia','rocha','agua','rio','praca','ponte','via1','via2','via3','serv','trem','trk'])if(j[k])P[k]=new Path2D(j[k]);
-    d={P,pred:j.pred.map(([a,h,s])=>({a,h,p:new Path2D(s)})),arv:soma(j.arv),wc:soma(j.wc),beber:soma(j.beber),nos:soma(j.nos),ar:j.ar,proj:j.proj,cx:j.cx,manchas:[]};
-    pal=p;noite=!!o.noite;fonte=o.fonte||fonte;copas=(p.copas||['#4c9a4a','#3b8a4f','#6bb04f']).map((c,i)=>copa(c,(p.arvore||['bola'])[i%(p.arvore||['bola']).length]));
+  carrega(J,p,o={}){ // J: um mapa, ou vários na mesma folha ([{j,p,k}]), nas coordenadas do primeiro
+    const L=Array.isArray(J)?J:[{j:J,p}],q=L[0].j.proj;
+    d={C:L.map(({j,p,k})=>{const P={};for(const z of['ilha','verde','mata','flor','areia','rocha','agua','rio','praca','ponte','via1','via2','via3','serv','trem','trk','trilho'])if(j[z])P[z]=new Path2D(j[z]);
+      return{k,P,pal:p,cx:j.cx,ox:(j.proj[0]-q[0])*q[2],oy:(q[1]-j.proj[1])*q[3],pred:j.pred.map(([a,h,s])=>({a,h,p:new Path2D(s)})),arv:soma(j.arv),copas:(p.copas||['#4c9a4a','#3b8a4f','#6bb04f']).map((c,i)=>copa(c,(p.arvore||['bola'])[i%(p.arvore||['bola']).length]))}}),
+      wc:[],beber:[],nos:[],ar:[],proj:q,cx:[1e9,1e9,-1e9,-1e9],manchas:[]};
+    const dono=[];L.forEach(({j},i)=>{const{ox,oy}=d.C[i],n=d.nos.length,m=a=>soma(a).map(([x,y])=>[x+ox,y+oy]);for(const z of['nos','wc','beber'])d[z].push(...m(j[z]));while(dono.length<d.nos.length)dono.push(i);
+      for(const[a,b,l,...r]of j.ar)d.ar.push([a+n,b+n,l,...r.map((z,i)=>z+(i%2?oy:ox)*U)]);d.cx=d.cx.map((z,i)=>i<2?Math.min(z,j.cx[i]+(i?oy:ox)):Math.max(z,j.cx[i]+(i>2?oy:ox)))});
+    if(L.length>1)d.nos.forEach(([x,y],a)=>{for(let b=a+1;b<d.nos.length;b++)if(dono[a]!==dono[b]&&Math.hypot(d.nos[b][0]-x,d.nos[b][1]-y)<2.5)d.ar.push([a,b,1])}); // os caminhos de um mapa continuam nos do outro
+    pal=p;noite=!!o.noite;fonte=o.fonte||fonte;lim[0]=L.length>1?.2:.3;
     d.acha=rede();v0=null;rota=null;return d},
   xy:(la,lo)=>[(lo-d.proj[0])*d.proj[2],(d.proj[1]-la)*d.proj[3]],
   areas(m,r){d.manchas=m;rotulos=r;v0=null;pede()},

@@ -11,9 +11,11 @@ SCENE.uni=`<defs><linearGradient id="jl" x1="1" x2="0"><stop offset="0" stop-col
 <g transform="translate(88 0)"><path class="hz" fill="url(#jl)" d="M238 57 60 30v48z"/><path fill="#f7ead0" d="M228 122l4-52h16l4 52z"/><path fill="#d1502f" d="M230 98l1-12h18l1 12zM229 118l1-10h20l1 10z"/><path fill="#1c0b44" d="M226 70h28v-5h-28zM230 65V53h20v12z"/><path fill="#fff3b8" class="tw" d="M233 63h14v-9h-14z"/><path fill="#d1502f" d="M227 53q13-17 26 0z"/></g>
 <path fill="#0fa3a0" d="M0 150v-16q16-9 32 0t32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0v16z"/><path fill="#0b7a80" d="M0 150v-7q16-9 32 0t32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0v7z"/><path fill="#fff8e2" d="M276 130v-19l14 19zM273 130v-13l-9 13z"/><path fill="#7a3f1c" d="M261 132h32l-6 7h-20z"/>`;
 
-/* todos: a pessoa escolheu "Tudo". Como cada parque tem o seu mapa e o seu cronograma, essas duas abas mostram um deles por vez */
+/* todos: a pessoa escolheu "Tudo". O mapa mostra os dois na mesma folha; o cronograma, um deles por vez */
+PARQUES.uni.mapa={mar:'#14608f',mar2:'#8fd0ee',fundo:'onda',rota:'#ff3d8b'}; // o mar em volta dos dois; cada parque mantém as suas cores
+const LIGA={borda:'#f4d58a',chao:'#efe2c8',verde:'#a5d185',mata:'#70b068',copas:['#4a9d58','#66b35a','#3a8d58'],arvore:['palma','bola','palma'],agua:'#45aee0',praca:'#fff2dc',via:'#fffaf0',viab:'#dfc493',serv:'#e2d6bb',flor:'#ff9ac4',trk:'#ff6a3a',tel:{_:'#c9b4dc'}}; // a passagem entre eles, pelo CityWalk
 let UN=null,todos=false,baseJ=null,aquiJ=[],foraJ=[];const LC={}; // baseJ: o parque escolhido nessas abas; aquiJ: onde a família está; foraJ: parques sem leitura recente
-const leJ=k=>LL[k]||LC[k]||null,umSo=()=>aba==='mapa'||aba==='roteiro',lidosJ=()=>GRUPO.filter(k=>DD[k]&&leJ(k)&&!foraJ.includes(k));
+const leJ=k=>LL[k]||LC[k]||null,umSo=()=>aba==='roteiro',lidosJ=()=>GRUPO.filter(k=>DD[k]&&leJ(k)&&!foraJ.includes(k));
 Object.defineProperty(DD,'uni',{get:()=>UN||une()});
 function une(){ // uma ficha só com os dois; a "área" de cada brinquedo passa a ser o parque
   const ks=(lidosJ().length?lidosJ():GRUPO.filter(k=>DD[k])).sort((a,b)=>aquiJ.includes(b)-aquiJ.includes(a));if(!ks.length)return UN=null; // primeiro o parque em que a família está
@@ -53,6 +55,7 @@ const daqui=o=>K!=='uni'||!fechouJ(o.k),emJ=()=>K==='uni'?` em ${junta(D.ks.map(
 const umNome=l=>l.filter((o,i)=>l.findIndex(x=>x.n===o.n)===i); // o Hogwarts Express e a Ollivanders existem nos dois parques
 const nomeJ=o=>K==='uni'&&D.R.some(r=>r.id!==o.id&&r.n===o.n)?`${o.n} do ${PARQUES[o.k].curto}`:o.n; // dois parques têm um brinquedo com esse nome
 const passaH=(a,b)=>a==='epic'||b==='epic'?.75:.25,passaT=(a,b)=>a==='epic'||b==='epic'?'uns 45 min ao todo, no ônibus grátis entre os parques ou de carro':'uns 10 min a pé, ou de Hogwarts Express';
+const donoL=x=>GRUPO.map(k=>[Math.min(...(DD[k]?.R||[]).map(r=>metros(r,x))),k]).sort((a,b)=>a[0]-b[0])[0][1]; // em qual dos dois fica esse ponto
 const donoJ=id=>id.includes('@')?id.split('@')[1]:D?.by[id]?.k||D?.C.find(c=>c.id===id)?.k||D?.sk?.[id]||ondeJ(); // de qual dos dois é esse lugar
 const donoR=id=>K!=='uni'&&D?.by[id]?K:Object.keys(DD).find(k=>DD[k].by[id])||K;
 async function vaiPara(k,foram){if(foram){entraram(0,k);cumpriu(k)}if(foram&&GRUPO.includes(k))ls.set('onde',{k,dia:dia(),at:Date.now()});if(!todos||!GRUPO.includes(k))return abre(k,true);baseJ=k;plan=null;desenha();topoM()} // foram: a família passou para lá; sem isso, é só para espiar
@@ -62,7 +65,10 @@ function aberturaJ(){ // por onde começar amanhã (ou daqui a pouco), no parque
 function pintaJ(){ // a fileira do alto: Tudo, Universal e Islands
   const e=$('#juntos');e.hidden=!daUni(K);if(e.hidden)return;
   const ks=umSo()?GRUPO:['uni',...GRUPO];if(e.children.length!==ks.length)e.innerHTML=ks.map(k=>`<button data-junto="${k}">${PARQUES[k].curto}</button>`).join('');
-  for(const b of e.children)b.setAttribute('aria-pressed',b.dataset.junto===K)}
+  for(const b of e.children)b.setAttribute('aria-pressed',b.dataset.junto===(K==='uni'&&aba==='mapa'?zoomJ:K))}
+let zoomJ='uni';
+function olhaJ(k,ms=600){const l=GRUPO.filter(q=>DD[q]&&(k==='uni'||q===k)).flatMap(q=>DD[q].R);const c=innerWidth<760&&!$('#cartao').hidden?$('#cartao').offsetHeight+10:0,s=$('#sub').hidden?0:40;if(l.length)Mapa.cabe(l.map(r=>Mapa.xy(r.la,r.lo)),ms,k==='uni'?[102+s,50,22+c,22]:[136+s,36,40+c,36])} // no mapa dos dois, a fileira do alto aproxima um deles
+function vistaJ(v){if(K!=='uni'||aba!=='mapa'||mapaK!=='uni')return;const m=GRUPO.map(k=>[Math.min(...(DD[k]?.R||[]).map(r=>{const[x,y]=Mapa.xy(r.la,r.lo);return Math.hypot(x-v.x,y-v.y)})),k]).sort((a,b)=>a[0]-b[0])[0],z=v.s<.5?'uni':m[1];if(z!==zoomJ){zoomJ=z;pintaJ()}}
 const horasJ=d=>{const o=GRUPO.map(k=>SS[k]?.[d]?.o).filter(Boolean);return o.length?[Math.min(...o.map(x=>x[0])),Math.max(...o.map(x=>x[1]))]:null}; // do primeiro que abre ao último que fecha
 const placaJ=o=>{const P=PARQUES[o.k];return`<span class="fa" style="--k:${placaCor(o.k,'_')}">${ic(o.k,o.a0)}<span data-c="${esc(P.curto)}">${esc(P.curto)} · ${esc(P.areas[o.a0][1])}</span></span>`}; // parque e parte do parque, no alto do cartão
 const cartaoJ=(h,v,am)=>{const P=PARQUES.uni,tem=p=>p?.ks.some(k=>GRUPO.includes(k)),o=horasJ(h),n=Date.now();return`<button data-parque="uni" class="lg3 ${todos?'at':''}" style="background:linear-gradient(${P.ceu.join(',')})">${cena('uni','xMaxYMax slice')}${tem(v)?'<em>Hoje</em>':tem(am)?'<em class="am">Amanhã</em>':''}<span><b style="font-family:${ff(P.f)}">${P.nome}</b>${P.lema}</span></button>`};
