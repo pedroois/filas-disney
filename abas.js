@@ -2,10 +2,10 @@
 'use strict';
 /* mapa */
 const FOLGA=[92,18,20,18];
-let mapaK=null,cam=new Set(ls.get('camadas',['b'])),alvoM=null,PIN={},vigia=0,deu=false; // deu: a pessoa já liberou a localização desde que abriu o app
+let achado=null,mapaK=null,cam=new Set(ls.get('camadas',['b'])),alvoM=null,PIN={},vigia=0,deu=false; // deu: a pessoa já liberou a localização desde que abriu o app
 const COMIDA={m:['Com mesa','#a33d2e'],r:['Balcão','#b8621b'],l:['Lanche','#a9731a'],d:['Doces','#b34377'],c:['Café','#7a5230'],b:['Bar','#6a4a9c']};
 async function mapa(){
-  const k=K,uni=k==='uni';if(!Mapa.d){Mapa.monta($('#mapa'),{aoTocar:()=>emRumo()&&alvoM===rumo.id||cartao(null),aoMover:vistaJ,aoSoltar:()=>$('[data-z=eu]').classList.remove('on')})}
+  const k=K,uni=k==='uni';if(!Mapa.d){Mapa.monta($('#mapa'),{aoTocar:()=>performance.now()<mudo||emRumo()&&alvoM===rumo.id||cartao(null),aoMover:vistaJ,aoSoltar:()=>$('[data-z=eu]').classList.remove('on')})}
   if(mapaK!==k){let j;try{const lg=uni&&Promise.race([busca('mapas/liga.json').catch(()=>0),new Promise(r=>setTimeout(r,5e3))]);j=await Promise.all((uni?GRUPO:[k]).map(x=>busca(`mapas/${x}.json`).catch(e=>{if(!uni)throw e})));if(!j.some(Boolean))throw 0;if(uni){await Promise.all(GRUPO.map(carrega));j.push(await lg)}}catch{return toast('Não consegui abrir o mapa. Veja o sinal e tente de novo.')}if(K!==k||aba!=='mapa')return;if(mapaK!==k){ // dois pedidos juntos não carregam duas vezes
     const P=PARQUES[k];Mapa.carrega(uni?[j[2]&&{j:j[2],p:LIGA,k:'liga'},...GRUPO.map((q,i)=>j[i]&&{j:j[i],p:PARQUES[q].mapa,k:q})].filter(Boolean):j[0],P.mapa,{noite:escuro(),fonte:P.f});mapaK=k;PIN={};alvoM=null;mapa.falta=uni&&(!j.every(Boolean)||GRUPO.some(q=>!DD[q])); // o que não baixou entra na próxima vez que abrirem o mapa
     if(rumo){rumo.h=[];rumo.p=null;if(/^(wc|ag)/.test(rumo.id)){const q=rumo.id.slice(0,2),[x,y]=Mapa.xy(rumo.la,rumo.lo),m=Mapa.d[q==='wc'?'wc':'beber'].map((p,i)=>[Math.hypot(p[0]-x,p[1]-y),i]).sort((a,b)=>a[0]-b[0])[0];if(m)rumo.id=q+m[1]}} // cada folha tem as suas coordenadas e a sua lista de banheiros
@@ -15,17 +15,17 @@ async function mapa(){
     Promise.all([...new Set(ro.map(r=>r.f||P.f))].map(f=>document.fonts.load('20px '+f,'Aa'))).then(()=>mapaK===k&&Mapa.areas(mc,ro),()=>{});
     if(noMapa()){const[x,y]=Mapa.xy(eu.la,eu.lo);Mapa.eu({x,y,p:Math.min(80,eu.p)})}else Mapa.eu(null);
     Mapa.mede();if(uni)olhaJ('uni',0);else Mapa.cabe(R.map(r=>[r.x,r.y]),0,[136,36,40,36]);if(emRumo()){guia();acompanha(true)}}}
-  $('#camadas').innerHTML=[['b','Brinquedos'],['c','Comer'],['s','Shows'],['w','Banheiros'],['a','Água']].map(([v,t])=>`<button class="ch" data-cam="${v}" aria-pressed="${cam.has(v)}">${t}</button>`).join('');
+  $('#camadas').innerHTML=`<button class="ch lp" data-lupa="abre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg>Buscar</button>`+[['b','Brinquedos'],['c','Comer'],['s','Shows'],['w','Banheiros'],['a','Água']].map(([v,t])=>`<button class="ch" data-cam="${v}" aria-pressed="${cam.has(v)}">${t}</button>`).join('');
   sub();pinos()}
 const soG=()=>['p','c'].filter(t=>cam.has('*'+t)&&gostos(t).length); // com um deles ligado, Comer mostra só quem vende
 function sub(){const G=['p','c'].filter(t=>gostos(t).length),e=$('#sub');e.hidden=!cam.has('c')||!G.length;e.innerHTML=G.map(t=>`<button class="ch" data-so="${t}" aria-pressed="${cam.has('*'+t)}">${GOSTO[t][2]}${GOSTO[t][0]}</button>`).join('')}
 function pino(id,x,y,html,cls,fixo,cor0,fn){let p=PIN[id];if(!p){const el=document.createElement('button');p=PIN[id]={x,y,el,w:fixo?26:52,h:34};el.dataset.pino=id;p.fn=fn}if(p.h0!==html){p.h0=html;p.el.innerHTML=html;if(!fixo)p.w=34+8*p.el.textContent.length}const c='pino '+cls+(alvoM===id?' alvo':'');for(const z of['ponto','hidden'])if(p.el.classList.contains(z))p.keep=z;p.el.classList.remove(...[...p.el.classList].filter(z=>z!=='ponto'&&z!=='solta'));p.el.classList.add(...c.split(' ').filter(Boolean));p.cor=cor0;p.el.style.setProperty('--k',cor0);p.fixo=alvoM===id||emRumo()?.id===id;return p}
 function pinos(){
-  if(mapaK!==K||!Mapa.d)return;const M=[],xy=(a)=>Mapa.xy(a.la,a.lo);
-  if(cam.has('b'))[...O].sort((a,b)=>(b.id===alvoM)-(a.id===alvoM)||feito(a.id)-feito(b.id)||b.on-a.on||b.pop-a.pop).forEach((o,i)=>{const[x,y]=xy(o),a=o.a0||o.a,p=pino(o.id,x,y,`<span>${md(o.k,o.id,a)}${o.on&&o.w!==null?tn(o.w):o.on||!L?'':'×'}</span>`,o.on&&o.w!==null?`w${nivelFila(o.w)}_`:'w0_',0,cor(o.k,a));p.leve=K==='uni'&&i>=NOMAPAJ&&o.id!==alvoM;M.push(p)}); // com os dois parques na tela, de longe só os mais procurados têm número
-  if(cam.has('s'))for(const s of L?.sh||[]){const p=D.s[s.id],t=s.t.find(t=>t>Date.now());if(!p||(!t&&!s.o))continue;const[x,y]=Mapa.xy(...p);M.push(pino(s.id,x,y,`<span>${mg('show','#7a3fa0')}${t?hm(t):''}</span>`,'',0,'#7a3fa0'))}
-  if(cam.has('c')&&!soG().length)for(const c of D.C){const[x,y]=xy(c);M.push(pino(c.id,x,y,`<span>${mg(c.t,COMIDA[c.t][1])}</span>`,'pq',1,COMIDA[c.t][1]))}
-  if(cam.has('c'))for(const c of D.G)if(cam.has('*'+c.g)&&noG(c)&&c.la){const[x,y]=xy(c);M.push(pino(c.id,x,y,`<span>${mgo(c.g)}</span>`,'pq',1,GOSTO[c.g][1]))}
+  if(mapaK!==K||!Mapa.d)return;const M=[],xy=(a)=>Mapa.xy(a.la,a.lo),so=achado&&(alvoM===achado||emRumo()?.id===achado)?achado:null;
+  if(cam.has('b')||so)O.filter(o=>cam.has('b')||o.id===so).sort((a,b)=>(b.id===alvoM)-(a.id===alvoM)||feito(a.id)-feito(b.id)||b.on-a.on||b.pop-a.pop).forEach((o,i)=>{const[x,y]=xy(o),a=o.a0||o.a,p=pino(o.id,x,y,`<span>${md(o.k,o.id,a)}${o.on&&o.w!==null?tn(o.w):o.on||!L?'':'×'}</span>`,o.on&&o.w!==null?`w${nivelFila(o.w)}_`:'w0_',0,cor(o.k,a));p.leve=K==='uni'&&i>=NOMAPAJ&&o.id!==alvoM;M.push(p)}); // com os dois parques na tela, de longe só os mais procurados têm número
+  if(cam.has('s')||so)for(const s of L?.sh||[]){const p=D.s[s.id],t=s.t.find(t=>t>Date.now());if(!p||s.id!==so&&(!cam.has('s')||!t&&!s.o))continue;const[x,y]=Mapa.xy(...p);M.push(pino(s.id,x,y,`<span>${mg('show','#7a3fa0')}${t?hm(t):''}</span>`,'',0,'#7a3fa0'))}
+  for(const c of D.C)if(c.id===so||cam.has('c')&&!soG().length){const[x,y]=xy(c);M.push(pino(c.id,x,y,`<span>${mg(c.t,COMIDA[c.t][1])}</span>`,'pq',1,COMIDA[c.t][1]))}
+  for(const c of D.G)if(c.id===so||cam.has('c')&&cam.has('*'+c.g)&&noG(c)&&c.la){const[x,y]=xy(c);M.push(pino(c.id,x,y,`<span>${mgo(c.g)}</span>`,'pq',1,GOSTO[c.g][1]))}
   if(cam.has('w'))Mapa.d.wc.forEach(([x,y],i)=>M.push(pino('wc'+i,x,y,'<span class="wc">WC</span>','pq',1,'#1f6fb8')));
   if(cam.has('a'))Mapa.d.beber.forEach(([x,y],i)=>M.push(pino('ag'+i,x,y,`<span>${mg('agua','#2a8fc0')}</span>`,'pq',1,'#2a8fc0')));
   if(cam.has('a')&&!Mapa.d.beber.length&&!mapa.av){mapa.av=1;toast('Os bebedouros deste parque não estão no mapa público. Costumam ficar ao lado dos banheiros.')}

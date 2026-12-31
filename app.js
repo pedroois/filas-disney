@@ -9,7 +9,7 @@ function toast(m,ms=4200){const a=$('#aviso');a.textContent=m;a.hidden=false;if(
 function desenha(){
   if(!K)return;ajustaK();descansa();bussola();document.body.className=aba+(K==='uni'?' uni':'');$$('main>section').forEach(s=>s.classList.toggle('on',s.id==='t-'+aba));
   $('#tabs').innerHTML=[['filas','Filas'],['mapa','Mapa'],['roteiro','Cronograma'],['comer','Comer'],['hoje','Hoje']].map(([v,t])=>`<button data-tab="${v}" aria-pressed="${v===aba}">${sv({roteiro:'rota',comer:'garfo'}[v]||v,'')}${t}</button>`).join('');
-  pinta();relogio();if(!D)return;O=D.R.map(estuda);filas();
+  pinta();relogio();if(!D)return Lupa.renova();O=D.R.map(estuda);Lupa.renova();filas();
   if(aba==='mapa'&&deu&&!vigia)localiza(true);if(aba==='mapa'){if(mapaK!==K)mapa();else if(emRumo()&&$('#cartao').hidden)guia();else{pinos();dizGuia()}}else if(aba==='roteiro'){if(document.activeElement?.tagName!=='SELECT'||Date.now()-tSel>6e4)roteiro()}else if(aba==='comer')comer();else if(aba==='hoje'){const a=$('#t-hoje details')?.open;hojeT();if(a&&$('#t-hoje details'))$('#t-hoje details').open=true}
   if($('#dlg').open&&$('#dlg').dataset.id&&!$('#dlg details')?.open){const y=$('#dlg').scrollTop,al=$('#alvo')?.dataset.v;ficha($('#dlg').dataset.id);const z=$('#alvo');if(al&&z&&(al==='0')===z.hidden){z.dataset.v=al;z.textContent=tm(+al)}$('#dlg').scrollTop=y}}
 async function abre(k,meu){
@@ -42,6 +42,7 @@ async function horarios(){const ks=[...new Set(Object.keys({...VIAGEM,...ls.get(
 const abreF=()=>{const d=$('#dlg');if(!d.open)d.showModal();d.scrollTop=0}; // toda ficha abre no começo (com ela ainda fechada, o scrollTop=0 não vale)
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(quando(e)<mudo)return;if(e.target.id==='dlg')return $('#dlg').close();if(!b)return;const s=b.dataset,tem=x=>x in s,dlg=$('#dlg');
+  if(tem('lupa'))return Lupa[s.lupa]();if($('#lupa').open&&!tem('mini')&&!dlg.open&&!tem('semlugar')){Lupa.fecha();mudo=performance.now()+450} // escolheu um lugar na busca
   if(b.id==='go')return atualiza(true);if(b.id==='troca'){escolha();return Promise.all(Object.keys(PARQUES).map(agenda)).then(()=>reescolhe())}
   if(tem('dirce'))return dirce(s.dirce);if(tem('piada'))return piada();if(tem('foto'))return fotoDirce();if(tem('trocad'))return escolha();
   if(tem('parque'))return abre(s.parque,true);if(tem('passa'))return vaiPara(s.passa,!!plan?.ja);if(tem('junto')){if(aba==='roteiro'){diaR=parteR=parqR='';marcando=null;montando=comendo=false}if(K==='uni'&&aba==='mapa'&&mapaK==='uni'){if(!emRumo())cartao(null);Mapa.mexe();return olhaJ(s.junto)}return s.junto!=='uni'&&todos&&umSo()?vaiPara(s.junto):s.junto===K?topoM():abre(s.junto,true)}if(tem('fecha'))return $('#escolha').hidden=true;if(tem('close'))return dlg.close();
@@ -51,6 +52,8 @@ document.addEventListener('click',async e=>{
   if(tem('did')){const dentroDlg=dlg.contains(b);carimba(s.did,b);if(dentroDlg)dlg.close();desenha();if(s.rot&&feito(s.did))toast('Boa! O resto do dia se ajustou.',2500);else if(!dentroDlg&&aba==='filas')$(`.ck[data-did="${s.did}"]`)?.focus({preventScroll:true});return}
   if(tem('naoq')){const id=s.naoq,nao=quer(id),n=Object.values(DD).map(j=>j.by[id]).find(Boolean)?.n||'O brinquedo';naoQuero(id,nao,!nao);if(dlg.open)dlg.close();desenha();return toast(nao?`${n} fica fora do cronograma.`:`${n} pode entrar no cronograma de novo.`,3e3)}
   if(tem('nomapa')){dlg.close();const c=D.C.find(c=>c.id===s.nomapa);cam=new Set(s.nomapa[0]==='*'?['c',s.nomapa.slice(0,2)]:[...cam,c?'c':D.by[s.nomapa]?'b':'s']);if(aba!=='mapa'){aba='mapa';desenha();await mapa()}else mapa();return cartao(s.nomapa)}
+  if(tem('acha')){achado=s.acha;if(tem('dois'))await abre('uni',true);await mapa();return cartao(s.acha)}
+  if(tem('lugar')){const[k,a]=s.lugar.split('|');cam.add('b');await mapa();if(!emRumo())cartao(null);Mapa.mexe();return Mapa.cabe(DD[k].R.filter(r=>r.a===a).map(r=>Mapa.xy(r.la,r.lo)),500,folgaG())} // uma parte do parque inteira
   if(tem('semlugar'))return toast('Não achamos o ponto exato deste quiosque. Procure o nome no mapa oficial do parque.');
   if(tem('gmapa')){if(!emRumo())cartao(null);cam=new Set(['c','*'+s.gmapa]);aba='mapa';desenha();await mapa();Mapa.mexe();return K==='uni'?olhaJ('uni',500):Mapa.cabe(gostos(s.gmapa).filter(g=>g.la).map(g=>Mapa.xy(g.la,g.lo)),500,folgaG())}
   if(tem('more')){if(!s.more)return;ficha(s.more);abreF();return}
@@ -72,7 +75,7 @@ document.addEventListener('click',async e=>{
   if(tem('agora')){if(!quer(s.agora))naoQuero(s.agora,false);poeAgora(agoraR?.id===s.agora?null:{id:s.agora,k:donoR(s.agora),at:Date.now()+Math.max(0,(vindo()?.i||0)-hora(Date.now()))*HR});dlg.close();if(todos)baseJ=donoR(s.agora);if(aba!=='roteiro')vai('roteiro');modoR='adapta';diaR=parteR='';marcando=false;roteiro();topoM();return toast(agoraR?'Combinado! O resto do dia se ajustou.':'Certo, voltamos ao melhor plano.',2500)}if(tem('mini')){const[k,id]=s.mini.split('|');mini(k,id);return abreF()}
  if(tem('manda'))return manda(textoRoteiro());
   if(tem('matheus'))return matheus();if(tem('com')){fcom=fcom===s.com&&s.com[0]==='*'?'':s.com;comT=false;comido=0;return comer()}if(tem('perto')){if(await aqui()){if(!dentro())toast('Você está fora deste parque agora.');comer()}return}
-  if(tem('wc')){const q=ligaB();cam=new Set(['w']);aba='mapa';desenha();await mapa();await q;if(await aqui()&&dentro()){const[x,y]=Mapa.xy(eu.la,eu.lo),m=Mapa.d.wc.map((p,i)=>[Math.hypot(p[0]-x,p[1]-y),i]).sort((a,b)=>a[0]-b[0])[0];if(m){cartao('wc'+m[1],1);caminho('wc'+m[1])}}return}
+  if(tem('wc')){const q=ligaB(),z=s.wc==='ag'?'ag':'wc';cam=new Set([z==='ag'?'a':'w']);aba='mapa';desenha();await mapa();await q;if(await aqui()&&dentro()){const[x,y]=Mapa.xy(eu.la,eu.lo),m=Mapa.d[z==='ag'?'beber':'wc'].map((p,i)=>[Math.hypot(p[0]-x,p[1]-y),i]).sort((a,b)=>a[0]-b[0])[0];if(m){cartao(z+m[1],1);caminho(z+m[1])}}return}
   if(tem('gui')){gui=lim(gui+ +s.gui,80,200);ls.set('gui',gui);$('#g-h').textContent=NF(gui/100)+' m';return desenha()}
   if(tem('sobre')){sobre();return abreF()}if(tem('app'))return manda(`Filas ao vivo dos parques de Orlando, com mapa e roteiro: ${location.origin+location.pathname}`);
   if(tem('par'))return});
