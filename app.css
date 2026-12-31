@@ -245,3 +245,6 @@ body.uni #pick button:not(.ent){background:#0c0626b8;display:grid;grid-template-
 .sw button i{font-style:normal;font-size:12px;color:var(--soft);margin-left:auto;flex:none}.pk .lg3{grid-column:1/-1}.pk button:not(.lg3)>em{left:auto;right:8px}.pk.com{grid-template-rows:minmax(84px,.9fr) repeat(4,minmax(86px,1fr)) minmax(86px,.95fr)}@media(min-width:760px){.pk.com{grid-template-rows:none}#juntos{max-width:560px}}.pk:not(.com){grid-auto-rows:minmax(98px,1fr)}
 @media(max-width:359px){.pp{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .dv>span small,.dv>span b{text-shadow:0 0 3px #000c,0 0 6px #0009,0 1px 3px #000c}
+/* velocidade das montanhas-russas */
+.vl{fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round}.vl .t{opacity:.28}.cr .vl{display:inline-block;width:18px;height:12px;vertical-align:-1.500px;margin-right:3px}.kh{font-weight:800;white-space:nowrap}
+.vm{display:flex;align-items:center;gap:11px;margin-top:11px}.vm .vl{flex:none;width:54px;height:36px;color:var(--n);stroke-width:2.800}.vm .t{stroke:var(--line);opacity:1}.vm .p{stroke:var(--ink);stroke-width:2}.vm b{display:block;font-size:17px;line-height:1.200;font-weight:800}.vm small{display:block;font-size:13px;line-height:1.300;font-weight:600;color:var(--soft)}

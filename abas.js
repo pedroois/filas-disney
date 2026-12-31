@@ -31,7 +31,7 @@ function pinos(){
   if(cam.has('a')&&!Mapa.d.beber.length&&!mapa.av){mapa.av=1;toast('Os bebedouros deste parque não estão no mapa público. Costumam ficar ao lado dos banheiros.')}
   Mapa.marcas(M)}
 const NOMAPAJ=14,lugarM=x=>K==='uni'?[PARQUES[x.a].areas[x.a0]?.[0],PARQUES[x.a].curto].filter(Boolean).join(', '):PARQUES[K].areas[x.a]?.[0]||''; // parte do parque e, com os dois juntos, qual deles
-function item(id){const o=O.find(o=>o.id===id);if(o)return{t:'b',o,x:o,n:o.n,m:md(o.k,id,o.a0||o.a),s:o.on&&o.w!==null?`${tm(o.w)} de fila`:estado(o),d:o.oq||lugarM(o)};
+function item(id){const o=O.find(o=>o.id===id);if(o)return{t:'b',o,x:o,n:o.n,m:md(o.k,id,o.a0||o.a),s:o.on&&o.w!==null?`${tm(o.w)} de fila`:estado(o),d:[o.oq||lugarM(o),o.kmh&&kmh(o)].filter(Boolean).join(' · ')};
   const c=D.C.find(c=>c.id===id);if(c)return{t:'c',x:c,n:c.n,m:mg(c.t,COMIDA[c.t][1]),s:c.d,d:lugarM(c)};
   const g=D.G.find(g=>g.id===id);if(g)return{t:'g',x:g,n:g.n,m:mgo(g.g),s:g.d,d:(g.onde||lugarM(g))+(g.talvez?'. Confirme no balcão':'')+(g.perto?'. O ponto no mapa é aproximado':''),e:pedido(g)};
   const s=(L?.sh||[]).find(s=>s.id===id);if(s&&D.s[id]){const t=s.t.filter(t=>t>Date.now()).slice(0,4);return{t:'s',x:{la:D.s[id][0],lo:D.s[id][1]},n:s.n,m:mg('show','#7a3fa0'),s:t.length?'Hoje às '+junta(t.map(hm)):s.o?`Das ${hm(s.o[0])} ${crase(hm(s.o[1]))}`:'',d:''}}

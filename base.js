@@ -31,7 +31,7 @@ const comGui=r=>r.h>=0&&r.h<=gui,calmo=r=>r.m.includes('b');
 
 /* ficha do parque */
 function prepara(j,k){
-  j.k=k;j.R=j.r.map((x,i)=>({i,k,id:x[0],n:x[1],a:x[2],t:x[3],e:x[4],h:x[5],m:x[6],d:x[7],la:x[8],lo:x[9],o:x[10],oq:x[11]||'',cr:x[12]||'',es:x[13]||3,ra:x[14]||0,mo:x[3]==='ag'&&x[6].includes('m')?/encharc|molha muito/.test(x[12]||'')?2:1:0})); // mo: 1 molha, 2 encharca
+  j.k=k;j.R=j.r.map((x,i)=>({i,k,id:x[0],n:x[1],a:x[2],t:x[3],e:x[4],h:x[5],m:x[6],d:x[7],la:x[8],lo:x[9],o:x[10],oq:x[11]||'',cr:x[12]||'',es:x[13]||3,ra:x[14]||0,kmh:Math.abs(x[15]||0),uns:x[15]<0,mo:x[3]==='ag'&&x[6].includes('m')?/encharc|molha muito/.test(x[12]||'')?2:1:0})); // mo: 1 molha, 2 encharca; kmh: velocidade máxima; uns: só há estimativa
   j.by=Object.fromEntries(j.R.map(r=>[r.id,r]));j.C=j.c.map(x=>({id:x[0],n:x[1],a:x[2],t:x[3],d:x[4],la:x[5],lo:x[6]}));
   j.G=(j.g||[]).map((x,i)=>({id:'*'+x[0]+i,g:x[0],c:x[1],n:x[2],a:x[3],la:x[4],lo:x[5],d:x[6],pe:x[7],pr:x[8],ate:x[9],onde:x[10],talvez:x[11]&1,perto:x[11]&2})); // pretzel doce (p) e chocolate quente (c)
   const n=j.R.length;j.anda=(a,b)=>{if(a===b)return 0;if(a>b)[a,b]=[b,a];return j.w[a*n-a*(a+1)/2+b-a-1]*10};
